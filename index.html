@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glóbus dějin</title>
+<meta name="claude:search" content="Interaktivní 3D zeměkoule světových dějin. Zvolíte rok nebo období a na glóbu uvidíte tehdejší říše, události s bublinami k rozkliknutí a vrstvy jako obchodní cesty, náboženství, měny, epidemie či železnice. Připomíná Google Earth s posuvníkem času, historický atlas a synchronní tabulku dějin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="base"></canvas>
+  <canvas id="over"></canvas>
+
+  <header id="top">
+    <h1>Glóbus dějin</h1>
+    <div id="global" aria-live="polite"></div>
+  </header>
+
+  <button id="btnLayers" class="fab" aria-controls="side" aria-expanded="false">Vrstvy</button>
+  <aside id="side" aria-label="Vrstvy a filtry">
+    <section>
+      <h2>Vrstvy</h2>
+      <div id="layers"></div>
+    </section>
+    <section>
+      <h2>Události</h2>
+      <div id="cats"></div>
+    </section>
+    <p class="note"><button id="btnAbout" class="link">O datech a zdrojích</button></p>
+  </aside>
+
+  <aside id="panel" aria-label="Podrobnosti">
+    <button id="panelToggle" class="grip" aria-label="Sbalit nebo rozbalit panel"></button>
+    <div id="panelBody"></div>
+  </aside>
+
+  <footer id="time">
+    <div class="row1">
+      <button id="btnPrev" class="ic" aria-label="O krok zpět">‹</button>
+      <div id="yearBox">
+        <output id="yearLabel">1450</output>
+        <span id="rangeLabel"></span>
+      </div>
+      <button id="btnNext" class="ic" aria-label="O krok vpřed">›</button>
+      <button id="btnPlay" class="ic play" aria-label="Přehrát">▶</button>
+      <label class="span">Období
+        <select id="span">
+          <option value="1">rok</option>
+          <option value="10">desetiletí</option>
+          <option value="25">čtvrtstoletí</option>
+          <option value="100">století</option>
+          <option value="250">250 let</option>
+          <option value="500">500 let</option>
+        </select>
+      </label>
+    </div>
+    <div id="sliderWrap">
+      <input id="slider" type="range" min="0" max="10000" step="1" aria-label="Rok">
+      <div id="ticks"></div>
+    </div>
+    <div id="eras" class="scroll"></div>
+  </footer>
+
+  <div id="loading"><div>Načítám zeměkouli… <span id="loadPct"></span></div></div>
+
+  <dialog id="about">
+    <h2>O datech</h2>
+    <p><b>Události</b> pocházejí z <a href="https://www.wikidata.org">Wikidat</a> (CC0): bitvy, války, smlouvy, revoluce, katastrofy, epidemie, výpravy a další. Popisy a úryvky jsou z české, případně anglické <a href="https://cs.wikipedia.org">Wikipedie</a> (CC BY-SA 4.0). Velikost bubliny odpovídá tomu, v kolika jazycích má událost článek.</p>
+    <p><b>Hranice říší</b> jsou z projektu <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> (André Ourednik a přispěvatelé, GPL-3.0). Jsou to přibližné mapy pro asi 50 časových bodů; zobrazuje se vždy nejbližší starší mapa.</p>
+    <p><b>Tematické vrstvy</b> (obchod, náboženství, měna, epidemie, železnice) jsou ručně sestavené z článků Wikipedie. Jde o zjednodušení: skvrna označuje oblast, ne přesnou hranici.</p>
+    <p><b>Mapa pevnin:</b> Natural Earth (volné dílo).</p>
+    <p>Data jsou neúplná a víc pokrývají Evropu než jiné části světa. Rozmazané okraje znamenají nejistotu v místě nebo čase.</p>
+    <form method="dialog"><button class="btn">Zavřít</button></form>
+  </dialog>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

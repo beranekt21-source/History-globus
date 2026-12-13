@@ -1,0 +1,890 @@
+// Glóbus dějin – interaktivní zeměkoule světových dějin.
+import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoCentroid, geoArea, geoInterpolate, geoContains } from 'd3-geo';
+import { feature } from 'topojson-client';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- konstanty ---------- */
+const CATS = {
+  war: { name: 'Války a bitvy', color: '#d64541' },
+  politics: { name: 'Politika a revoluce', color: '#3b6fd6' },
+  state: { name: 'Vznik a zánik států', color: '#8e5cc8' },
+  disaster: { name: 'Katastrofy a epidemie', color: '#e08e0b' },
+  explore: { name: 'Objevy a výpravy', color: '#17a37a' },
+  culture: { name: 'Kultura a stavby', color: '#c2549d' },
+};
+const LAYER_FILES = ['trade', 'religions', 'currency', 'epidemics', 'railways'];
+const ERAS = [
+  ['Rané civilizace', -2500, 500], ['Doba bronzová', -1500, 500], ['Klasická antika', -300, 250],
+  ['Římské císařství', 100, 250], ['Raný středověk', 700, 250], ['Vrcholný středověk', 1150, 250],
+  ['Husitství', 1430, 25], ['Objevitelské plavby', 1500, 25], ['Třicetiletá válka', 1630, 25],
+  ['Osvícenství', 1750, 100], ['Průmyslová revoluce', 1840, 100], ['1. světová válka', 1916, 10],
+  ['2. světová válka', 1942, 10], ['Studená válka', 1970, 25], ['Současnost', 2015, 10],
+];
+// nelineární posuvník: novější dějiny dostanou víc místa
+const KNOTS = [[-3000, 0], [-500, 0.17], [500, 0.33], [1500, 0.6], [1800, 0.78], [1900, 0.88], [2025, 1]];
+const MIN_Y = -3000, MAX_Y = 2025;
+const R_EARTH = 6371;
+
+/* ---------- stav ---------- */
+const S = {
+  year: 1450, span: 25,
+  rot: [-15, -35], zoom: 1,
+  layers: new Set(['borders', 'events']),
+  cats: new Set(Object.keys(CATS)),
+  selected: null, // {type:'event'|'item'|'route'|'polity', ...}
+  playing: false,
+  seenLayers: new Set(),
+};
+
+/* ---------- data ---------- */
+const D = {
+  land50: null, land110: null, borderYears: [], borders: new Map(), names: {},
+  events: [], layers: {}, extracts: {},
+};
+
+/* ---------- pomocné funkce ---------- */
+function fmtYear(y) {
+  y = Math.round(y);
+  return y < 0 ? `${-y} př. n. l.` : `${y}`;
+}
+function fmtRange(a, b) {
+  if (a === b) return fmtYear(a);
+  if (a < 0 && b < 0) return `${-a}–${-b} př. n. l.`;
+  return `${fmtYear(a)} – ${fmtYear(b)}`;
+}
+function win() {
+  const h = S.span / 2;
+  return S.span <= 1 ? [S.year, S.year] : [Math.round(S.year - h), Math.round(S.year + h)];
+}
+function yearToPos(y) {
+  for (let i = 1; i < KNOTS.length; i++) {
+    const [y0, p0] = KNOTS[i - 1], [y1, p1] = KNOTS[i];
+    if (y <= y1) return p0 + ((y - y0) / (y1 - y0)) * (p1 - p0);
+  }
+  return 1;
+}
+function posToYear(p) {
+  for (let i = 1; i < KNOTS.length; i++) {
+    const [y0, p0] = KNOTS[i - 1], [y1, p1] = KNOTS[i];
+    if (p <= p1) return y0 + ((p - p0) / (p1 - p0)) * (y1 - y0);
+  }
+  return MAX_Y;
+}
+function niceYear(y) {
+  // zaokrouhlení podle hustoty posuvníku
+  const step = y < -500 ? 50 : y < 500 ? 10 : y < 1500 ? 5 : 1;
+  y = Math.round(y / step) * step;
+  if (y === 0) y = 1;
+  return Math.max(MIN_Y, Math.min(MAX_Y, y));
+}
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function polityColor(name, dark) {
+  const h = hashStr(name || '?');
+  const hue = h % 360, sat = 38 + (h >> 9) % 22, lig = dark ? 38 + (h >> 13) % 14 : 58 + (h >> 13) % 14;
+  return `hsl(${hue} ${sat}% ${lig}%)`;
+}
+function region(lon, lat) {
+  if (lon < -30) return lat < 12 && lon > -82 ? 'Jižní Amerika' : 'Severní a Střední Amerika';
+  if ((lat < -10 && lon > 110) || lon > 165 || lon < -150) return 'Austrálie a Oceánie';
+  const arabia = lon > 34.5 && lat > 12;
+  if (lat < 37 && lon > -20 && lon < 52 && !arabia && !(lat > 34.8 && lon > 11)) return 'Afrika';
+  if (lat > 35 && lon > -25 && lon < 60 && !(lon > 26.5 && lat < 42) && !(lon > 40 && lat < 46)) return 'Evropa';
+  return 'Asie';
+}
+const isDark = () => {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- plátno a projekce ---------- */
+const base = $('#base'), over = $('#over');
+const bctx = base.getContext('2d'), octx = over.getContext('2d');
+let W = 0, H = 0, DPR = 1, R0 = 300;
+const proj = geoOrthographic().clipAngle(90).precision(0.4);
+const pathB = geoPath(proj, bctx), pathO = geoPath(proj, octx);
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  for (const c of [base, over]) { c.width = W * DPR; c.height = H * DPR; }
+  const timeH = $('#time').offsetHeight;
+  document.documentElement.style.setProperty('--timeH', timeH + 'px');
+  R0 = Math.min(W, H - timeH) * 0.42;
+  dirty = true;
+}
+function updateProj() {
+  const timeH = $('#time').offsetHeight;
+  proj.rotate([S.rot[0], S.rot[1], 0]).scale(R0 * S.zoom).translate([W / 2, (H - timeH) / 2 + 10]);
+}
+const center = () => [-S.rot[0], -S.rot[1]];
+const visible = (lon, lat) => geoDistance([lon, lat], center()) < Math.PI / 2 - 0.02;
+const kmToPx = (km) => (km / R_EARTH) * proj.scale();
+
+/* ---------- výběr dat pro aktuální období ---------- */
+function borderYearFor(y) {
+  let best = D.borderYears[0];
+  for (const by of D.borderYears) if (by <= y) best = by;
+  return best;
+}
+async function loadBorders(by) {
+  if (D.borders.has(by)) return D.borders.get(by);
+  const t = await (await fetch(`data/borders/${by}.json`)).json();
+  const k = Object.keys(t.objects)[0];
+  const feats = feature(t, t.objects[k]).features.filter((f) => f.geometry).map((f) => {
+    const p = f.properties;
+    let a = geoArea(f);
+    if (a > 2 * Math.PI) { // obrácené pořadí bodů – d3 by vyplnil zbytek světa
+      f.geometry = rewind(f.geometry);
+      a = geoArea(f);
+    }
+    const ruler = p.SUBJECTO && p.SUBJECTO !== p.NAME ? p.SUBJECTO : null;
+    return { f, name: p.NAME, cs: D.names[p.NAME] || p.NAME, ruler, rulerCs: ruler ? (D.names[ruler] || ruler) : null,
+      prec: p.BORDERPRECISION || 1, area: a, c: labelPoint(f), colorKey: p.SUBJECTO || p.NAME };
+  });
+  D.borders.set(by, feats);
+  return feats;
+}
+function rewind(g) {
+  const rev = (ring) => ring.slice().reverse();
+  if (g.type === 'Polygon') return { type: 'Polygon', coordinates: g.coordinates.map(rev) };
+  if (g.type === 'MultiPolygon') return { type: 'MultiPolygon', coordinates: g.coordinates.map((p) => p.map(rev)) };
+  return g;
+}
+function labelPoint(f) {
+  // těžiště největší části (aby popisek neskončil v moři mezi ostrovy)
+  const g = f.geometry;
+  if (g.type === 'MultiPolygon') {
+    let best = null, ba = -1;
+    for (const c of g.coordinates) {
+      const a = geoArea({ type: 'Polygon', coordinates: c });
+      if (a < 2 * Math.PI && a > ba) { ba = a; best = c; }
+    }
+    if (best) return geoCentroid({ type: 'Polygon', coordinates: best });
+  }
+  return geoCentroid(f);
+}
+
+function eventVisibility(e, w0, w1) {
+  // 1 = v období, 0..1 = za hranou období, ale v mezích nejistoty data
+  const a = e.y0 - e.fz, b = e.y1 + e.fz;
+  if (b < w0 || a > w1) return 0;
+  if (e.y1 >= w0 && e.y0 <= w1) return 1;
+  return 0.45;
+}
+let curEvents = [];
+function computeEvents() {
+  const [w0, w1] = win();
+  curEvents = [];
+  if (!S.layers.has('events')) return;
+  for (const e of D.events) {
+    if (!S.cats.has(e.cat)) continue;
+    const v = eventVisibility(e, w0, w1);
+    if (v > 0) curEvents.push({ e, v });
+  }
+}
+function layerItems(layer) {
+  const [w0, w1] = win();
+  return (layer.items || []).filter((it) => it.y <= w1 && (it.e == null || it.e >= w0));
+}
+function routesNow() {
+  const [w0, w1] = win();
+  const L = D.layers.trade;
+  return L ? L.routes.filter((r) => r.y <= w1 && (r.e == null || r.e >= w0)) : [];
+}
+function globalNow() {
+  const [w0, w1] = win();
+  const out = D.events.filter((e) => e.glob && e.y0 <= w1 && e.y1 >= w0).map((e) => ({ name: e.name, ev: e }));
+  const epi = D.layers.epidemics;
+  if (epi) for (const g of epi.global) if (g.y <= w1 && g.e >= w0 && !out.some((o) => o.name.includes('covid') && g.n.includes('covid'))) out.push({ name: g.n, item: g, layer: epi });
+  return out;
+}
+
+/* ---------- kreslení: podklad ---------- */
+let dirty = true, interacting = false, curBorders = [], curBorderYear = null;
+
+function drawBase() {
+  updateProj();
+  const dark = isDark();
+  const ctx = bctx;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const [cx, cy] = proj.translate(), r = proj.scale();
+
+  // hvězdy a atmosféra
+  if (dark) {
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    for (let i = 0; i < 140; i++) {
+      const x = (hashStr('x' + i) % 10000) / 10000 * W, y = (hashStr('y' + i) % 10000) / 10000 * H;
+      ctx.fillRect(x, y, i % 7 === 0 ? 1.6 : 1, i % 7 === 0 ? 1.6 : 1);
+    }
+  }
+  const glob = globalNow();
+  const pulse = glob.length && !reduced ? 0.5 + 0.5 * Math.sin(performance.now() / 600) : 0;
+  const atm = ctx.createRadialGradient(cx, cy, r * 0.95, cx, cy, r * (glob.length ? 1.22 + pulse * 0.04 : 1.12));
+  atm.addColorStop(0, glob.length ? 'rgba(255,90,60,.55)' : dark ? 'rgba(90,160,255,.35)' : 'rgba(80,140,200,.35)');
+  atm.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = atm;
+  ctx.beginPath(); ctx.arc(cx, cy, r * 1.3, 0, 2 * Math.PI); ctx.fill();
+
+  // oceán se stínováním
+  const oc = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
+  oc.addColorStop(0, dark ? '#24618a' : '#3b82ad');
+  oc.addColorStop(1, dark ? '#081a29' : '#163a57');
+  ctx.fillStyle = oc;
+  ctx.beginPath(); pathB({ type: 'Sphere' }); ctx.fill();
+
+  ctx.beginPath(); pathB(geoGraticule10());
+  ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 0.6; ctx.stroke();
+
+  // pevnina
+  const land = interacting && S.zoom < 3 ? D.land110 : D.land50;
+  ctx.beginPath(); pathB(land);
+  ctx.fillStyle = dark ? '#7c735d' : '#e3d6b4'; ctx.fill();
+  ctx.strokeStyle = dark ? '#4d4738' : '#b9a983'; ctx.lineWidth = 0.6; ctx.stroke();
+
+  // říše
+  if (S.layers.has('borders')) {
+    for (const b of curBorders) {
+      if (b.area < 1e-7) continue;
+      ctx.beginPath(); pathB(b.f);
+      ctx.fillStyle = polityColor(b.colorKey, dark);
+      ctx.globalAlpha = thematicOn() ? 0.38 : 0.62; ctx.fill(); ctx.globalAlpha = 1;
+    }
+    for (const b of curBorders) {
+      ctx.beginPath(); pathB(b.f);
+      if (b.prec >= 3) { ctx.strokeStyle = dark ? 'rgba(0,0,0,.55)' : 'rgba(60,45,30,.6)'; ctx.lineWidth = 0.9; ctx.stroke(); }
+      else {
+        // nejistá hranice = rozmazaná čára
+        ctx.strokeStyle = dark ? 'rgba(0,0,0,.18)' : 'rgba(60,45,30,.16)'; ctx.lineWidth = b.prec === 2 ? 3 : 5; ctx.stroke();
+        ctx.strokeStyle = dark ? 'rgba(0,0,0,.3)' : 'rgba(60,45,30,.3)'; ctx.lineWidth = 0.7; ctx.stroke();
+      }
+    }
+  }
+
+  // tematické vrstvy (skvrny)
+  const [w0, w1] = win();
+  for (const id of ['religions', 'currency', 'epidemics', 'railways']) {
+    const L = D.layers[id];
+    if (!L || !S.layers.has(id)) continue;
+    for (const it of layerItems(L)) {
+      if (!visible(it.lon, it.lat)) continue;
+      const [x, y] = proj([it.lon, it.lat]);
+      const rr = Math.max(9, kmToPx(it.r * (id === 'railways' ? 1.3 : 1)));
+      const col = L.groups[it.g]?.color || '#888';
+      // nové (v aktuálním období) jsou sytější, starší blednou
+      const fresh = it.y >= w0;
+      const ending = it.e != null && it.e <= w1;
+      const a = id === 'epidemics' || id === 'railways' ? 0.85 : fresh ? 0.8 : 0.62;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, rr);
+      g.addColorStop(0, hexA(col, ending ? a * 0.5 : a));
+      g.addColorStop(0.55, hexA(col, (ending ? a * 0.5 : a) * 0.55));
+      g.addColorStop(1, hexA(col, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI); ctx.fill();
+    }
+  }
+
+  // rozsah velkých událostí (války bez přesného místa apod.)
+  let n = 0;
+  for (const { e, v } of curEvents) {
+    if (e.spread < 120 || n > 40) continue;
+    if (!visible(e.lon, e.lat)) continue;
+    n++;
+    const [x, y] = proj([e.lon, e.lat]);
+    const rr = Math.max(10, kmToPx(e.spread * 1.1));
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rr);
+    const col = CATS[e.cat].color;
+    g.addColorStop(0, hexA(col, 0.32 * v)); g.addColorStop(1, hexA(col, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI); ctx.fill();
+  }
+
+  // stín na odvrácené straně
+  const sh = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.5, cx, cy, r);
+  sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, dark ? 'rgba(0,0,0,.45)' : 'rgba(0,20,40,.25)');
+  ctx.fillStyle = sh; ctx.beginPath(); pathB({ type: 'Sphere' }); ctx.fill();
+
+  // popisky říší
+  if (S.layers.has('borders') && !interacting) drawPolityLabels(ctx, dark);
+}
+const thematicOn = () => ['religions', 'currency', 'epidemics', 'railways'].some((id) => S.layers.has(id));
+function hexA(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a.toFixed(3)})`;
+}
+let labelBoxes = [];
+function collide(b) {
+  for (const o of labelBoxes) if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return true;
+  labelBoxes.push(b); return false;
+}
+function drawPolityLabels(ctx, dark) {
+  const k = proj.scale() ** 2;
+  const list = curBorders.filter((b) => b.area * k > 1400 && visible(b.c[0], b.c[1])).sort((a, b) => b.area - a.area);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const b of list.slice(0, 60)) {
+    const [x, y] = proj(b.c);
+    const size = Math.max(11, Math.min(17, Math.sqrt(b.area * k) / 9));
+    ctx.font = `600 ${size}px Spectral, Georgia, serif`;
+    const tw = ctx.measureText(b.cs).width;
+    if (collide([x - tw / 2 - 2, y - size / 2 - 2, x + tw / 2 + 2, y + size / 2 + 2])) continue;
+    ctx.lineWidth = 3; ctx.strokeStyle = dark ? 'rgba(0,0,0,.6)' : 'rgba(255,255,255,.7)';
+    ctx.strokeText(b.cs, x, y);
+    ctx.fillStyle = dark ? '#f1ead8' : '#2a2116';
+    ctx.fillText(b.cs, x, y);
+  }
+}
+
+/* ---------- kreslení: popředí (obchod, bubliny, popisky) ---------- */
+let markers = []; // {x,y,r,items:[...]}
+let routeHits = [];
+let itemHits = [];
+
+function layoutMarkers() {
+  markers = [];
+  const cell = 30;
+  const sorted = curEvents.slice().sort((a, b) => b.e.sl - a.e.sl);
+  for (const ce of sorted) {
+    const e = ce.e;
+    if (!visible(e.lon, e.lat)) continue;
+    const [x, y] = proj([e.lon, e.lat]);
+    let hit = null;
+    for (const m of markers) if ((m.x - x) ** 2 + (m.y - y) ** 2 < cell * cell) { hit = m; break; }
+    if (hit) hit.items.push(ce);
+    else markers.push({ x, y, items: [ce] });
+  }
+  itemHits = [];
+  for (const id of ['religions', 'currency', 'epidemics', 'railways']) {
+    const L = D.layers[id];
+    if (!L || !S.layers.has(id)) continue;
+    for (const it of layerItems(L)) {
+      if (!visible(it.lon, it.lat)) continue;
+      const [x, y] = proj([it.lon, it.lat]);
+      itemHits.push({ x, y, r: Math.max(10, Math.min(60, kmToPx(it.r) * 0.6)), it, L });
+    }
+  }
+}
+
+function drawOver(t) {
+  const ctx = octx, dark = isDark();
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  labelBoxes = labelBoxes.filter((b) => b.base);
+
+  // obchodní cesty
+  routeHits = [];
+  if (S.layers.has('trade')) {
+    const routes = routesNow();
+    const maxVol = Math.max(1, ...routes.map((r) => r.vol));
+    for (const r of routes) {
+      const line = { type: 'LineString', coordinates: r.path };
+      const wdt = 1.2 + (r.vol / maxVol) * 4.5;
+      const sel = S.selected?.type === 'route' && S.selected.r === r;
+      ctx.beginPath(); pathO(line);
+      ctx.strokeStyle = hexA(r.c, sel ? 0.6 : 0.32); ctx.lineWidth = wdt + (sel ? 3 : 2); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.setLineDash([2, 14]);
+      ctx.lineDashOffset = reduced ? 0 : -(t / 40) % 16;
+      ctx.strokeStyle = dark ? '#fff' : hexA(r.c, 1); ctx.lineWidth = wdt; ctx.stroke();
+      ctx.setLineDash([]);
+      // šipky směru
+      const pts = [];
+      for (let i = 0; i < r.path.length - 1; i++) {
+        const ip = geoInterpolate(r.path[i], r.path[i + 1]);
+        for (const f of [0.5]) {
+          const a = ip(f), b = ip(Math.min(1, f + 0.08));
+          if (visible(a[0], a[1]) && visible(b[0], b[1])) pts.push([proj(a), proj(b)]);
+        }
+        for (let s = 0; s <= 8; s++) {
+          const p = ip(s / 8);
+          if (visible(p[0], p[1])) routeHits.push({ p: proj(p), r });
+        }
+      }
+      ctx.fillStyle = hexA(r.c, 0.95);
+      for (const [a, b] of pts) arrow(ctx, a, b, 4 + wdt);
+    }
+  }
+
+  // bubliny událostí
+  const selId = S.selected?.type === 'event' ? S.selected.e.id : null;
+  for (const m of markers) {
+    const top = m.items[0].e;
+    const n = m.items.length;
+    const v = Math.max(...m.items.map((i) => i.v));
+    const rad = n > 1 ? Math.min(22, 10 + Math.sqrt(n) * 2.2) : 5 + Math.min(8, Math.sqrt(top.sl) / 1.5);
+    m.r = rad;
+    ctx.globalAlpha = v;
+    if (top.glob && !reduced) {
+      ctx.beginPath(); ctx.arc(m.x, m.y, rad + 6 + 3 * Math.sin(t / 300), 0, 2 * Math.PI);
+      ctx.fillStyle = 'rgba(255,90,60,.25)'; ctx.fill();
+    }
+    ctx.beginPath(); ctx.arc(m.x, m.y, rad, 0, 2 * Math.PI);
+    ctx.fillStyle = CATS[top.cat].color; ctx.fill();
+    ctx.lineWidth = m.items.some((i) => i.e.id === selId) ? 3.5 : 1.6;
+    ctx.strokeStyle = m.items.some((i) => i.e.id === selId) ? '#fff' : 'rgba(255,255,255,.85)'; ctx.stroke();
+    if (n > 1) {
+      ctx.fillStyle = '#fff'; ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(n > 99 ? '99+' : n, m.x, m.y + 0.5);
+    }
+    ctx.globalAlpha = 1;
+  }
+  // popisky nejvýznamnějších bublin
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  let shown = 0;
+  const limit = Math.min(18, 6 + S.zoom * 3);
+  for (const m of markers.slice().sort((a, b) => b.items[0].e.sl - a.items[0].e.sl)) {
+    if (shown >= limit) break;
+    const e = m.items[0].e;
+    const txt = e.name.length > 38 ? e.name.slice(0, 36) + '…' : e.name;
+    ctx.font = '600 12.5px Inter, sans-serif';
+    const tw = ctx.measureText(txt).width;
+    const x = m.x + m.r + 5, y = m.y;
+    if (x + tw > W - 8) continue;
+    if (collide([x - 2, y - 9, x + tw + 4, y + 9])) continue;
+    shown++;
+    ctx.lineWidth = 3.5; ctx.strokeStyle = dark ? 'rgba(4,7,12,.85)' : 'rgba(255,255,255,.9)';
+    ctx.strokeText(txt, x, y);
+    ctx.fillStyle = dark ? '#fff' : '#14202b'; ctx.fillText(txt, x, y);
+  }
+  // popisky tematických skvrn při přiblížení
+  if (S.zoom > 2.2) {
+    ctx.font = '500 11.5px Inter, sans-serif'; ctx.textAlign = 'center';
+    for (const h of itemHits.slice(0, 80)) {
+      const tw = ctx.measureText(h.it.n).width;
+      if (collide([h.x - tw / 2, h.y - 7, h.x + tw / 2, h.y + 7])) continue;
+      ctx.lineWidth = 3; ctx.strokeStyle = dark ? 'rgba(4,7,12,.8)' : 'rgba(255,255,255,.85)';
+      ctx.strokeText(h.it.n, h.x, h.y); ctx.fillStyle = dark ? '#eee' : '#222'; ctx.fillText(h.it.n, h.x, h.y);
+    }
+  }
+}
+function arrow(ctx, a, b, s) {
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  ctx.save(); ctx.translate(a[0], a[1]); ctx.rotate(ang);
+  ctx.beginPath(); ctx.moveTo(s * 0.9, 0); ctx.lineTo(-s * 0.6, s * 0.6); ctx.lineTo(-s * 0.6, -s * 0.6); ctx.closePath();
+  ctx.fill(); ctx.restore();
+}
+
+/* ---------- hlavní smyčka ---------- */
+function frame(t) {
+  const animating = S.layers.has('trade') || globalNow().length || flight;
+  if (flight) stepFlight(t);
+  if (dirty) {
+    labelBoxes = [];
+    drawBase();
+    labelBoxes.forEach((b) => (b.base = true));
+    layoutMarkers();
+    dirty = false;
+    drawOver(t);
+  } else if (animating && !reduced) {
+    if (globalNow().length) { drawBase(); labelBoxes.forEach((b) => (b.base = true)); }
+    drawOver(t);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- přelet na místo ---------- */
+let flight = null;
+function flyTo(lon, lat, zoom) {
+  const r0 = S.rot.slice(), z0 = S.zoom;
+  const r1 = [-lon, -lat];
+  // nejkratší cesta kolem
+  while (r1[0] - r0[0] > 180) r1[0] -= 360;
+  while (r1[0] - r0[0] < -180) r1[0] += 360;
+  const z1 = zoom ?? Math.max(S.zoom, 2.2);
+  if (reduced) { S.rot = r1; S.zoom = z1; dirty = true; return; }
+  flight = { t0: performance.now(), r0, r1, z0, z1, d: 900 };
+}
+function stepFlight(t) {
+  const f = flight, k = Math.min(1, (t - f.t0) / f.d), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+  S.rot = [f.r0[0] + (f.r1[0] - f.r0[0]) * e, f.r0[1] + (f.r1[1] - f.r0[1]) * e];
+  const mid = Math.min(f.z0, f.z1) * 0.8;
+  S.zoom = k < 0.5 ? f.z0 + (mid - f.z0) * (e * 2) : mid + (f.z1 - mid) * ((e - 0.5) * 2);
+  interacting = k < 1;
+  dirty = true;
+  if (k >= 1) { flight = null; interacting = false; }
+}
+
+/* ---------- ovládání myší a dotykem ---------- */
+const ptrs = new Map();
+let drag = null, moved = 0, pinch0 = null;
+over.addEventListener('pointerdown', (ev) => {
+  over.setPointerCapture(ev.pointerId);
+  ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  flight = null;
+  if (ptrs.size === 1) { drag = { x: ev.clientX, y: ev.clientY }; moved = 0; }
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: S.zoom }; }
+});
+over.addEventListener('pointermove', (ev) => {
+  if (!ptrs.has(ev.pointerId)) { hover(ev); return; }
+  ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  if (ptrs.size === 2 && pinch0) {
+    const [a, b] = [...ptrs.values()];
+    S.zoom = clampZoom(pinch0.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch0.d);
+    interacting = true; dirty = true; moved = 99; return;
+  }
+  if (!drag) return;
+  const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+  moved += Math.abs(dx) + Math.abs(dy);
+  if (moved < 4) return;
+  over.classList.add('drag');
+  const k = 180 / Math.PI / proj.scale();
+  S.rot = [S.rot[0] + dx * k, Math.max(-88, Math.min(88, S.rot[1] - dy * k))];
+  drag = { x: ev.clientX, y: ev.clientY };
+  interacting = true; dirty = true;
+});
+function endPtr(ev) {
+  ptrs.delete(ev.pointerId);
+  if (ptrs.size < 2) pinch0 = null;
+  if (ptrs.size === 0) {
+    over.classList.remove('drag');
+    if (moved < 4 && drag) click(ev.clientX, ev.clientY);
+    drag = null;
+    if (interacting) { interacting = false; dirty = true; }
+  }
+}
+over.addEventListener('pointerup', endPtr);
+over.addEventListener('pointercancel', endPtr);
+over.addEventListener('wheel', (ev) => {
+  ev.preventDefault();
+  S.zoom = clampZoom(S.zoom * Math.exp(-ev.deltaY * 0.0015));
+  dirty = true;
+  clearTimeout(wheelT); interacting = true; wheelT = setTimeout(() => { interacting = false; dirty = true; }, 160);
+}, { passive: false });
+let wheelT;
+over.addEventListener('dblclick', (ev) => {
+  const p = proj.invert([ev.clientX, ev.clientY]);
+  if (p) flyTo(p[0], p[1], clampZoom(S.zoom * 2));
+});
+const clampZoom = (z) => Math.max(0.6, Math.min(40, z));
+
+function pick(x, y) {
+  for (const m of markers) if ((m.x - x) ** 2 + (m.y - y) ** 2 <= (m.r + 4) ** 2) return { kind: 'marker', m };
+  let best = null, bd = 10;
+  for (const h of routeHits) { const d = Math.hypot(h.p[0] - x, h.p[1] - y); if (d < bd) { bd = d; best = h; } }
+  if (best) return { kind: 'route', r: best.r };
+  for (const h of itemHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'item', h };
+  if (S.layers.has('borders')) {
+    const p = proj.invert([x, y]);
+    if (p && visible(p[0], p[1])) {
+      const b = curBorders.filter((b) => geoContainsFast(b.f, p)).sort((a, b) => a.area - b.area)[0];
+      if (b) return { kind: 'polity', b };
+    }
+  }
+  return null;
+}
+const geoContainsFast = (f, p) => geoContains(f, p);
+
+function hover(ev) {
+  const h = pick(ev.clientX, ev.clientY);
+  over.classList.toggle('hot', !!h && h.kind !== 'polity');
+}
+function click(x, y) {
+  const h = pick(x, y);
+  if (!h) { if (S.selected) { S.selected = null; renderPanel(); dirty = true; } return; }
+  if (h.kind === 'marker') {
+    if (h.m.items.length === 1) selectEvent(h.m.items[0].e);
+    else {
+      // shluk: přiblížit, nebo při velkém přiblížení vypsat
+      S.selected = { type: 'cluster', items: h.m.items.map((i) => i.e) };
+      renderPanel();
+      if (S.zoom < 12) { const p = proj.invert([h.m.x, h.m.y]); flyTo(p[0], p[1], clampZoom(S.zoom * 2.2)); }
+    }
+  } else if (h.kind === 'route') { S.selected = { type: 'route', r: h.r }; renderPanel(); }
+  else if (h.kind === 'item') { S.selected = { type: 'item', it: h.h.it, L: h.h.L }; renderPanel(); }
+  else if (h.kind === 'polity') { S.selected = { type: 'polity', b: h.b }; renderPanel(); }
+  dirty = true;
+}
+function selectEvent(e, fly) {
+  S.selected = { type: 'event', e };
+  renderPanel();
+  if (fly) flyTo(e.lon, e.lat);
+  dirty = true;
+  openPanel();
+}
+
+/* ---------- panel vpravo ---------- */
+const panelBody = $('#panelBody');
+function evRow(e, showCat) {
+  const sub = showCat === true ? CATS[e.cat].name : e.region;
+  return `<li><button data-ev="${esc(e.id)}"><span class="y">${esc(fmtRange(e.y0, e.y1).replace(' – ', '–'))}</span><span class="nm">${esc(e.name)}</span><span class="rg">${esc(sub)}</span></button></li>`;
+}
+const evRowCat = (e) => evRow(e, true);
+function renderPanel() {
+  const sel = S.selected;
+  const [w0, w1] = win();
+  let h = '';
+  if (!sel) {
+    // přehled: co se dělo současně v různých částech světa
+    const by = {};
+    for (const { e, v } of curEvents) if (v === 1) (by[e.region] ||= []).push(e);
+    const order = ['Evropa', 'Asie', 'Afrika', 'Severní a Střední Amerika', 'Jižní Amerika', 'Austrálie a Oceánie'];
+    h += `<h2>Svět v letech ${esc(fmtRange(w0, w1))}</h2><p class="lead">Nejvýznamnější události, které probíhaly současně v různých částech světa.</p>`;
+    let any = false;
+    for (const r of order) {
+      const list = (by[r] || []).sort((a, b) => b.sl - a.sl).slice(0, 5);
+      if (!list.length) continue;
+      any = true;
+      h += `<h3>${esc(r)}</h3><ul class="list">${list.map(evRowCat).join('')}</ul>`;
+    }
+    const routes = S.layers.has('trade') ? routesNow() : [];
+    if (routes.length) h += `<h3>Obchodní cesty</h3><ul class="list">${routes.map((r, i) => `<li><button data-route="${i}"><span class="y">${esc(fmtYear(r.y))}</span><span class="nm">${esc(r.n)}</span><span class="rg">${esc(r.there)}</span></button></li>`).join('')}</ul>`;
+    if (!any) h += `<p class="lead">Pro toto období zatím nemáme žádné události. Zkuste delší období nebo jiné filtry.</p>`;
+  } else if (sel.type === 'event') {
+    const e = sel.e, c = CATS[e.cat];
+    const ex = D.extracts[e.id];
+    h += `<button class="back" data-back>‹ Zpět na přehled</button>`;
+    h += `<h2>${esc(e.name)}</h2><div class="when">${esc(fmtRange(e.y0, e.y1))}${e.fz ? ` <span style="font-weight:400;color:var(--mute)">(datace přibližná, ±${e.fz} let)</span>` : ''}</div>`;
+    h += `<span class="chip" style="background:${c.color}">${esc(c.name)}</span>`;
+    if (e.glob) h += `<span class="chip" style="background:var(--accent)">Celosvětová událost</span>`;
+    if (e.desc) h += `<p class="desc">${esc(e.desc)}</p>`;
+    if (ex) h += `<p class="extract">${esc(ex)}</p>`;
+    if (e.spread > 100) h += `<p class="desc">Místo je přibližné: událost se odehrávala na větším území (asi ${Math.round(e.spread)} km kolem bodu).</p>`;
+    h += `<div class="links">${e.cs ? `<a href="https://cs.wikipedia.org/wiki/${encodeURIComponent(e.cs.replace(/ /g, '_'))}" target="_blank" rel="noopener">Česká Wikipedie</a>` : ''}${e.en ? `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e.en.replace(/ /g, '_'))}" target="_blank" rel="noopener">Anglická Wikipedie</a>` : ''}<a href="https://www.wikidata.org/wiki/${esc(e.id)}" target="_blank" rel="noopener">Wikidata</a></div>`;
+    // současně jinde ve světě
+    const same = D.events.filter((o) => o !== e && S.cats.has(o.cat) && o.y0 <= e.y1 + 2 && o.y1 >= e.y0 - 2 && geoDistance([o.lon, o.lat], [e.lon, e.lat]) > 0.3).sort((a, b) => b.sl - a.sl).slice(0, 6);
+    if (same.length) h += `<h3>Mezitím jinde ve světě</h3><ul class="list">${same.map(evRow).join('')}</ul>`;
+    const near = D.events.filter((o) => o !== e && Math.abs(o.y0 - e.y0) <= 30 && geoDistance([o.lon, o.lat], [e.lon, e.lat]) < 0.08).sort((a, b) => b.sl - a.sl).slice(0, 4);
+    if (near.length) h += `<h3>Ve stejné oblasti ±30 let</h3><ul class="list">${near.map(evRow).join('')}</ul>`;
+  } else if (sel.type === 'cluster') {
+    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${sel.items.length} událostí v této oblasti</h2><ul class="list">${sel.items.sort((a, b) => b.sl - a.sl).slice(0, 40).map(evRow).join('')}</ul>`;
+  } else if (sel.type === 'route') {
+    const r = sel.r;
+    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(r.n)}</h2><div class="when">${esc(r.e ? fmtRange(r.y, r.e) : 'od ' + fmtYear(r.y))}</div>`;
+    h += `<span class="chip" style="background:${esc(r.c)}">Obchod</span>`;
+    h += `<h3>Směrem šipek putovalo</h3><p>${esc(r.there)}</p><h3>Zpět putovalo</h3><p>${esc(r.back)}</p>`;
+    if (r.t) h += `<p class="extract">${esc(r.t)}</p>`;
+    h += `<p class="desc">Zdroj: ${esc(D.layers.trade.source)}</p>`;
+  } else if (sel.type === 'item') {
+    const { it, L } = sel, g = L.groups[it.g];
+    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(it.n)}</h2><div class="when">${esc(it.e != null ? fmtRange(it.y, it.e) : 'od ' + fmtYear(it.y))}</div>`;
+    h += `<span class="chip" style="background:${esc(g.color)}">${esc(L.name)}: ${esc(g.name)}</span>`;
+    if (it.t) h += `<p class="extract">${esc(it.t)}</p>`;
+    h += `<p class="desc">Barevná skvrna ukazuje přibližnou oblast (poloměr asi ${it.r} km), ne přesnou hranici. Zdroj: ${esc(L.source)}</p>`;
+  } else if (sel.type === 'polity') {
+    const b = sel.b;
+    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(b.cs)}</h2>`;
+    if (b.cs !== b.name) h += `<p class="desc">${esc(b.name)}</p>`;
+    if (b.rulerCs) h += `<p>Pod nadvládou: <b>${esc(b.rulerCs)}</b></p>`;
+    h += `<p class="desc">Hranice podle mapy pro rok ${esc(fmtYear(curBorderYear))}. Přesnost hranic: ${['', 'přibližná', 'středně přesná', 'přesná (mezinárodně uznaná)'][b.prec] || 'přibližná'}.</p>`;
+    const inside = D.events.filter((o) => S.cats.has(o.cat) && o.y0 <= w1 && o.y1 >= w0 && geoContains(b.f, [o.lon, o.lat])).sort((a, c) => c.sl - a.sl).slice(0, 8);
+    if (inside.length) h += `<h3>Události na tomto území v letech ${esc(fmtRange(w0, w1))}</h3><ul class="list">${inside.map(evRow).join('')}</ul>`;
+  }
+  panelBody.innerHTML = h;
+  panelBody.scrollTop = 0;
+}
+const byId = new Map();
+panelBody.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.dataset.back != null) { S.selected = null; renderPanel(); dirty = true; return; }
+  if (b.dataset.ev) {
+    const e = byId.get(b.dataset.ev);
+    if (e) { ensureVisible(e); selectEvent(e, true); }
+  }
+  if (b.dataset.route) {
+    const r = routesNow()[+b.dataset.route];
+    if (r) { S.selected = { type: 'route', r }; renderPanel(); const m = r.path[Math.floor(r.path.length / 2)]; flyTo(m[0], m[1], Math.min(S.zoom, 1.6)); }
+  }
+});
+function ensureVisible(e) {
+  // když uživatel klikne na událost mimo aktuální období, posuneme čas
+  const [w0, w1] = win();
+  if (e.y1 < w0 || e.y0 > w1) setYear(Math.round((e.y0 + e.y1) / 2));
+  if (!S.cats.has(e.cat)) { S.cats.add(e.cat); renderSide(); }
+}
+function openPanel() { $('#panel').classList.remove('min'); }
+$('#panelToggle').addEventListener('click', () => $('#panel').classList.toggle('min'));
+
+/* ---------- levý panel: vrstvy a kategorie ---------- */
+const LAYER_UI = [
+  { id: 'borders', name: 'Říše a státy', color: '#b08d57', from: MIN_Y },
+  { id: 'events', name: 'Události (bubliny)', color: '#ff5a3c', from: MIN_Y },
+  { id: 'trade', name: 'Obchod', color: '#d4442a' },
+  { id: 'religions', name: 'Náboženství', color: '#8e44ad' },
+  { id: 'currency', name: 'Měna', color: '#d4a017' },
+  { id: 'epidemics', name: 'Epidemie', color: '#2b2b2b' },
+  { id: 'railways', name: 'Železnice', color: '#0f8b8d' },
+];
+function renderSide() {
+  const [, w1] = win();
+  let h = '';
+  for (const l of LAYER_UI) {
+    const L = D.layers[l.id];
+    const from = l.from ?? L?.from ?? MIN_Y;
+    if (w1 < from) continue; // vrstva se objeví až s příslušnou dobou
+    const isNew = from > MIN_Y && !S.seenLayers.has(l.id);
+    h += `<label class="opt"><input type="checkbox" data-layer="${l.id}" ${S.layers.has(l.id) ? 'checked' : ''}><span class="dot" style="background:${l.color}"></span>${esc(l.name)}${isNew ? '<span class="new">nové</span>' : ''}</label>`;
+    if (L && S.layers.has(l.id)) {
+      h += `<div class="legend"><p>${esc(L.desc)}</p>`;
+      if (L.groups) {
+        const used = new Set(layerItems(L).map((i) => i.g));
+        h += Object.entries(L.groups).filter(([k]) => used.has(k)).map(([, g]) => `<span><i style="background:${g.color}"></i>${esc(g.name)}</span>`).join('');
+      }
+      h += `</div>`;
+    }
+  }
+  $('#layers').innerHTML = h;
+  const cnt = {};
+  const [w0] = win();
+  for (const e of D.events) if (eventVisibility(e, w0, w1) > 0) cnt[e.cat] = (cnt[e.cat] || 0) + 1;
+  $('#cats').innerHTML = Object.entries(CATS).filter(([k]) => D.events.some((e) => e.cat === k)).map(([k, c]) =>
+    `<label class="opt"><input type="checkbox" data-cat="${k}" ${S.cats.has(k) ? 'checked' : ''}><span class="dot" style="background:${c.color}"></span>${esc(c.name)}<span class="cnt">${cnt[k] || 0}</span></label>`).join('');
+}
+$('#side').addEventListener('change', (ev) => {
+  const t = ev.target;
+  if (t.dataset.layer) {
+    t.checked ? S.layers.add(t.dataset.layer) : S.layers.delete(t.dataset.layer);
+    S.seenLayers.add(t.dataset.layer);
+  }
+  if (t.dataset.cat) t.checked ? S.cats.add(t.dataset.cat) : S.cats.delete(t.dataset.cat);
+  computeEvents(); renderSide(); renderPanel(); dirty = true; save();
+});
+$('#btnLayers').addEventListener('click', () => {
+  const s = $('#side'); s.classList.toggle('open');
+  $('#btnLayers').setAttribute('aria-expanded', s.classList.contains('open'));
+});
+
+/* ---------- čas ---------- */
+const slider = $('#slider');
+async function setYear(y, fromSlider) {
+  S.year = Math.max(MIN_Y, Math.min(MAX_Y, Math.round(y)));
+  if (S.year === 0) S.year = 1;
+  if (!fromSlider) slider.value = Math.round(yearToPos(S.year) * 10000);
+  $('#yearLabel').textContent = fmtYear(S.year);
+  const [w0, w1] = win();
+  $('#rangeLabel').textContent = S.span > 1 ? `období ${fmtRange(w0, w1)}` : '';
+  for (const b of document.querySelectorAll('#eras button')) b.setAttribute('aria-pressed', +b.dataset.y === S.year && +b.dataset.s === S.span);
+  const by = borderYearFor(S.year);
+  if (by !== curBorderYear) {
+    const feats = await loadBorders(by);
+    curBorders = feats; curBorderYear = by;
+  }
+  computeEvents();
+  if (S.selected && S.selected.type !== 'event') S.selected = null;
+  renderSide(); renderPanel();
+  dirty = true;
+  writeHash();
+}
+slider.addEventListener('input', () => setYear(niceYear(posToYear(slider.value / 10000)), true));
+$('#span').addEventListener('change', (ev) => { S.span = +ev.target.value; setYear(S.year); save(); });
+function stepSize() { return Math.max(1, S.span >= 100 ? S.span / 2 : S.span); }
+$('#btnPrev').addEventListener('click', () => setYear(S.year - stepSize()));
+$('#btnNext').addEventListener('click', () => setYear(S.year + stepSize()));
+let playT = null;
+$('#btnPlay').addEventListener('click', () => {
+  S.playing = !S.playing;
+  $('#btnPlay').textContent = S.playing ? '❚❚' : '▶';
+  $('#btnPlay').setAttribute('aria-label', S.playing ? 'Zastavit' : 'Přehrát');
+  clearInterval(playT);
+  if (S.playing) playT = setInterval(() => {
+    const p = yearToPos(S.year) + 0.0025;
+    if (p >= 1) { $('#btnPlay').click(); return; }
+    let ny = Math.round(posToYear(p));
+    if (ny <= S.year) ny = S.year + 1;
+    setYear(ny);
+  }, 140);
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.target.matches('input,select,textarea') && ev.target !== slider) return;
+  if (ev.key === 'ArrowLeft' && ev.target !== slider) { setYear(S.year - stepSize()); ev.preventDefault(); }
+  if (ev.key === 'ArrowRight' && ev.target !== slider) { setYear(S.year + stepSize()); ev.preventDefault(); }
+  if (ev.key === '+' || ev.key === '=') { S.zoom = clampZoom(S.zoom * 1.3); dirty = true; }
+  if (ev.key === '-') { S.zoom = clampZoom(S.zoom / 1.3); dirty = true; }
+});
+function renderEras() {
+  $('#eras').innerHTML = ERAS.map(([n, y, s]) => `<button data-y="${y}" data-s="${s}">${esc(n)}</button>`).join('');
+  $('#ticks').innerHTML = [-3000, -1000, 1, 1000, 1500, 1800, 1900, 2000].map((y) => `<span style="left:${(yearToPos(y) * 100).toFixed(2)}%">${y === 1 ? '0' : y < 0 ? -y + ' př.' : y}</span>`).join('').replace('<span style="left:0.00%"', '<span style="left:0;transform:none"').replace('<span style="left:100.00%"', '<span style="right:0;transform:none"');
+}
+$('#eras').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  S.span = +b.dataset.s; $('#span').value = String(S.span);
+  setYear(+b.dataset.y);
+});
+
+/* ---------- celosvětové události nahoře ---------- */
+function renderGlobal() {
+  const g = globalNow();
+  $('#global').innerHTML = g.map((x, i) => `<button data-g="${i}">Celosvětově: ${esc(x.name)}</button>`).join('');
+}
+$('#global').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const x = globalNow()[+b.dataset.g];
+  if (x.ev) selectEvent(x.ev, true);
+  else { S.selected = { type: 'item', it: { ...x.item, r: 20000 }, L: x.layer }; renderPanel(); openPanel(); }
+});
+
+/* ---------- adresa a uložené nastavení ---------- */
+function writeHash() {
+  const h = S.year < 0 ? `rok-pr-${-S.year}` : `rok-${S.year}`;
+  if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
+  renderGlobal();
+}
+function readHash() {
+  const m = location.hash.match(/^#rok-(pr-)?(\d+)$/);
+  return m ? (m[1] ? -m[2] : +m[2]) : null;
+}
+function save() {
+  try { localStorage.setItem('globus', JSON.stringify({ span: S.span, layers: [...S.layers], cats: [...S.cats], seen: [...S.seenLayers] })); } catch (e) { /* bez úložiště */ }
+}
+function restore() {
+  try {
+    const s = JSON.parse(localStorage.getItem('globus') || 'null');
+    if (!s) return;
+    S.span = s.span || S.span;
+    S.layers = new Set(s.layers || S.layers);
+    S.cats = new Set(s.cats || S.cats);
+    S.seenLayers = new Set(s.seen || []);
+  } catch (e) { /* bez úložiště */ }
+}
+addEventListener('hashchange', () => { const y = readHash(); if (y != null && y !== S.year) setYear(y); });
+
+/* ---------- O datech ---------- */
+$('#btnAbout').addEventListener('click', () => $('#about').showModal());
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { dirty = true; });
+new MutationObserver(() => { dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* ---------- načtení ---------- */
+async function getJSON(url, track) {
+  const res = await fetch(url);
+  if (!track || !res.body) return res.json();
+  const reader = res.body.getReader(); const chunks = []; let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value); got += value.length; track(got);
+  }
+  const all = new Uint8Array(got); let o = 0;
+  for (const c of chunks) { all.set(c, o); o += c.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+async function init() {
+  restore();
+  if (innerWidth <= 860) $('#panel').classList.add('min');
+  $('#span').value = String(S.span);
+  renderEras();
+  const ro = new ResizeObserver(resize); ro.observe(document.body);
+  resize();
+  const pct = $('#loadPct');
+  const [manifest, l110, l50, names] = await Promise.all([
+    getJSON('data/manifest.json'), getJSON('data/base/land-110m.json'), getJSON('data/base/land-50m.json'), getJSON('data/names_cs.json')]);
+  D.land110 = feature(l110, l110.objects.land);
+  D.land50 = feature(l50, l50.objects.land);
+  D.names = names;
+  D.borderYears = manifest.borders;
+  const evs = await getJSON('data/events.json', (n) => { pct.textContent = `${(n / 1048576).toFixed(1)} MB`; });
+  D.events = evs.map((a) => ({ id: a[0], cat: a[1], name: a[2], y0: a[3], y1: a[4], fz: a[5], lon: a[6], lat: a[7], spread: a[8], sl: a[9], desc: a[10], cs: a[11], en: a[12], glob: a[13], region: region(a[6], a[7]) }));
+  for (const e of D.events) byId.set(e.id, e);
+  const ls = await Promise.all(LAYER_FILES.map((f) => getJSON(`data/layers/${f}.json`)));
+  LAYER_FILES.forEach((f, i) => { D.layers[f === 'religions' ? 'religions' : f] = ls[i]; });
+  const y0 = readHash();
+  await setYear(y0 ?? S.year);
+  $('#loading').classList.add('done');
+  requestAnimationFrame(frame);
+  // úryvky z Wikipedie se načtou na pozadí
+  getJSON('data/extracts.json').then((x) => { D.extracts = x; if (S.selected?.type === 'event') renderPanel(); }).catch(() => {});
+}
+init().catch((err) => { $('#loading').firstElementChild.textContent = 'Nepodařilo se načíst data: ' + err.message; });
