@@ -34,7 +34,7 @@
    "color": "#e3b505"
   },
   "tur": {
-   "name": "Turkické a mongolské",
+   "name": "Turkické, mongolské a tunguzské",
    "color": "#8d6e63"
   },
   "ura": {
@@ -46,7 +46,7 @@
    "color": "#d81b60"
   },
   "aus": {
-   "name": "Austronéské a austroasijské",
+   "name": "Austronéské, austroasijské a další jazyky jv. Asie",
    "color": "#00acc1"
   },
   "nig": {
@@ -1029,6 +1029,922 @@
    "lon": 28.0,
    "r": 1100,
    "t": "Luo, kanuri, dinka, masajština – jazyky Sahelu a horního Nilu."
+  },
+  {
+   "g": "sla",
+   "n": "Lužická srbština",
+   "y": 1000,
+   "lat": 51.3,
+   "lon": 14.3,
+   "r": 70,
+   "t": "Nejmenší slovanský jazyk – horní a dolní lužická srbština v Sasku a Braniborsku. Dnes asi 20–30 tisíc mluvčích, dolní lužičtina je vážně ohrožená."
+  },
+  {
+   "g": "sla",
+   "n": "Polabština",
+   "y": 900,
+   "e": 1756,
+   "lat": 53.0,
+   "lon": 11.0,
+   "r": 120,
+   "t": "Jazyk polabských Slovanů na Labi. Poslední mluvčí zemřeli kolem roku 1750; dochoval se jen krátký slovník."
+  },
+  {
+   "g": "sla",
+   "n": "Kašubština",
+   "y": 1000,
+   "lat": 54.3,
+   "lon": 18.0,
+   "r": 80,
+   "t": "Západoslovanský jazyk na pobřeží u Gdaňsku, asi 100 tisíc aktivních mluvčích."
+  },
+  {
+   "g": "sla",
+   "n": "Rusínština",
+   "y": 1300,
+   "lat": 48.7,
+   "lon": 22.8,
+   "r": 150,
+   "t": "Východoslovanský jazyk Podkarpatí a východního Slovenska; na Slovensku uznán jako spisovný jazyk roku 1995."
+  },
+  {
+   "g": "sla",
+   "n": "Ukrajinština",
+   "y": 1300,
+   "lat": 49.0,
+   "lon": 31.5,
+   "r": 600,
+   "t": "Asi 35 milionů rodilých mluvčích; spisovná ukrajinština se ustálila v 19. století."
+  },
+  {
+   "g": "sla",
+   "n": "Běloruština",
+   "y": 1300,
+   "lat": 53.7,
+   "lon": 28.0,
+   "r": 300,
+   "t": "Úřední jazyk Litevského velkoknížectví; dnes ji v běžném životě silně vytlačuje ruština."
+  },
+  {
+   "g": "rom",
+   "n": "Katalánština",
+   "y": 900,
+   "lat": 41.6,
+   "lon": 1.7,
+   "r": 200,
+   "t": "Asi 10 milionů mluvčích v Katalánsku, Valencii, na Baleárech a v Andoře."
+  },
+  {
+   "g": "rom",
+   "n": "Galicijština",
+   "y": 900,
+   "lat": 42.8,
+   "lon": -8.0,
+   "r": 120,
+   "t": "Blízká příbuzná portugalštiny na severozápadě Španělska; asi 2,4 milionu mluvčích."
+  },
+  {
+   "g": "rom",
+   "n": "Okcitánština",
+   "y": 900,
+   "lat": 44.0,
+   "lon": 2.5,
+   "r": 280,
+   "t": "Jazyk trubadúrů jižní Francie (langue d’oc). Francouzština ji vytlačila; dnes jí plynně mluví jen několik set tisíc lidí."
+  },
+  {
+   "g": "rom",
+   "n": "Rétorománština",
+   "y": 800,
+   "lat": 46.7,
+   "lon": 9.6,
+   "r": 60,
+   "t": "Čtvrtý národní jazyk Švýcarska, asi 60 tisíc mluvčích v Graubündenu."
+  },
+  {
+   "g": "rom",
+   "n": "Sardinština",
+   "y": 900,
+   "lat": 40.1,
+   "lon": 9.0,
+   "r": 130,
+   "t": "Románský jazyk nejbližší latině; asi milion mluvčích, mladí však přecházejí k italštině."
+  },
+  {
+   "g": "rom",
+   "n": "Dalmatština",
+   "y": 900,
+   "e": 1898,
+   "lat": 44.0,
+   "lon": 15.5,
+   "r": 150,
+   "t": "Románský jazyk jadranského pobřeží. Poslední mluvčí Tuone Udaina zemřel roku 1898 na ostrově Krk."
+  },
+  {
+   "g": "rom",
+   "n": "Arumunština",
+   "y": 1000,
+   "lat": 40.5,
+   "lon": 21.5,
+   "r": 150,
+   "t": "Románský jazyk pastevců na Balkáně (Řecko, Albánie, Severní Makedonie), asi 250 tisíc mluvčích."
+  },
+  {
+   "g": "rom",
+   "n": "Ladino (židovská španělština)",
+   "y": 1492,
+   "lat": 41.0,
+   "lon": 28.97,
+   "r": 300,
+   "t": "Jazyk sefardských Židů vyhnaných ze Španělska roku 1492, kteří se usadili hlavně v Osmanské říši. Dnes vážně ohrožený."
+  },
+  {
+   "g": "rom",
+   "n": "Papiamento",
+   "y": 1700,
+   "lat": 12.2,
+   "lon": -69.0,
+   "r": 60,
+   "t": "Kreolský jazyk Arubu, Bonairu a Curaçaa ze španělštiny, portugalštiny a nizozemštiny."
+  },
+  {
+   "g": "ger",
+   "n": "Fríština",
+   "y": 800,
+   "lat": 53.2,
+   "lon": 5.8,
+   "r": 90,
+   "t": "Nejbližší příbuzná angličtiny; asi 450 tisíc mluvčích v nizozemském Frísku a na severu Německa."
+  },
+  {
+   "g": "ger",
+   "n": "Lucemburština",
+   "y": 1100,
+   "lat": 49.7,
+   "lon": 6.1,
+   "r": 50,
+   "t": "Moselsko-franské nářečí, od roku 1984 národní jazyk Lucemburska."
+  },
+  {
+   "g": "ger",
+   "n": "Islandština",
+   "y": 874,
+   "lat": 64.9,
+   "lon": -18.5,
+   "r": 220,
+   "t": "Islandština se od vikingské doby změnila tak málo, že Islanďané čtou středověké ságy bez překladu. Asi 350 tisíc mluvčích."
+  },
+  {
+   "g": "ger",
+   "n": "Faerština",
+   "y": 850,
+   "lat": 62.0,
+   "lon": -6.9,
+   "r": 60,
+   "t": "Asi 70 tisíc mluvčích na Faerských ostrovech."
+  },
+  {
+   "g": "ger",
+   "n": "Gótština na Krymu",
+   "y": 500,
+   "e": 1700,
+   "lat": 44.6,
+   "lon": 34.0,
+   "r": 100,
+   "t": "Poslední zbytky gótštiny zapsal vlámský diplomat na Krymu v 16. století."
+  },
+  {
+   "g": "ie",
+   "n": "Irština",
+   "y": 500,
+   "lat": 53.3,
+   "lon": -8.5,
+   "r": 200,
+   "t": "Nejstarší literatura v národním jazyce v západní Evropě. Po hladomoru (1845–1849) prudce ubyla; dnes asi 70 tisíc denních mluvčích."
+  },
+  {
+   "g": "ie",
+   "n": "Velština",
+   "y": 600,
+   "lat": 52.4,
+   "lon": -3.7,
+   "r": 110,
+   "t": "Nejživější keltský jazyk – asi 900 tisíc mluvčích, povinná výuka ve školách ve Walesu."
+  },
+  {
+   "g": "ie",
+   "n": "Skotská gaelština",
+   "y": 500,
+   "lat": 57.4,
+   "lon": -5.5,
+   "r": 140,
+   "t": "Asi 60 tisíc mluvčích na Hebridách a ve Vysočině."
+  },
+  {
+   "g": "ie",
+   "n": "Bretonština",
+   "y": 500,
+   "lat": 48.2,
+   "lon": -3.5,
+   "r": 100,
+   "t": "Přinesli ji britští Keltové prchající před Anglosasy; asi 200 tisíc mluvčích ve francouzské Bretani."
+  },
+  {
+   "g": "ie",
+   "n": "Kornština",
+   "y": 500,
+   "lat": 50.3,
+   "lon": -5.0,
+   "r": 60,
+   "t": "Keltský jazyk Cornwallu; vymřel v 18. století, ve 20. století byl obnoven a dnes má několik set plynných mluvčích."
+  },
+  {
+   "g": "ie",
+   "n": "Manština",
+   "y": 500,
+   "lat": 54.2,
+   "lon": -4.5,
+   "r": 30,
+   "t": "Keltský jazyk ostrova Man. Poslední rodilý mluvčí Ned Maddrell zemřel roku 1974; dnes se jazyk obnovuje."
+  },
+  {
+   "g": "ie",
+   "n": "Albánština",
+   "y": 600,
+   "lat": 41.2,
+   "lon": 20.0,
+   "r": 200,
+   "t": "Samostatná větev indoevropských jazyků; asi 7,5 milionu mluvčích. Nejstarší souvislý text pochází z roku 1555."
+  },
+  {
+   "g": "ie",
+   "n": "Litevština",
+   "y": 900,
+   "lat": 55.3,
+   "lon": 23.9,
+   "r": 170,
+   "t": "Jeden z nejarchaičtějších živých indoevropských jazyků, v mnohém blízký sanskrtu. Asi 3 miliony mluvčích."
+  },
+  {
+   "g": "ie",
+   "n": "Lotyština",
+   "y": 900,
+   "lat": 56.9,
+   "lon": 25.0,
+   "r": 150,
+   "t": "Asi 1,5 milionu mluvčích; s litevštinou tvoří baltskou větev."
+  },
+  {
+   "g": "ie",
+   "n": "Staropruština",
+   "y": 900,
+   "e": 1700,
+   "lat": 54.5,
+   "lon": 20.5,
+   "r": 150,
+   "t": "Baltský jazyk Prusů, které podmanil Řád německých rytířů. Vymřel na přelomu 17. a 18. století."
+  },
+  {
+   "g": "ie",
+   "n": "Tocharština",
+   "y": 300,
+   "e": 900,
+   "lat": 41.7,
+   "lon": 82.9,
+   "r": 300,
+   "t": "Nejvýchodnější indoevropský jazyk – mluvilo se jím v oázách dnešního Sin-ťiangu. Doložen v buddhistických rukopisech."
+  },
+  {
+   "g": "afr",
+   "n": "Maltština",
+   "y": 1000,
+   "lat": 35.9,
+   "lon": 14.4,
+   "r": 40,
+   "t": "Jediný semitský jazyk psaný latinkou a úřední jazyk Evropské unie; vychází ze sicilské arabštiny."
+  },
+  {
+   "g": "ura",
+   "n": "Karelština a vepština",
+   "y": 800,
+   "lat": 63.0,
+   "lon": 33.0,
+   "r": 250,
+   "t": "Finské jazyky ruské Karélie, dnes ohrožené."
+  },
+  {
+   "g": "ura",
+   "n": "Livonština",
+   "y": 1000,
+   "e": 2013,
+   "lat": 57.6,
+   "lon": 22.3,
+   "r": 60,
+   "t": "Ugrofinský jazyk na lotyšském pobřeží. Poslední rodilá mluvčí Grizelda Kristiņa zemřela roku 2013."
+  },
+  {
+   "g": "ura",
+   "n": "Marijština, mordvinština a udmurtština",
+   "y": 800,
+   "lat": 56.5,
+   "lon": 48.0,
+   "r": 500,
+   "t": "Ugrofinské jazyky Povolží, každým mluví statisíce lidí."
+  },
+  {
+   "g": "ura",
+   "n": "Chantyjština a mansijština",
+   "y": 1000,
+   "lat": 62.0,
+   "lon": 68.0,
+   "r": 500,
+   "t": "Obskougrické jazyky západní Sibiře – nejbližší příbuzní maďarštiny."
+  },
+  {
+   "g": "ura",
+   "n": "Něnečtina a samojedské jazyky",
+   "y": 1000,
+   "lat": 68.0,
+   "lon": 70.0,
+   "r": 700,
+   "t": "Jazyky sobích pastevců arktické tundry."
+  },
+  {
+   "g": "tur",
+   "n": "Gagauzština",
+   "y": 1800,
+   "lat": 46.3,
+   "lon": 28.6,
+   "r": 70,
+   "t": "Turkický jazyk pravoslavných Gagauzů v Moldavsku."
+  },
+  {
+   "g": "tur",
+   "n": "Krymská tatarština",
+   "y": 1300,
+   "lat": 45.0,
+   "lon": 34.0,
+   "r": 140,
+   "t": "Krymští Tataři byli roku 1944 hromadně deportováni do Střední Asie; jazyk je dnes ohrožený."
+  },
+  {
+   "g": "tur",
+   "n": "Čuvaština",
+   "y": 900,
+   "lat": 55.5,
+   "lon": 47.0,
+   "r": 150,
+   "t": "Jediný živý zástupce bulharské (ogurské) větve turkických jazyků."
+  },
+  {
+   "g": "tur",
+   "n": "Ujgurština",
+   "y": 900,
+   "lat": 41.0,
+   "lon": 83.0,
+   "r": 600,
+   "t": "Turkický jazyk Sin-ťiangu, asi 10 milionů mluvčích."
+  },
+  {
+   "g": "tur",
+   "n": "Jakutština",
+   "y": 1300,
+   "lat": 63.0,
+   "lon": 125.0,
+   "r": 1000,
+   "t": "Nejsevernější turkický jazyk, jazyk Jakutska."
+  },
+  {
+   "g": "tur",
+   "n": "Mandžuština",
+   "y": 1600,
+   "lat": 45.0,
+   "lon": 127.0,
+   "r": 500,
+   "t": "Jazyk dynastie Čching, která vládla Číně (1644–1912). Dnes jím mluví jen několik desítek starších lidí."
+  },
+  {
+   "g": "tur",
+   "n": "Evenkština a tunguzské jazyky",
+   "y": 1000,
+   "lat": 62.0,
+   "lon": 105.0,
+   "r": 1200,
+   "t": "Tunguzské jazyky lovců a pastevců východní Sibiře."
+  },
+  {
+   "g": "oth",
+   "n": "Čečenština a inguština",
+   "y": 1000,
+   "lat": 43.2,
+   "lon": 45.7,
+   "r": 100,
+   "t": "Nachsko-dagestánské jazyky severního Kavkazu, čečenštinou mluví asi 1,7 milionu lidí."
+  },
+  {
+   "g": "oth",
+   "n": "Dagestánské jazyky",
+   "y": 1000,
+   "lat": 42.5,
+   "lon": 47.0,
+   "r": 150,
+   "t": "V Dagestánu se na území menším než Česko mluví přes 30 jazyky – avarsky, lezginsky, darginsky, lakovsky…"
+  },
+  {
+   "g": "oth",
+   "n": "Abcházština a čerkeština",
+   "y": 1000,
+   "lat": 43.5,
+   "lon": 41.0,
+   "r": 180,
+   "t": "Severozápadokavkazské jazyky s neobvykle mnoha souhláskami. Ubychština, jejíž poslední mluvčí zemřel roku 1992, jich měla přes 80."
+  },
+  {
+   "g": "ii",
+   "n": "Osetština",
+   "y": 900,
+   "lat": 42.9,
+   "lon": 44.3,
+   "r": 90,
+   "t": "Poslední potomek jazyka Skythů a Alanů na severním Kavkaze."
+  },
+  {
+   "g": "afr",
+   "n": "Novoaramejské jazyky",
+   "y": 900,
+   "lat": 37.3,
+   "lon": 42.5,
+   "r": 200,
+   "t": "Asyřané a Chaldejci v pohraničí Turecka, Iráku a Íránu stále mluví aramejsky – jazykem z doby Ježíše."
+  },
+  {
+   "g": "ii",
+   "n": "Sogdština",
+   "y": -300,
+   "e": 1000,
+   "lat": 39.6,
+   "lon": 66.9,
+   "r": 350,
+   "t": "Jazyk obchodníků Hedvábné stezky ze Samarkandu; jejím jediným potomkem je jagnóbština v Tádžikistánu."
+  },
+  {
+   "g": "ii",
+   "n": "Pamírské jazyky",
+   "y": 1000,
+   "lat": 37.8,
+   "lon": 72.0,
+   "r": 150,
+   "t": "Desítka malých íránských jazyků horských údolí Pamíru (šughnánština, wachánština…)."
+  },
+  {
+   "g": "ii",
+   "n": "Balúčština",
+   "y": 1000,
+   "lat": 27.5,
+   "lon": 63.0,
+   "r": 350,
+   "t": "Asi 8 milionů mluvčích v Pákistánu, Íránu a Afghánistánu."
+  },
+  {
+   "g": "oth",
+   "n": "Burušaski",
+   "y": 1000,
+   "lat": 36.3,
+   "lon": 74.6,
+   "r": 60,
+   "t": "Izolovaný jazyk údolí Hunza v pákistánských horách bez jakýchkoli známých příbuzných."
+  },
+  {
+   "g": "ii",
+   "n": "Nepálština",
+   "y": 1500,
+   "lat": 28.2,
+   "lon": 84.0,
+   "r": 250,
+   "t": "Úřední jazyk Nepálu, asi 25 milionů mluvčích."
+  },
+  {
+   "g": "sin",
+   "n": "Névárština",
+   "y": 800,
+   "lat": 27.7,
+   "lon": 85.3,
+   "r": 60,
+   "t": "Jazyk Névárů z Káthmándského údolí s bohatou literaturou od 14. století."
+  },
+  {
+   "g": "ii",
+   "n": "Sinhálština",
+   "y": -500,
+   "lat": 7.5,
+   "lon": 80.7,
+   "r": 170,
+   "t": "Indoárijský jazyk, který se na Srí Lanku dostal z pevniny ve 2. polovině 1. tisíciletí př. n. l."
+  },
+  {
+   "g": "ii",
+   "n": "Dhivehi (maledivština)",
+   "y": 500,
+   "lat": 4.2,
+   "lon": 73.5,
+   "r": 150,
+   "t": "Jazyk Malediv s vlastním písmem thaana psaným zprava doleva."
+  },
+  {
+   "g": "aus",
+   "n": "Santálština a mundské jazyky",
+   "y": -1000,
+   "lat": 23.5,
+   "lon": 86.5,
+   "r": 300,
+   "t": "Austroasijské jazyky východní Indie; santálštinou mluví asi 7 milionů lidí."
+  },
+  {
+   "g": "aus",
+   "n": "Khásí",
+   "y": 0,
+   "lat": 25.5,
+   "lon": 91.8,
+   "r": 80,
+   "t": "Austroasijský jazyk indického státu Méghálaja."
+  },
+  {
+   "g": "sin",
+   "n": "Tibetobarmské jazyky severovýchodní Indie",
+   "y": 0,
+   "lat": 26.0,
+   "lon": 94.0,
+   "r": 300,
+   "t": "Desítky jazyků v Nágálandu, Manípuru a Mizóramu."
+  },
+  {
+   "g": "aus",
+   "n": "Hmongština a mienské jazyky",
+   "y": 1000,
+   "lat": 25.0,
+   "lon": 106.0,
+   "r": 400,
+   "t": "Hmongové se z jižní Číny přesunuli do Vietnamu, Laosu a Thajska, po válce ve Vietnamu i do USA."
+  },
+  {
+   "g": "aus",
+   "n": "Čamština",
+   "y": 200,
+   "lat": 12.0,
+   "lon": 108.8,
+   "r": 200,
+   "t": "Jazyk království Čampa – austronéský jazyk na pevnině jihovýchodní Asie."
+  },
+  {
+   "g": "oth",
+   "n": "Ajnština",
+   "y": 1000,
+   "lat": 43.5,
+   "lon": 143.0,
+   "r": 450,
+   "t": "Izolovaný jazyk původních obyvatel Hokkaidó a Sachalinu. Japonská asimilace ho téměř vyhubila, plynně jím mluví jen hrstka lidí."
+  },
+  {
+   "g": "oth",
+   "n": "Rjúkjúské jazyky",
+   "y": 1000,
+   "lat": 26.3,
+   "lon": 127.8,
+   "r": 200,
+   "t": "Jazyky Okinawy a souostroví Rjúkjú, příbuzné japonštině; všechny jsou ohrožené."
+  },
+  {
+   "g": "oth",
+   "n": "Ketština",
+   "y": 1000,
+   "lat": 63.0,
+   "lon": 87.0,
+   "r": 300,
+   "t": "Poslední jenisejský jazyk střední Sibiře; zbylo jen několik desítek mluvčích. Možná je vzdáleně příbuzný jazykům na-dené v Americe."
+  },
+  {
+   "g": "oth",
+   "n": "Čukotština a korjačtina",
+   "y": 1000,
+   "lat": 66.0,
+   "lon": 172.0,
+   "r": 600,
+   "t": "Čukotsko-kamčatské jazyky na nejvýchodnějším cípu Asie."
+  },
+  {
+   "g": "oth",
+   "n": "Nivchština",
+   "y": 1000,
+   "lat": 52.5,
+   "lon": 141.5,
+   "r": 200,
+   "t": "Izolovaný jazyk ústí Amuru a Sachalinu."
+  },
+  {
+   "g": "oth",
+   "n": "Jukagirština",
+   "y": 1000,
+   "lat": 68.0,
+   "lon": 150.0,
+   "r": 500,
+   "t": "Malá jazyková rodina severovýchodní Sibiře, téměř vymřelá."
+  },
+  {
+   "g": "afr",
+   "n": "Koptština",
+   "y": 300,
+   "e": 1700,
+   "lat": 27.0,
+   "lon": 31.0,
+   "r": 300,
+   "t": "Poslední fáze egyptštiny psaná řeckou abecedou. Jako mluvený jazyk zanikla kolem 17. století, v liturgii koptské církve žije dodnes."
+  },
+  {
+   "g": "afr",
+   "n": "Tigriňa a tigre",
+   "y": 500,
+   "lat": 15.3,
+   "lon": 38.9,
+   "r": 200,
+   "t": "Semitské jazyky Eritreje a severní Etiopie."
+  },
+  {
+   "g": "afr",
+   "n": "Oromština",
+   "y": 1500,
+   "lat": 8.0,
+   "lon": 38.5,
+   "r": 450,
+   "t": "Kušitský jazyk, mateřština asi 40 milionů lidí – největší jazyk Etiopie."
+  },
+  {
+   "g": "oth",
+   "n": "Núbijské jazyky",
+   "y": 500,
+   "lat": 20.0,
+   "lon": 31.0,
+   "r": 250,
+   "t": "Starou núbijštinou psaly křesťanské núbijské říše; dnes se mluví núbijsky podél Nilu v Súdánu a Egyptě."
+  },
+  {
+   "g": "nig",
+   "n": "Wolof",
+   "y": 1300,
+   "lat": 15.0,
+   "lon": -16.0,
+   "r": 250,
+   "t": "Lingua franca Senegalu."
+  },
+  {
+   "g": "nig",
+   "n": "Akan (twi)",
+   "y": 1400,
+   "lat": 6.7,
+   "lon": -1.6,
+   "r": 250,
+   "t": "Jazyk Ašantů a hlavní jazyk Ghany."
+  },
+  {
+   "g": "nig",
+   "n": "Ewe",
+   "y": 1500,
+   "lat": 6.6,
+   "lon": 0.9,
+   "r": 150
+  },
+  {
+   "g": "nig",
+   "n": "Zulština a xhoština",
+   "y": 1600,
+   "lat": -29.0,
+   "lon": 29.0,
+   "r": 450,
+   "t": "Ngunské bantuské jazyky Jižní Afriky; xhoština má mlaskavé hlásky převzaté z khoisanských jazyků."
+  },
+  {
+   "g": "nig",
+   "n": "Kiňarwanda a kirundi",
+   "y": 1000,
+   "lat": -2.0,
+   "lon": 29.9,
+   "r": 150
+  },
+  {
+   "g": "nig",
+   "n": "Lingala",
+   "y": 1880,
+   "lat": -4.3,
+   "lon": 15.3,
+   "r": 500,
+   "t": "Obchodní jazyk na řece Kongo, rozšířený armádou a hudbou."
+  },
+  {
+   "g": "oth",
+   "n": "Hadza a sandawe",
+   "y": -5000,
+   "lat": -3.8,
+   "lon": 35.2,
+   "r": 120,
+   "t": "Malé jazyky Tanzanie s mlaskavými hlásky – hadza je izolát, jímž mluví asi 1 000 lovců a sběračů."
+  },
+  {
+   "g": "oth",
+   "n": "Navažština",
+   "y": 1500,
+   "lat": 36.0,
+   "lon": -109.5,
+   "r": 300,
+   "t": "Atapaský jazyk, jímž v 2. světové válce mluvili „kódoví mluvčí“ americké armády – Japonci šifru nikdy neprolomili."
+  },
+  {
+   "g": "oth",
+   "n": "Čerokíjština",
+   "y": 1000,
+   "lat": 35.5,
+   "lon": -83.5,
+   "r": 200,
+   "t": "Sequoyah pro ni roku 1821 vytvořil vlastní slabičné písmo. Po „Stezce slz“ (1838) žije většina mluvčích v Oklahomě."
+  },
+  {
+   "g": "oth",
+   "n": "Lakotština",
+   "y": 1500,
+   "lat": 44.0,
+   "lon": -101.0,
+   "r": 350,
+   "t": "Siouxský jazyk Velkých plání."
+  },
+  {
+   "g": "oth",
+   "n": "Kríjština a odžibvejština",
+   "y": 1000,
+   "lat": 52.0,
+   "lon": -90.0,
+   "r": 900,
+   "t": "Algonkinské jazyky Kanady, kríjštinou mluví asi 100 tisíc lidí."
+  },
+  {
+   "g": "oth",
+   "n": "Irokézské jazyky (mohawk)",
+   "y": 1100,
+   "lat": 43.0,
+   "lon": -75.5,
+   "r": 250
+  },
+  {
+   "g": "oth",
+   "n": "Jukatánská mayština",
+   "y": 900,
+   "lat": 20.5,
+   "lon": -88.7,
+   "r": 200,
+   "t": "Asi 800 tisíc mluvčích na Yucatánu."
+  },
+  {
+   "g": "oth",
+   "n": "Kičé",
+   "y": 1000,
+   "lat": 15.0,
+   "lon": -91.2,
+   "r": 120,
+   "t": "Mayský jazyk Guatemaly, v němž je sepsána posvátná kniha Popol Vuh."
+  },
+  {
+   "g": "oth",
+   "n": "Zapotéčtina a mixtéčtina",
+   "y": -500,
+   "lat": 17.0,
+   "lon": -96.7,
+   "r": 200,
+   "t": "Otomangueské jazyky Oaxaky; zapotécké nápisy z Monte Albán patří k nejstarším v Americe."
+  },
+  {
+   "g": "oth",
+   "n": "Ajmarština",
+   "y": 500,
+   "lat": -16.5,
+   "lon": -68.5,
+   "r": 300,
+   "t": "Asi 2 miliony mluvčích kolem jezera Titicaca."
+  },
+  {
+   "g": "oth",
+   "n": "Mapudungun",
+   "y": 1000,
+   "lat": -38.5,
+   "lon": -72.5,
+   "r": 300,
+   "t": "Jazyk Mapuchů, kteří odolávali Inkům i Španělům až do 19. století."
+  },
+  {
+   "g": "oth",
+   "n": "Taínština",
+   "y": 800,
+   "e": 1550,
+   "lat": 19.0,
+   "lon": -72.0,
+   "r": 500,
+   "t": "Jazyk obyvatel Karibiku, které potkal Kolumbus. Vymřela do poloviny 16. století, zanechala ale slova jako hamaka, kánoe či hurikán."
+  },
+  {
+   "g": "oth",
+   "n": "Tupí a lingua geral",
+   "y": 1000,
+   "lat": -8.0,
+   "lon": -40.0,
+   "r": 1200,
+   "t": "Jezuité na tupí založili „obecný jazyk“ (língua geral), kterým se v Brazílii mluvilo víc než portugalsky až do 18. století. Nheengatu se užívá v Amazonii dodnes."
+  },
+  {
+   "g": "oth",
+   "n": "Garifuna",
+   "y": 1800,
+   "lat": 15.8,
+   "lon": -86.8,
+   "r": 200,
+   "t": "Arawacký jazyk potomků Karibů a uprchlých Afričanů na pobřeží Hondurasu a Belize."
+  },
+  {
+   "g": "oth",
+   "n": "Jagánština",
+   "y": 1000,
+   "e": 2022,
+   "lat": -55.0,
+   "lon": -68.5,
+   "r": 150,
+   "t": "Jazyk Ohňové země. Poslední rodilá mluvčí Cristina Calderón zemřela roku 2022."
+  },
+  {
+   "g": "ger",
+   "n": "Tok pisin",
+   "y": 1880,
+   "lat": -6.0,
+   "lon": 145.5,
+   "r": 500,
+   "t": "Kreolský jazyk z angličtiny, dnes nejrozšířenější jazyk Papuy Nové Guineje."
+  },
+  {
+   "g": "ger",
+   "n": "Bislama",
+   "y": 1880,
+   "lat": -16.0,
+   "lon": 167.5,
+   "r": 250,
+   "t": "Kreolština Vanuatu, vzniklá na plantážích v 19. století."
+  },
+  {
+   "g": "aus",
+   "n": "Fidžijština",
+   "y": -1000,
+   "lat": -17.7,
+   "lon": 178.0,
+   "r": 200
+  },
+  {
+   "g": "aus",
+   "n": "Čamoro",
+   "y": -1500,
+   "lat": 13.4,
+   "lon": 144.8,
+   "r": 100,
+   "t": "Austronéský jazyk Guamu a Severních Marian."
+  },
+  {
+   "g": "aus",
+   "n": "Maorština",
+   "y": 1280,
+   "lat": -38.5,
+   "lon": 176.0,
+   "r": 400,
+   "t": "Ve 20. století téměř vymizela, od 70. let se díky jazykovým „hnízdům“ pro malé děti obnovuje."
+  },
+  {
+   "g": "aus",
+   "n": "Havajština",
+   "y": 1000,
+   "lat": 20.5,
+   "lon": -157.5,
+   "r": 250,
+   "t": "V roce 1896 byla zakázána ve školách; dnes se obnovuje díky ponorným školám."
+  },
+  {
+   "g": "oth",
+   "n": "Pitjantjatjara a warlpiri",
+   "y": -10000,
+   "lat": -24.0,
+   "lon": 131.0,
+   "r": 500,
+   "t": "Jedny z mála australských jazyků, které se stále předávají dětem."
+  },
+  {
+   "g": "oth",
+   "n": "Tasmánské jazyky",
+   "y": -10000,
+   "e": 1905,
+   "lat": -42.0,
+   "lon": 146.5,
+   "r": 250,
+   "t": "Jazyky původních Tasmánců vymřely po kolonizaci; poslední mluvčí zemřeli koncem 19. století."
   }
  ]
 }
