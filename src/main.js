@@ -602,7 +602,7 @@ function drawOver(t) {
       ctx.strokeText(txt, x, y); ctx.fillStyle = dark ? '#fff' : '#1b1b1b'; ctx.fillText(txt, x, y);
     };
     const cities = popHits.filter((h) => h.city).sort((a, b) => b.v - a.v);
-    cities.slice(0, S.zoom > 2 ? 40 : 8).forEach((h) => lab(`${h.o.n} ${fmtPop(h.v)}`, h.x, h.y - h.r - 7, '600 11px Inter, sans-serif'));
+    cities.slice(0, S.zoom > 3 ? 60 : S.zoom > 1.8 ? 30 : 10).forEach((h) => lab(`${h.o.n} ${fmtPop(h.v)}`, h.x, h.y - h.r - 7, '600 11px Inter, sans-serif'));
     for (const h of popHits.filter((h) => !h.city).sort((a, b) => b.v - a.v)) {
       if (h.r < 14 && S.zoom < 2.5) continue;
       lab(fmtPop(h.v), h.x, h.y, '700 12px Inter, sans-serif');
