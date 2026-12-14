@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glóbus dějin</title>
+<title>Globus dějin</title>
 <meta name="claude:search" content="Interaktivní 3D zeměkoule světových dějin. Zvolíte rok nebo období a na glóbu uvidíte tehdejší říše, události s bublinami k rozkliknutí a vrstvy jako obchodní cesty, náboženství, měny, epidemie či železnice. Připomíná Google Earth s posuvníkem času, historický atlas a synchronní tabulku dějin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,25 +16,32 @@
   <canvas id="over"></canvas>
 
   <header id="top">
-    <h1>Glóbus dějin</h1>
-    <div id="global" aria-live="polite"></div>
+    <div class="brand">
+      <h1>Globus dějin</h1>
+      <p class="sub">Poznej svět v souvislostech</p>
+    </div>
+    <div class="mid">
+      <div id="search" role="search">
+        <input id="q" type="search" placeholder="Hledat: bitva u Slavkova, Hus, knihtisk…" autocomplete="off" aria-label="Hledat události, místa a vrstvy" aria-controls="results" aria-expanded="false">
+        <ul id="results" role="listbox" hidden></ul>
+      </div>
+      <div id="global" aria-live="polite"></div>
+    </div>
   </header>
 
-  <button id="btnLayers" class="fab" aria-controls="side" aria-expanded="false">Vrstvy</button>
-  <aside id="side" aria-label="Vrstvy a filtry">
-    <section>
-      <h2>Vrstvy</h2>
-      <div id="layers"></div>
-    </section>
-    <section>
-      <h2>Události</h2>
-      <div id="cats"></div>
-    </section>
-    <p class="note"><button id="btnAbout" class="link">O datech a zdrojích</button></p>
-  </aside>
+  <button id="btnLayers" class="fab" aria-controls="side" aria-expanded="false">Filtry</button>
+  <div id="sideWrap">
+    <aside id="side" aria-label="Filtry zobrazení">
+      <h2 class="ttl">Filtry zobrazení</h2>
+      <div id="groups"></div>
+      <p class="note"><button id="btnAbout" class="link">O datech a zdrojích</button></p>
+    </aside>
+    <button id="sideTab" class="tab" aria-controls="side" aria-expanded="true" title="Skrýt filtry"><span>‹</span></button>
+  </div>
 
   <aside id="panel" aria-label="Podrobnosti">
     <button id="panelToggle" class="grip" aria-label="Sbalit nebo rozbalit panel"></button>
+    <button id="panelTab" class="tab" aria-expanded="true" title="Skrýt panel"><span>›</span></button>
     <div id="panelBody"></div>
   </aside>
 

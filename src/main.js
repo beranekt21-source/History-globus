@@ -1,4 +1,4 @@
-// Glóbus dějin – interaktivní zeměkoule světových dějin.
+// Globus dějin – interaktivní zeměkoule světových dějin.
 import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoCentroid, geoArea, geoInterpolate, geoContains } from 'd3-geo';
 import { feature } from 'topojson-client';
 
@@ -38,6 +38,8 @@ const S = {
   selected: null, // {type:'event'|'item'|'route'|'polity', ...}
   playing: false,
   seenLayers: new Set(),
+  closed: new Set(),
+  sideHid: false, panelHid: false,
 };
 
 /* ---------- data ---------- */
@@ -605,10 +607,10 @@ function click(x, y) {
   else if (h.kind === 'polity') { S.selected = { type: 'polity', b: h.b }; renderPanel(); }
   dirty = true;
 }
-function selectEvent(e, fly) {
+function selectEvent(e, fly, zoom) {
   S.selected = { type: 'event', e };
   renderPanel();
-  if (fly) flyTo(e.lon, e.lat);
+  if (fly) flyTo(e.lon, e.lat, zoom);
   dirty = true;
   openPanel();
 }
@@ -720,7 +722,10 @@ function ensureVisible(e) {
   if (e.y1 < w0 || e.y0 > w1) setYear(Math.round((e.y0 + e.y1) / 2));
   if (!S.cats.has(e.cat)) { S.cats.add(e.cat); renderSide(); }
 }
-function openPanel() { $('#panel').classList.remove('min'); }
+function openPanel() {
+  $('#panel').classList.remove('min');
+  if (S.panelHid) { S.panelHid = false; setHidden($('#panel'), $('#panelTab'), false); }
+}
 $('#panelToggle').addEventListener('click', () => $('#panel').classList.toggle('min'));
 
 /* ---------- levý panel: vrstvy a kategorie ---------- */
@@ -738,31 +743,54 @@ const LAYER_UI = [
   { id: 'railways', name: 'Železnice', color: '#0f8b8d' },
   { id: 'electricity', name: 'Elektřina', color: '#f2b705' },
 ];
-function renderSide() {
+const GROUPS = [
+  { id: 'map', name: 'Mapa', layers: ['borders', 'events'] },
+  { id: 'cats', name: 'Události', cats: true },
+  { id: 'culture', name: 'Víra, písmo a vzdělanost', layers: ['religions', 'writing', 'printing'] },
+  { id: 'money', name: 'Obchod a peníze', layers: ['trade', 'currency'] },
+  { id: 'tech', name: 'Objevy a technika', layers: ['voyages', 'railways', 'electricity'] },
+  { id: 'life', name: 'Lidé a příroda', layers: ['crops', 'epidemics'] },
+];
+function layerRow(l) {
+  const L = D.layers[l.id];
+  const from = l.from ?? L?.from ?? MIN_Y;
   const [, w1] = win();
-  let h = '';
-  for (const l of LAYER_UI) {
-    const L = D.layers[l.id];
-    const from = l.from ?? L?.from ?? MIN_Y;
-    if (w1 < from) continue; // vrstva se objeví až s příslušnou dobou
-    const isNew = from > MIN_Y && !S.seenLayers.has(l.id);
-    h += `<label class="opt"><input type="checkbox" data-layer="${l.id}" ${S.layers.has(l.id) ? 'checked' : ''}><span class="dot" style="background:${l.color}"></span>${esc(l.name)}${isNew ? '<span class="new">nové</span>' : ''}</label>`;
-    if (L && S.layers.has(l.id)) {
-      h += `<div class="legend"><p>${esc(L.desc)}</p>`;
-      if (L.groups) {
-        const used = new Set(layerItems(L).map((i) => i.g));
-        h += Object.entries(L.groups).filter(([k]) => used.has(k)).map(([, g]) => `<span><i style="background:${g.color}"></i>${esc(g.name)}</span>`).join('');
-      }
-      h += `</div>`;
+  if (w1 < from) return ''; // vrstva se objeví až s příslušnou dobou
+  const isNew = from > MIN_Y && !S.seenLayers.has(l.id);
+  let h = `<label class="opt"><input type="checkbox" data-layer="${l.id}" ${S.layers.has(l.id) ? 'checked' : ''}><span class="dot" style="background:${l.color}"></span>${esc(l.name)}${isNew ? '<span class="new">nové</span>' : ''}</label>`;
+  if (L && S.layers.has(l.id)) {
+    h += `<div class="legend"><p>${esc(L.desc)}</p>`;
+    if (L.groups) {
+      const used = new Set(layerItems(L).map((i) => i.g));
+      h += Object.entries(L.groups).filter(([k]) => used.has(k)).map(([, g]) => `<span><i style="background:${g.color}"></i>${esc(g.name)}</span>`).join('');
     }
+    h += `</div>`;
   }
-  $('#layers').innerHTML = h;
-  const cnt = {};
-  const [w0] = win();
-  for (const e of D.events) if (eventVisibility(e, w0, w1) > 0) cnt[e.cat] = (cnt[e.cat] || 0) + 1;
-  $('#cats').innerHTML = Object.entries(CATS).filter(([k]) => D.events.some((e) => e.cat === k)).map(([k, c]) =>
-    `<label class="opt"><input type="checkbox" data-cat="${k}" ${S.cats.has(k) ? 'checked' : ''}><span class="dot" style="background:${c.color}"></span>${esc(c.name)}<span class="cnt">${cnt[k] || 0}</span></label>`).join('');
+  return h;
 }
+function renderSide() {
+  const [w0, w1] = win();
+  const cnt = {};
+  for (const e of D.events) if (eventVisibility(e, w0, w1) > 0) cnt[e.cat] = (cnt[e.cat] || 0) + 1;
+  let h = '';
+  for (const g of GROUPS) {
+    let body = '';
+    if (g.cats) {
+      body = Object.entries(CATS).filter(([k]) => D.events.some((e) => e.cat === k)).map(([k, c]) =>
+        `<label class="opt"><input type="checkbox" data-cat="${k}" ${S.cats.has(k) ? 'checked' : ''}><span class="dot" style="background:${c.color}"></span>${esc(c.name)}<span class="cnt">${cnt[k] || 0}</span></label>`).join('');
+    } else {
+      body = g.layers.map((id) => layerRow(LAYER_UI.find((l) => l.id === id))).join('');
+    }
+    if (!body) continue;
+    h += `<details class="grp" data-grp="${g.id}" ${S.closed.has(g.id) ? '' : 'open'}><summary>${esc(g.name)}</summary>${body}</details>`;
+  }
+  $('#groups').innerHTML = h;
+}
+$('#groups').addEventListener('toggle', (ev) => {
+  const d = ev.target.closest('details'); if (!d) return;
+  d.open ? S.closed.delete(d.dataset.grp) : S.closed.add(d.dataset.grp);
+  save();
+}, true);
 $('#side').addEventListener('change', (ev) => {
   const t = ev.target;
   if (t.dataset.layer) {
@@ -773,9 +801,17 @@ $('#side').addEventListener('change', (ev) => {
   computeEvents(); renderSide(); renderPanel(); dirty = true; save();
 });
 $('#btnLayers').addEventListener('click', () => {
-  const s = $('#side'); s.classList.toggle('open');
+  const s = $('#sideWrap'); s.classList.toggle('open');
   $('#btnLayers').setAttribute('aria-expanded', s.classList.contains('open'));
 });
+// zasouvání panelů do boku
+function setHidden(el, tab, hid) {
+  el.classList.toggle('hid', hid);
+  tab.setAttribute('aria-expanded', String(!hid));
+  tab.title = hid ? 'Zobrazit' : 'Skrýt';
+}
+$('#sideTab').addEventListener('click', () => { S.sideHid = !S.sideHid; setHidden($('#sideWrap'), $('#sideTab'), S.sideHid); save(); });
+$('#panelTab').addEventListener('click', () => { S.panelHid = !S.panelHid; setHidden($('#panel'), $('#panelTab'), S.panelHid); save(); });
 
 /* ---------- čas ---------- */
 const slider = $('#slider');
@@ -846,6 +882,114 @@ $('#global').addEventListener('click', (ev) => {
   else { S.selected = { type: 'item', it: { ...x.item, r: 20000 }, L: x.layer }; renderPanel(); openPanel(); }
 });
 
+/* ---------- vyhledávání ---------- */
+// bez diakritiky a velkých písmen: „slavkov“ najde „Bitva u Slavkova“
+const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+let searchIndex = [];
+function buildSearch() {
+  searchIndex = D.events.map((e) => ({ kind: 'event', e, name: e.name, y0: e.y0, y1: e.y1, color: CATS[e.cat].color, sub: CATS[e.cat].name,
+    hay: norm([e.name, e.desc, e.cs, e.en].join(' ')), nameN: norm(e.name), score: e.sl }));
+  for (const id of DIFF) {
+    const L = D.layers[id];
+    for (const it of L.items) searchIndex.push({ kind: 'item', it, L, name: it.n, y0: it.y, y1: it.e ?? it.y, color: L.groups[it.g].color, sub: `${L.name}: ${L.groups[it.g].name}`,
+      hay: norm([it.n, it.t, L.name, L.groups[it.g].name].join(' ')), nameN: norm(it.n), score: 40 });
+  }
+  for (const id of ROUTES) {
+    const L = D.layers[id];
+    for (const r of L.routes) { r.L = L; searchIndex.push({ kind: 'route', r, L, name: r.n, y0: r.y, y1: r.e ?? r.y, color: r.c, sub: L.name + (r.who ? ` – ${r.who}` : ''),
+      hay: norm([r.n, r.t, r.who, r.there, r.back, L.name].join(' ')), nameN: norm(r.n), score: 45 }); }
+  }
+}
+function search(q) {
+  const toks = norm(q).split(/\s+/).filter((t) => t.length > 0);
+  if (!toks.length) return [];
+  const out = [];
+  for (const x of searchIndex) {
+    if (!toks.every((t) => x.hay.includes(t))) continue;
+    let sc = x.score;
+    // shoda v názvu a na začátku slova má přednost
+    for (const t of toks) {
+      if (x.nameN.includes(t)) sc += 60;
+      if (x.nameN.startsWith(t) || x.nameN.includes(' ' + t)) sc += 40;
+    }
+    if (x.nameN === norm(q)) sc += 200;
+    out.push([sc, x]);
+  }
+  return out.sort((a, b) => b[0] - a[0]).slice(0, 14).map((a) => a[1]);
+}
+function hl(text, q) {
+  // zvýraznění hledaných slov (porovnává se bez diakritiky, znaky zůstávají)
+  const n = norm(text);
+  const marks = new Array(text.length).fill(false);
+  for (const t of norm(q).split(/\s+/).filter(Boolean)) {
+    let i = n.indexOf(t);
+    while (i >= 0) { for (let k = i; k < i + t.length; k++) marks[k] = true; i = n.indexOf(t, i + 1); }
+  }
+  let h = '', open = false;
+  for (let i = 0; i < text.length; i++) {
+    if (marks[i] && !open) { h += '<mark>'; open = true; }
+    if (!marks[i] && open) { h += '</mark>'; open = false; }
+    h += esc(text[i]);
+  }
+  return h + (open ? '</mark>' : '');
+}
+const qIn = $('#q'), resEl = $('#results');
+let hits = [], cur = -1;
+function showResults() {
+  const q = qIn.value.trim();
+  hits = q.length >= 2 ? search(q) : [];
+  cur = hits.length ? 0 : -1;
+  if (q.length < 2) { resEl.hidden = true; qIn.setAttribute('aria-expanded', 'false'); return; }
+  resEl.innerHTML = hits.length ? hits.map((x, i) => `<li role="option" id="r${i}" data-i="${i}" aria-selected="${i === cur}"><span class="dot" style="background:${esc(x.color)}"></span><span class="nm">${hl(x.name, q)}</span><span class="y">${esc(fmtRange(x.y0, x.y1))}</span><span class="kind">${esc(x.sub)}</span></li>`).join('')
+    : `<li class="empty">Nic nenalezeno. Zkuste jiné slovo, třeba jen část názvu.</li>`;
+  resEl.hidden = false;
+  qIn.setAttribute('aria-expanded', 'true');
+}
+function markCur() {
+  for (const li of resEl.querySelectorAll('li[data-i]')) li.setAttribute('aria-selected', String(+li.dataset.i === cur));
+  resEl.querySelector(`[data-i="${cur}"]`)?.scrollIntoView({ block: 'nearest' });
+}
+async function goTo(x) {
+  resEl.hidden = true; qIn.setAttribute('aria-expanded', 'false'); qIn.blur();
+  if (S.playing) $('#btnPlay').click();
+  const short = x.y1 - x.y0 <= 30;
+  if (x.kind === 'event') {
+    const e = x.e;
+    S.layers.add('events'); S.cats.add(e.cat);
+    // krátká událost: přesný rok; dlouhá: období, které ji pokryje
+    if (!short && S.span < 25) { S.span = 25; $('#span').value = '25'; }
+    await setYear(short ? e.y0 : Math.round((e.y0 + e.y1) / 2));
+    const z = e.spread < 60 ? 7 : e.spread < 300 ? 4.5 : e.spread < 900 ? 2.8 : 1.6;
+    selectEvent(e, true, z);
+  } else if (x.kind === 'item') {
+    S.layers.add(x.L.key); S.seenLayers.add(x.L.key);
+    await setYear(x.it.y);
+    S.selected = { type: 'item', it: x.it, L: x.L }; renderPanel(); openPanel();
+    flyTo(x.it.lon, x.it.lat, x.it.r < 300 ? 4 : x.it.r < 800 ? 2.6 : 1.6);
+  } else {
+    S.layers.add(x.L.key); S.seenLayers.add(x.L.key);
+    await setYear(x.r.y);
+    S.selected = { type: 'route', r: x.r }; renderPanel(); openPanel();
+    const m = x.r.path[Math.floor(x.r.path.length / 2)];
+    flyTo(m[0], m[1], 1.4);
+  }
+  computeEvents(); renderSide(); save(); dirty = true;
+}
+qIn.addEventListener('input', showResults);
+qIn.addEventListener('focus', () => { if (qIn.value.trim().length >= 2) showResults(); });
+qIn.addEventListener('keydown', (ev) => {
+  if (ev.key === 'ArrowDown' && hits.length) { cur = (cur + 1) % hits.length; markCur(); ev.preventDefault(); }
+  else if (ev.key === 'ArrowUp' && hits.length) { cur = (cur - 1 + hits.length) % hits.length; markCur(); ev.preventDefault(); }
+  else if (ev.key === 'Enter' && cur >= 0) { goTo(hits[cur]); ev.preventDefault(); }
+  else if (ev.key === 'Escape') { resEl.hidden = true; qIn.setAttribute('aria-expanded', 'false'); }
+});
+resEl.addEventListener('mousedown', (ev) => ev.preventDefault()); // aby výběr neukradl fokus dřív než klik
+resEl.addEventListener('click', (ev) => {
+  const li = ev.target.closest('li[data-i]');
+  if (li) goTo(hits[+li.dataset.i]);
+});
+document.addEventListener('pointerdown', (ev) => { if (!ev.target.closest('#search')) resEl.hidden = true; });
+
 /* ---------- adresa a uložené nastavení ---------- */
 function writeHash() {
   const h = S.year < 0 ? `rok-pr-${-S.year}` : `rok-${S.year}`;
@@ -857,7 +1001,7 @@ function readHash() {
   return m ? (m[1] ? -m[2] : +m[2]) : null;
 }
 function save() {
-  try { localStorage.setItem('globus', JSON.stringify({ span: S.span, layers: [...S.layers], cats: [...S.cats], seen: [...S.seenLayers] })); } catch (e) { /* bez úložiště */ }
+  try { localStorage.setItem('globus', JSON.stringify({ span: S.span, layers: [...S.layers], cats: [...S.cats], seen: [...S.seenLayers], closed: [...S.closed], sideHid: S.sideHid, panelHid: S.panelHid })); } catch (e) { /* bez úložiště */ }
 }
 function restore() {
   try {
@@ -867,6 +1011,8 @@ function restore() {
     S.layers = new Set(s.layers || S.layers);
     S.cats = new Set(s.cats || S.cats);
     S.seenLayers = new Set(s.seen || []);
+    S.closed = new Set(s.closed || []);
+    S.sideHid = !!s.sideHid; S.panelHid = !!s.panelHid;
   } catch (e) { /* bez úložiště */ }
 }
 addEventListener('hashchange', () => { const y = readHash(); if (y != null && y !== S.year) setYear(y); });
@@ -893,6 +1039,7 @@ async function getJSON(url, track) {
 async function init() {
   restore();
   if (innerWidth <= 860) $('#panel').classList.add('min');
+  else { setHidden($('#sideWrap'), $('#sideTab'), S.sideHid); setHidden($('#panel'), $('#panelTab'), S.panelHid); }
   $('#span').value = String(S.span);
   renderEras();
   const ro = new ResizeObserver(resize); ro.observe(document.body);
@@ -909,6 +1056,7 @@ async function init() {
   for (const e of D.events) byId.set(e.id, e);
   const ls = await Promise.all(LAYER_FILES.map((f) => getJSON(`data/layers/${f}.json`)));
   LAYER_FILES.forEach((f, i) => { D.layers[f] = ls[i]; ls[i].key = f; });
+  buildSearch();
   const y0 = readHash();
   await setYear(y0 ?? S.year);
   $('#loading').classList.add('done');

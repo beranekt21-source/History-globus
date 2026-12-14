@@ -1,11 +1,13 @@
-# Glóbus dějin
+# Globus dějin
 
-Interaktivní 3D zeměkoule světových dějin. Zvolíte rok nebo období a uvidíte:
+*Poznej svět v souvislostech.* Interaktivní 3D zeměkoule světových dějin. Zvolíte rok nebo období a uvidíte:
 
 - **říše a státy** té doby (rozmazané hranice = nejisté),
 - **události** jako bubliny: bitvy, války, smlouvy, revoluce, katastrofy, výpravy, stavby. Po kliknutí se zobrazí popis, odkaz na Wikipedii a co se **mezitím dělo jinde ve světě**,
 - **celosvětové události** (světové války, pandemie) se zvýrazní září kolem celé zeměkoule,
 - **tematické vrstvy**, které se objevují s dobou: obchod (proudící šipky), náboženství, měna, epidemie, železnice.
+
+Vyhledávání nahoře najde událost, místo nebo vrstvu (bez ohledu na diakritiku) a přenese zeměkouli na místo i do správného roku. Filtry vlevo jsou seřazené podle témat a oba panely jde zasunout do boku.
 
 Ovládání: tažením otáčíte, kolečkem nebo dvěma prsty přibližujete, dvojklikem přiblížíte místo. Šipky ← → posouvají čas, tlačítko ▶ přehraje dějiny.
 
