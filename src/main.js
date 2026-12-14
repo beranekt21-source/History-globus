@@ -14,7 +14,7 @@ const CATS = {
   explore: { name: 'Objevy a výpravy', color: '#17a37a' },
   culture: { name: 'Kultura a stavby', color: '#c2549d' },
 };
-const DIFF = ['religions', 'writing', 'printing', 'currency', 'crops', 'epidemics', 'railways', 'electricity'];
+const DIFF = ['languages', 'religions', 'writing', 'printing', 'currency', 'crops', 'epidemics', 'railways', 'electricity'];
 const ROUTES = ['trade', 'voyages'];
 const LAYER_FILES = [...ROUTES, ...DIFF];
 const ERAS = [
@@ -794,6 +794,7 @@ const LAYER_UI = [
   { id: 'events', name: 'Události (bubliny)', color: '#ff5a3c', from: MIN_Y },
   { id: 'trade', name: 'Obchod', color: '#d4442a' },
   { id: 'voyages', name: 'Objevitelské plavby', color: '#1f6fb2' },
+  { id: 'languages', name: 'Jazyky', color: '#16a085' },
   { id: 'religions', name: 'Náboženství', color: '#8e44ad' },
   { id: 'writing', name: 'Písmo', color: '#6b4f2a' },
   { id: 'printing', name: 'Knihtisk', color: '#34495e' },
@@ -806,7 +807,7 @@ const LAYER_UI = [
 const GROUPS = [
   { id: 'map', name: 'Mapa', layers: ['borders', 'events'] },
   { id: 'cats', name: 'Události', cats: true },
-  { id: 'culture', name: 'Víra, písmo a vzdělanost', layers: ['religions', 'writing', 'printing'] },
+  { id: 'culture', name: 'Jazyky, víra, písmo a vzdělanost', layers: ['languages', 'religions', 'writing', 'printing'] },
   { id: 'money', name: 'Obchod a peníze', layers: ['trade', 'currency'] },
   { id: 'tech', name: 'Objevy a technika', layers: ['voyages', 'railways', 'electricity'] },
   { id: 'life', name: 'Lidé a příroda', layers: ['crops', 'epidemics'] },

@@ -1,0 +1,1034 @@
+{
+ "id": "lang",
+ "name": "Jazyky",
+ "from": -3200,
+ "desc": "Kde se mluví hlavními jazyky a jazykovými rodinami a jak se šířily. Barva značí jazykovou rodinu; skvrny přibývají s expanzí jazyků a mizí, kde jazyk zanikl nebo byl vytlačen.",
+ "source": "Wikipedie: List of languages by number of native speakers, Language family, Indo-European migrations, Bantu expansion, Austronesian peoples, Spread of the Arabic language, History of the English language; Ethnologue",
+ "groups": {
+  "ger": {
+   "name": "Germánské (angličtina, němčina…)",
+   "color": "#2f5fb3"
+  },
+  "rom": {
+   "name": "Latina a románské jazyky",
+   "color": "#c0392b"
+  },
+  "sla": {
+   "name": "Slovanské",
+   "color": "#1e8449"
+  },
+  "ii": {
+   "name": "Indoíránské (hindština, perština…)",
+   "color": "#e67e22"
+  },
+  "ie": {
+   "name": "Další indoevropské (řečtina, keltské…)",
+   "color": "#7d5ba6"
+  },
+  "afr": {
+   "name": "Afroasijské (arabština, hebrejština…)",
+   "color": "#16a085"
+  },
+  "sin": {
+   "name": "Sinotibetské (čínština…)",
+   "color": "#e3b505"
+  },
+  "tur": {
+   "name": "Turkické a mongolské",
+   "color": "#8d6e63"
+  },
+  "ura": {
+   "name": "Uralské (maďarština, finština…)",
+   "color": "#5d6d7e"
+  },
+  "dra": {
+   "name": "Drávidské",
+   "color": "#d81b60"
+  },
+  "aus": {
+   "name": "Austronéské a austroasijské",
+   "color": "#00acc1"
+  },
+  "nig": {
+   "name": "Nigerokonžské (bantu…)",
+   "color": "#7cb342"
+  },
+  "oth": {
+   "name": "Ostatní a izolované jazyky",
+   "color": "#95a5a6"
+  }
+ },
+ "items": [
+  {
+   "g": "oth",
+   "n": "Sumerština",
+   "y": -3200,
+   "e": -1800,
+   "lat": 31.3,
+   "lon": 46.0,
+   "r": 250,
+   "t": "Nejstarší zapsaný jazyk světa (klínové písmo). Izolovaný jazyk bez známých příbuzných; jako živá řeč zanikl kolem roku 1800 př. n. l., v chrámech se užíval ještě 1700 let."
+  },
+  {
+   "g": "afr",
+   "n": "Egyptština",
+   "y": -3200,
+   "e": 1600,
+   "lat": 26.5,
+   "lon": 31.5,
+   "r": 350,
+   "t": "Jazyk faraonů zapisovaný hieroglyfy. Jeho poslední podobou je koptština, kterou v běžné řeči vytlačila arabština."
+  },
+  {
+   "g": "afr",
+   "n": "Akkadština",
+   "y": -2400,
+   "e": -500,
+   "lat": 33.0,
+   "lon": 44.5,
+   "r": 400,
+   "t": "Semitský jazyk Babylonu a Asýrie, dlouho diplomatický jazyk celého Předního východu."
+  },
+  {
+   "g": "ie",
+   "n": "Chetitština",
+   "y": -1700,
+   "e": -1180,
+   "lat": 39.8,
+   "lon": 34.6,
+   "r": 350,
+   "t": "Nejstarší doložený indoevropský jazyk, mluvilo se jím v Anatolii."
+  },
+  {
+   "g": "ie",
+   "n": "Řečtina",
+   "y": -1450,
+   "lat": 38.5,
+   "lon": 23.0,
+   "r": 350,
+   "t": "Mykénská řečtina je zapsaná lineárním písmem B. Řečtinou se mluví nepřetržitě přes 3 400 let, dnes asi 13 milionů lidí."
+  },
+  {
+   "g": "ie",
+   "n": "Řečtina na východě (helénismus)",
+   "y": -330,
+   "e": 1453,
+   "lat": 34.0,
+   "lon": 37.0,
+   "r": 1100,
+   "t": "Po výbojích Alexandra Velikého se řečtina (koiné) stala jazykem vzdělanců a obchodu od Egypta po Indii; v Byzanci vydržela do roku 1453."
+  },
+  {
+   "g": "afr",
+   "n": "Aramejština",
+   "y": -800,
+   "e": 900,
+   "lat": 35.0,
+   "lon": 40.0,
+   "r": 700,
+   "t": "Lingua franca Asyrské a Perské říše a jazyk Ježíše. Arabština ji vytlačila; malé komunity mluví novoaramejsky dodnes."
+  },
+  {
+   "g": "afr",
+   "n": "Hebrejština",
+   "y": -1000,
+   "lat": 31.7,
+   "lon": 35.2,
+   "r": 150,
+   "t": "Jazyk Bible. Jako mluvená řeč ustoupila aramejštině, ale v 19.–20. století byla vzkříšena a je úředním jazykem Izraele (asi 9 milionů mluvčích)."
+  },
+  {
+   "g": "afr",
+   "n": "Féničtina a punština",
+   "y": -1100,
+   "e": 500,
+   "lat": 33.9,
+   "lon": 35.5,
+   "r": 200,
+   "t": "Jazyk obchodníků Středomoří; její abeceda je předkem řecké i latinky. V Kartágu přežila jako punština."
+  },
+  {
+   "g": "ie",
+   "n": "Keltské jazyky",
+   "y": -500,
+   "e": 500,
+   "lat": 48.0,
+   "lon": 5.0,
+   "r": 1200,
+   "t": "Galština, keltiberština a další keltské jazyky pokrývaly velkou část Evropy včetně Čech (Bójové). Římané a Germáni je vytlačili na okraj."
+  },
+  {
+   "g": "ie",
+   "n": "Keltské jazyky dnes",
+   "y": 500,
+   "lat": 53.5,
+   "lon": -6.0,
+   "r": 500,
+   "t": "Irština, velština, skotská gaelština a bretonština – zbytky kdysi rozsáhlé keltské Evropy."
+  },
+  {
+   "g": "oth",
+   "n": "Etruština",
+   "y": -700,
+   "e": 50,
+   "lat": 43.0,
+   "lon": 11.5,
+   "r": 200,
+   "t": "Izolovaný jazyk Etrusků, kteří ovlivnili raný Řím. Umíme ho přečíst, ale rozumíme mu jen částečně."
+  },
+  {
+   "g": "ii",
+   "n": "Sanskrt a védské jazyky",
+   "y": -1500,
+   "lat": 29.5,
+   "lon": 76.0,
+   "r": 700,
+   "t": "Jazyk véd a indické klasické literatury. Z něj a příbuzných nářečí vzešly hindština, bengálština a další moderní jazyky Indie."
+  },
+  {
+   "g": "ii",
+   "n": "Staroperština a perské jazyky",
+   "y": -550,
+   "lat": 30.0,
+   "lon": 53.0,
+   "r": 700,
+   "t": "Jazyk Achaimenovců; přes střední perštinu Sásánovců vede linie k dnešní perštině (farsí, darí, tádžičtině) – asi 80 milionů rodilých mluvčích."
+  },
+  {
+   "g": "ii",
+   "n": "Íránské jazyky stepí (Skythové)",
+   "y": -700,
+   "e": 500,
+   "lat": 47.0,
+   "lon": 45.0,
+   "r": 1200,
+   "t": "Skythové, Sarmati a Alani mluvili íránskými jazyky od Dunaje po Altaj. Dnešní osetština je jejich potomkem."
+  },
+  {
+   "g": "sin",
+   "n": "Stará čínština",
+   "y": -1250,
+   "lat": 35.0,
+   "lon": 113.0,
+   "r": 500,
+   "t": "Nejstarší čínské texty jsou věštecké nápisy na kostech z doby Šang. Čínské písmo se užívá nepřetržitě přes 3 000 let."
+  },
+  {
+   "g": "dra",
+   "n": "Tamilština a drávidské jazyky",
+   "y": -300,
+   "lat": 11.0,
+   "lon": 78.5,
+   "r": 500,
+   "t": "Drávidské jazyky (tamilština, telugština, kannadština, malajálamština) jsou starší než příchod indoevropských jazyků do Indie. Mluví jimi asi 250 milionů lidí."
+  },
+  {
+   "g": "dra",
+   "n": "Brahuí",
+   "y": 300,
+   "lat": 28.5,
+   "lon": 66.5,
+   "r": 200,
+   "t": "Drávidský jazyk izolovaný daleko na severozápadě v Pákistánu – pozůstatek dřívějšího rozšíření drávidských jazyků."
+  },
+  {
+   "g": "oth",
+   "n": "Mayské jazyky",
+   "y": -300,
+   "lat": 17.0,
+   "lon": -90.0,
+   "r": 450,
+   "t": "Mayové vyvinuli jediné plně rozvinuté písmo předkolumbovské Ameriky. Mayskými jazyky dnes mluví asi 6 milionů lidí v Guatemale a Mexiku."
+  },
+  {
+   "g": "oth",
+   "n": "Kečuánština",
+   "y": 1400,
+   "lat": -13.5,
+   "lon": -72.0,
+   "r": 900,
+   "t": "Jazyk Inků, kteří jej rozšířili po celých Andách. Dnes asi 8–10 milionů mluvčích v Peru, Bolívii a Ekvádoru – nejrozšířenější původní jazyk Ameriky."
+  },
+  {
+   "g": "oth",
+   "n": "Nahuatl",
+   "y": 1300,
+   "lat": 19.4,
+   "lon": -99.1,
+   "r": 450,
+   "t": "Jazyk Aztéků, lingua franca Mezoameriky. Slova jako čokoláda, rajče či avokádo pocházejí z nahuatlu. Dnes asi 1,7 milionu mluvčích."
+  },
+  {
+   "g": "oth",
+   "n": "Guaraní",
+   "y": 1000,
+   "lat": -24.0,
+   "lon": -57.0,
+   "r": 500,
+   "t": "Jeden z mála původních jazyků Ameriky, kterým mluví většina obyvatel státu – v Paraguayi je úředním jazykem vedle španělštiny."
+  },
+  {
+   "g": "oth",
+   "n": "Jazyky severoamerických indiánů",
+   "y": -1000,
+   "lat": 42.0,
+   "lon": -100.0,
+   "r": 2200,
+   "t": "Stovky jazyků mnoha rodin (algonkinské, irokézské, siouxské, na-dené…). Po kolonizaci většina ustoupila angličtině; navažštinou mluví asi 170 tisíc lidí."
+  },
+  {
+   "g": "oth",
+   "n": "Eskymácko-aleutské jazyky",
+   "y": 1000,
+   "lat": 68.0,
+   "lon": -100.0,
+   "r": 1500,
+   "t": "Inuitština a příbuzné jazyky se rozšířily přes celou arktickou Ameriku až do Grónska kolem roku 1000–1300."
+  },
+  {
+   "g": "oth",
+   "n": "Baskičtina",
+   "y": -1000,
+   "lat": 43.0,
+   "lon": -2.3,
+   "r": 150,
+   "t": "Jediný předindoevropský jazyk západní Evropy, který přežil. Nemá žádné známé příbuzné; asi 750 tisíc mluvčích."
+  },
+  {
+   "g": "oth",
+   "n": "Japonština",
+   "y": 300,
+   "lat": 36.0,
+   "lon": 138.0,
+   "r": 600,
+   "t": "Japonsko-rjúkjúská rodina; písmo převzala z Číny. Asi 125 milionů mluvčích."
+  },
+  {
+   "g": "oth",
+   "n": "Korejština",
+   "y": 0,
+   "lat": 37.0,
+   "lon": 127.5,
+   "r": 350,
+   "t": "Izolovaný jazyk s vlastním písmem hangul (1443). Asi 80 milionů mluvčích."
+  },
+  {
+   "g": "oth",
+   "n": "Gruzínština a kavkazské jazyky",
+   "y": -300,
+   "lat": 42.0,
+   "lon": 44.0,
+   "r": 300,
+   "t": "Kavkaz je jazykově nejpestřejší oblastí Evropy – tři samostatné jazykové rodiny. Gruzínština má vlastní písmo od 5. století."
+  },
+  {
+   "g": "ie",
+   "n": "Arménština",
+   "y": -600,
+   "lat": 40.0,
+   "lon": 44.5,
+   "r": 300,
+   "t": "Samostatná větev indoevropských jazyků s vlastní abecedou z roku 405."
+  },
+  {
+   "g": "oth",
+   "n": "Australské domorodé jazyky",
+   "y": -10000,
+   "lat": -25.0,
+   "lon": 134.0,
+   "r": 2300,
+   "t": "Před příchodem Evropanů asi 250 jazyků. Dnes se aktivně předává dětem jen kolem 20 z nich."
+  },
+  {
+   "g": "oth",
+   "n": "Papuánské jazyky",
+   "y": -10000,
+   "lat": -6.0,
+   "lon": 144.0,
+   "r": 700,
+   "t": "Nová Guinea je jazykově nejrozmanitějším místem planety – přes 800 jazyků na jednom ostrově a mnoho nepříbuzných rodin."
+  },
+  {
+   "g": "oth",
+   "n": "Khoisanské jazyky",
+   "y": -10000,
+   "lat": -22.0,
+   "lon": 20.0,
+   "r": 1100,
+   "t": "Jazyky s mlaskavými hlásky jižní Afriky; dříve rozšířené daleko na sever, než je vytlačila expanze bantu."
+  },
+  {
+   "g": "rom",
+   "n": "Latina v Laciu",
+   "y": -600,
+   "lat": 41.9,
+   "lon": 12.5,
+   "r": 150,
+   "t": "Původně řeč malého kmene kolem Říma."
+  },
+  {
+   "g": "rom",
+   "n": "Latina v Itálii",
+   "y": -200,
+   "e": 600,
+   "lat": 42.5,
+   "lon": 12.5,
+   "r": 500,
+   "t": "S římskou expanzí vytlačila latina oskické, umbrijské a etruské jazyky."
+  },
+  {
+   "g": "rom",
+   "n": "Latina v západní říši",
+   "y": 50,
+   "e": 600,
+   "lat": 44.0,
+   "lon": 2.0,
+   "r": 1500,
+   "t": "Vojáci, kolonisté a úřady rozšířili latinu po Galii, Hispánii a Dácii. Z hovorové latiny vznikly románské jazyky."
+  },
+  {
+   "g": "rom",
+   "n": "Italština",
+   "y": 800,
+   "lat": 43.0,
+   "lon": 12.0,
+   "r": 500,
+   "t": "Spisovný jazyk vychází z florentštiny Danteho. Asi 65 milionů rodilých mluvčích."
+  },
+  {
+   "g": "rom",
+   "n": "Francouzština",
+   "y": 800,
+   "lat": 46.5,
+   "lon": 2.5,
+   "r": 550,
+   "t": "Štrasburské přísahy (842) jsou nejstarším francouzským textem. Od 17. do 20. století jazyk evropské diplomacie; dnes asi 320 milionů mluvčích."
+  },
+  {
+   "g": "rom",
+   "n": "Španělština",
+   "y": 900,
+   "lat": 40.0,
+   "lon": -4.0,
+   "r": 450,
+   "t": "Vznikla v Kastilii a šířila se s reconquistou na jih."
+  },
+  {
+   "g": "rom",
+   "n": "Portugalština",
+   "y": 900,
+   "lat": 39.5,
+   "lon": -8.0,
+   "r": 250,
+   "t": "Asi 260 milionů mluvčích, nejvíc v Brazílii."
+  },
+  {
+   "g": "rom",
+   "n": "Rumunština",
+   "y": 900,
+   "lat": 45.8,
+   "lon": 24.5,
+   "r": 350,
+   "t": "Východní výspa románských jazyků uprostřed slovanského okolí."
+  },
+  {
+   "g": "rom",
+   "n": "Španělština v Americe",
+   "y": 1520,
+   "lat": 8.0,
+   "lon": -75.0,
+   "r": 2800,
+   "t": "Po dobytí Mexika a Peru se španělština stala hlavním jazykem Latinské Ameriky. Dnes ji mluví kolem 490 milionů rodilých mluvčích – druhý nejrozšířenější mateřský jazyk světa."
+  },
+  {
+   "g": "rom",
+   "n": "Portugalština v Brazílii",
+   "y": 1550,
+   "lat": -12.0,
+   "lon": -50.0,
+   "r": 1800,
+   "t": "Brazílie s asi 215 miliony obyvatel je dnes největší portugalsky mluvící zemí."
+  },
+  {
+   "g": "rom",
+   "n": "Francouzština v Kanadě",
+   "y": 1608,
+   "lat": 47.0,
+   "lon": -71.5,
+   "r": 600,
+   "t": "Québec, založený 1608, si francouzštinu udržel i po britském dobytí."
+  },
+  {
+   "g": "rom",
+   "n": "Francouzština v Africe",
+   "y": 1880,
+   "lat": 10.0,
+   "lon": 2.0,
+   "r": 2200,
+   "t": "Koloniální jazyk západní a střední Afriky; dnes zde žije většina francouzsky mluvících lidí světa."
+  },
+  {
+   "g": "rom",
+   "n": "Kreolské jazyky Karibiku",
+   "y": 1700,
+   "lat": 18.5,
+   "lon": -72.5,
+   "r": 350,
+   "t": "Haitská kreolština (asi 12 milionů mluvčích) vznikla z francouzštiny a západoafrických jazyků otroků."
+  },
+  {
+   "g": "ger",
+   "n": "Pragermánština",
+   "y": -500,
+   "lat": 56.0,
+   "lon": 11.0,
+   "r": 500,
+   "t": "Jižní Skandinávie a severní Německo – kolébka germánských jazyků."
+  },
+  {
+   "g": "ger",
+   "n": "Germáni ve střední Evropě",
+   "y": 100,
+   "lat": 52.0,
+   "lon": 11.0,
+   "r": 700,
+   "t": "Germánské kmeny se rozšířily k Rýnu a Dunaji; gótština je nejstarší dobře doložený germánský jazyk (Wulfilova bible, 4. století)."
+  },
+  {
+   "g": "ger",
+   "n": "Němčina",
+   "y": 800,
+   "lat": 50.5,
+   "lon": 10.0,
+   "r": 450,
+   "t": "Asi 95 milionů rodilých mluvčích v Německu, Rakousku a Švýcarsku; největší mateřský jazyk Evropské unie."
+  },
+  {
+   "g": "ger",
+   "n": "Němčina na východě (Ostsiedlung)",
+   "y": 1200,
+   "e": 1945,
+   "lat": 52.0,
+   "lon": 17.0,
+   "r": 500,
+   "t": "Německá kolonizace přinesla němčinu do měst a pohraničí Čech, Slezska, Pruska a Pobaltí. Po roce 1945 byla většina německých mluvčích odtud vysídlena."
+  },
+  {
+   "g": "ger",
+   "n": "Severské jazyky",
+   "y": 800,
+   "lat": 61.0,
+   "lon": 13.0,
+   "r": 650,
+   "t": "Švédština, dánština, norština, islandština a faerština. Vikingové je zanesli i na Island, do Grónska a na Britské ostrovy."
+  },
+  {
+   "g": "ger",
+   "n": "Nizozemština",
+   "y": 1100,
+   "lat": 52.2,
+   "lon": 5.3,
+   "r": 180,
+   "t": "Asi 25 milionů mluvčích; jejím potomkem je afrikánština v Jižní Africe."
+  },
+  {
+   "g": "ger",
+   "n": "Angličtina v Anglii",
+   "y": 450,
+   "lat": 52.5,
+   "lon": -1.5,
+   "r": 350,
+   "t": "Anglové, Sasové a Jutové přinesli germánská nářečí do Británie. Po roce 1066 angličtina převzala tisíce francouzských slov."
+  },
+  {
+   "g": "ger",
+   "n": "Angličtina na Britských ostrovech",
+   "y": 1600,
+   "lat": 54.5,
+   "lon": -4.0,
+   "r": 550,
+   "t": "Angličtina vytlačila velkou část keltských jazyků ve Skotsku, Walesu a Irsku."
+  },
+  {
+   "g": "ger",
+   "n": "Angličtina v Severní Americe",
+   "y": 1607,
+   "lat": 40.0,
+   "lon": -90.0,
+   "r": 2200,
+   "t": "Od založení Jamestownu (1607) se angličtina šířila s osadníky na západ. USA dnes mají přes 240 milionů rodilých mluvčích."
+  },
+  {
+   "g": "ger",
+   "n": "Angličtina v Austrálii a Novém Zélandu",
+   "y": 1788,
+   "lat": -28.0,
+   "lon": 140.0,
+   "r": 2000
+  },
+  {
+   "g": "ger",
+   "n": "Angličtina v Indii a Africe",
+   "y": 1800,
+   "lat": 15.0,
+   "lon": 40.0,
+   "r": 3500,
+   "t": "Jazyk Britského impéria; dnes úřední jazyk v desítkách zemí. Celkem asi 1,5 miliardy mluvčích včetně druhého jazyka – nejrozšířenější jazyk světa."
+  },
+  {
+   "g": "ger",
+   "n": "Angličtina jako světový jazyk",
+   "y": 1945,
+   "lat": 30.0,
+   "lon": -30.0,
+   "r": 5000,
+   "t": "Po 2. světové válce se angličtina stala hlavním jazykem vědy, letectví, obchodu a internetu."
+  },
+  {
+   "g": "ger",
+   "n": "Jidiš",
+   "y": 1100,
+   "lat": 51.5,
+   "lon": 23.0,
+   "r": 700,
+   "t": "Germánský jazyk aškenázských Židů psaný hebrejským písmem. Před holocaustem asi 11 milionů mluvčích, dnes zhruba 600 tisíc."
+  },
+  {
+   "g": "ger",
+   "n": "Afrikánština",
+   "y": 1700,
+   "lat": -30.5,
+   "lon": 24.0,
+   "r": 700,
+   "t": "Vznikla z nizozemštiny búrských osadníků v Kapsku; asi 7 milionů rodilých mluvčích."
+  },
+  {
+   "g": "sla",
+   "n": "Praslovanština",
+   "y": 400,
+   "lat": 51.5,
+   "lon": 27.0,
+   "r": 600,
+   "t": "Pravlast Slovanů leží patrně mezi Vislou a Dněprem."
+  },
+  {
+   "g": "sla",
+   "n": "Slované ve střední a jižní Evropě",
+   "y": 600,
+   "lat": 47.5,
+   "lon": 18.0,
+   "r": 900,
+   "t": "V 6.–7. století se Slované rozšířili do Čech, Panonie i na Balkán. Staroslověnština Cyrila a Metoděje (863) byla prvním spisovným slovanským jazykem."
+  },
+  {
+   "g": "sla",
+   "n": "Čeština a slovenština",
+   "y": 900,
+   "lat": 49.6,
+   "lon": 16.5,
+   "r": 250,
+   "t": "Asi 10,5 milionu rodilých mluvčích češtiny a 5 milionů slovenštiny. Národní obrození v 19. století vrátilo češtině postavení spisovného jazyka."
+  },
+  {
+   "g": "sla",
+   "n": "Polština",
+   "y": 950,
+   "lat": 52.0,
+   "lon": 19.5,
+   "r": 400,
+   "t": "Asi 40 milionů mluvčích – po ruštině nejrozšířenější slovanský jazyk."
+  },
+  {
+   "g": "sla",
+   "n": "Jihoslovanské jazyky",
+   "y": 700,
+   "lat": 44.0,
+   "lon": 20.0,
+   "r": 500,
+   "t": "Slovinština, chorvatština, srbština, bosenština, černohorština, makedonština a bulharština."
+  },
+  {
+   "g": "sla",
+   "n": "Východoslovanské jazyky (Rus)",
+   "y": 900,
+   "lat": 53.0,
+   "lon": 32.0,
+   "r": 800,
+   "t": "Staroruština Kyjevské Rusi dala vznik ruštině, ukrajinštině a běloruštině."
+  },
+  {
+   "g": "sla",
+   "n": "Ruština za Uralem",
+   "y": 1600,
+   "lat": 58.0,
+   "lon": 90.0,
+   "r": 2300,
+   "t": "Kozáci a osadníci pronikli Sibiří až k Tichému oceánu (Ochotsk 1647). Ruština se stala jazykem severní Asie."
+  },
+  {
+   "g": "sla",
+   "n": "Ruština ve Střední Asii a na Kavkaze",
+   "y": 1860,
+   "lat": 43.0,
+   "lon": 65.0,
+   "r": 1500,
+   "t": "V Ruském impériu a Sovětském svazu byla ruština společným jazykem; dnes asi 255 milionů mluvčích celkem."
+  },
+  {
+   "g": "ii",
+   "n": "Hindustánština (hindština a urdština)",
+   "y": 1200,
+   "lat": 27.0,
+   "lon": 79.0,
+   "r": 900,
+   "t": "Vznikla v okolí Dillí; hindština se píše dévanágarí, urdština arabským písmem. Dohromady asi 600 milionů mluvčích – třetí nejrozšířenější jazyk světa."
+  },
+  {
+   "g": "ii",
+   "n": "Bengálština",
+   "y": 1000,
+   "lat": 23.7,
+   "lon": 89.5,
+   "r": 400,
+   "t": "Asi 270 milionů mluvčích v Bangladéši a západním Bengálsku. Den mateřského jazyka (21. února) připomíná boj za bengálštinu v roce 1952."
+  },
+  {
+   "g": "ii",
+   "n": "Paňdžábština, maráthština, gudžarátština…",
+   "y": 1000,
+   "lat": 22.0,
+   "lon": 74.0,
+   "r": 800,
+   "t": "Desítky dalších indoárijských jazyků s desítkami milionů mluvčích."
+  },
+  {
+   "g": "ii",
+   "n": "Romština",
+   "y": 1300,
+   "lat": 45.0,
+   "lon": 22.0,
+   "r": 1300,
+   "t": "Indoárijský jazyk Romů, kteří odešli z Indie kolem 10. století a v 14.–15. století dorazili do Evropy."
+  },
+  {
+   "g": "ii",
+   "n": "Paštština a kurdština",
+   "y": 900,
+   "lat": 35.0,
+   "lon": 55.0,
+   "r": 900,
+   "t": "Další íránské jazyky – paštštinou mluví asi 50 milionů lidí v Afghánistánu a Pákistánu, kurdštinou asi 30 milionů."
+  },
+  {
+   "g": "afr",
+   "n": "Arabština na Arabském poloostrově",
+   "y": 300,
+   "lat": 23.0,
+   "lon": 45.0,
+   "r": 800,
+   "t": "Jazyk Koránu. Před islámem se mluvilo hlavně v Arábii."
+  },
+  {
+   "g": "afr",
+   "n": "Arabština na Blízkém východě",
+   "y": 650,
+   "lat": 32.0,
+   "lon": 40.0,
+   "r": 900,
+   "t": "Arabské výboje v 7. století přinesly arabštinu do Sýrie, Iráku a Egypta, kde vytlačila aramejštinu a koptštinu."
+  },
+  {
+   "g": "afr",
+   "n": "Arabština v severní Africe",
+   "y": 700,
+   "lat": 30.0,
+   "lon": 5.0,
+   "r": 1800,
+   "t": "Arabizace Maghrebu probíhala po staletí; dnes je arabština s asi 380 miliony rodilých mluvčích nejrozšířenějším afroasijským jazykem."
+  },
+  {
+   "g": "afr",
+   "n": "Berberské jazyky",
+   "y": -1000,
+   "lat": 29.0,
+   "lon": 2.0,
+   "r": 1600,
+   "t": "Původní jazyky severní Afriky (tamazight, tuaregština); dnes asi 30 milionů mluvčích, hlavně v Maroku a Alžírsku."
+  },
+  {
+   "g": "afr",
+   "n": "Amharština a etiopské jazyky",
+   "y": 100,
+   "lat": 10.0,
+   "lon": 39.0,
+   "r": 600,
+   "t": "Semitské jazyky Etiopie s vlastním písmem ge’ez. Amharštinou mluví asi 60 milionů lidí."
+  },
+  {
+   "g": "afr",
+   "n": "Hauština",
+   "y": 1000,
+   "lat": 12.0,
+   "lon": 8.0,
+   "r": 600,
+   "t": "Čadský jazyk a lingua franca západní Afriky – přes 80 milionů mluvčích včetně druhého jazyka."
+  },
+  {
+   "g": "afr",
+   "n": "Somálština a kušitské jazyky",
+   "y": 500,
+   "lat": 6.0,
+   "lon": 45.0,
+   "r": 600
+  },
+  {
+   "g": "sin",
+   "n": "Čínština v jižní Číně",
+   "y": -200,
+   "lat": 27.0,
+   "lon": 113.0,
+   "r": 900,
+   "t": "Za dynastií Čchin a Chan se čínština rozšířila na jih od Jang-c’-ťiang. Vznikly odlišné jazyky jako kantonština, wu nebo min."
+  },
+  {
+   "g": "sin",
+   "n": "Mandarínská čínština",
+   "y": 1300,
+   "lat": 35.0,
+   "lon": 112.0,
+   "r": 1300,
+   "t": "Severní nářečí kolem Pekingu je základem spisovné čínštiny (putchunghua). Asi 940 milionů rodilých mluvčích – nejrozšířenější mateřský jazyk světa."
+  },
+  {
+   "g": "sin",
+   "n": "Čínština v Mandžusku a na západě",
+   "y": 1700,
+   "lat": 44.0,
+   "lon": 115.0,
+   "r": 1600,
+   "t": "V 18.–20. století se čínština s osídlováním rozšířila do Mandžuska, Vnitřního Mongolska a Sin-ťiangu."
+  },
+  {
+   "g": "sin",
+   "n": "Tibetština",
+   "y": 600,
+   "lat": 31.0,
+   "lon": 89.0,
+   "r": 800,
+   "t": "Tibetská říše 7.–9. století; vlastní písmo odvozené od indického. Asi 6 milionů mluvčích."
+  },
+  {
+   "g": "sin",
+   "n": "Barmština",
+   "y": 1000,
+   "lat": 20.0,
+   "lon": 96.0,
+   "r": 500,
+   "t": "Asi 33 milionů rodilých mluvčích v Myanmaru."
+  },
+  {
+   "g": "tur",
+   "n": "Prvotní turkické jazyky",
+   "y": 500,
+   "lat": 48.0,
+   "lon": 100.0,
+   "r": 900,
+   "t": "Orchonské nápisy (8. století) v Mongolsku jsou nejstarší turkické texty."
+  },
+  {
+   "g": "tur",
+   "n": "Turkické jazyky Střední Asie",
+   "y": 900,
+   "lat": 42.0,
+   "lon": 65.0,
+   "r": 1400,
+   "t": "Turkické kmeny se přesunuly na západ a turkizovaly íránskou Střední Asii – uzbečtina, kazaština, turkmenština, kyrgyzština."
+  },
+  {
+   "g": "tur",
+   "n": "Turečtina v Anatolii",
+   "y": 1071,
+   "lat": 39.0,
+   "lon": 33.0,
+   "r": 600,
+   "t": "Po bitvě u Mantzikertu (1071) přišli do Anatolie Seldžukové; turečtina postupně vytlačila řečtinu. Asi 80 milionů mluvčích."
+  },
+  {
+   "g": "tur",
+   "n": "Turkické jazyky Povolží a Sibiře",
+   "y": 1250,
+   "lat": 55.0,
+   "lon": 60.0,
+   "r": 1500,
+   "t": "Tatarština, baškirština, čuvaština, jakutština."
+  },
+  {
+   "g": "tur",
+   "n": "Mongolština",
+   "y": 1200,
+   "lat": 47.0,
+   "lon": 105.0,
+   "r": 800,
+   "t": "Jazyk Čingischánovy říše. Asi 6 milionů mluvčích v Mongolsku a Číně."
+  },
+  {
+   "g": "tur",
+   "n": "Ázerbájdžánština",
+   "y": 1100,
+   "lat": 39.5,
+   "lon": 48.0,
+   "r": 400
+  },
+  {
+   "g": "ura",
+   "n": "Uralské jazyky severu",
+   "y": -1000,
+   "lat": 62.0,
+   "lon": 55.0,
+   "r": 1500,
+   "t": "Pravlast uralských jazyků leží na Uralu; dnes jimi mluví malé národy severu (Komiové, Nenci, Chantové)."
+  },
+  {
+   "g": "ura",
+   "n": "Finština a estonština",
+   "y": 500,
+   "lat": 61.0,
+   "lon": 25.0,
+   "r": 450
+  },
+  {
+   "g": "ura",
+   "n": "Maďarština",
+   "y": 896,
+   "lat": 47.2,
+   "lon": 19.5,
+   "r": 300,
+   "t": "Maďaři přišli do Panonské pánve roku 896. Asi 13 milionů mluvčích – ostrov uralské řeči uprostřed Evropy."
+  },
+  {
+   "g": "ura",
+   "n": "Sámské jazyky",
+   "y": 500,
+   "lat": 68.5,
+   "lon": 22.0,
+   "r": 500
+  },
+  {
+   "g": "aus",
+   "n": "Austronéské jazyky na Tchaj-wanu",
+   "y": -3500,
+   "lat": 23.7,
+   "lon": 121.0,
+   "r": 150,
+   "t": "Odsud začala největší jazyková expanze před érou kolonizace."
+  },
+  {
+   "g": "aus",
+   "n": "Filipíny a Indonésie",
+   "y": -2000,
+   "lat": 3.0,
+   "lon": 115.0,
+   "r": 2000,
+   "t": "Tagalština, javánština, malajština… Indonéština (standardizovaná malajština) má asi 200 milionů mluvčích včetně druhého jazyka."
+  },
+  {
+   "g": "aus",
+   "n": "Malgaština na Madagaskaru",
+   "y": 500,
+   "lat": -19.0,
+   "lon": 46.5,
+   "r": 600,
+   "t": "Austronéští mořeplavci z Bornea doplutí přes Indický oceán – jazyk Madagaskaru je příbuzný jazykům Indonésie."
+  },
+  {
+   "g": "aus",
+   "n": "Polynéské jazyky",
+   "y": 1000,
+   "lat": -15.0,
+   "lon": -150.0,
+   "r": 3000,
+   "t": "Polynésané osídlili Tichý oceán: Havaj (asi 1000), Velikonoční ostrov a Nový Zéland (asi 1280). Maorština, havajština, samojština, tonžština."
+  },
+  {
+   "g": "aus",
+   "n": "Vietnamština a khmerština",
+   "y": -500,
+   "lat": 15.0,
+   "lon": 105.0,
+   "r": 700,
+   "t": "Austroasijské jazyky jihovýchodní Asie; vietnamštinou mluví asi 85 milionů lidí."
+  },
+  {
+   "g": "aus",
+   "n": "Thajština a laoština",
+   "y": 1200,
+   "lat": 16.0,
+   "lon": 101.5,
+   "r": 500,
+   "t": "Tajsko-kadajské jazyky, které se šířily z jižní Číny na jih; thajštinou mluví asi 60 milionů lidí."
+  },
+  {
+   "g": "nig",
+   "n": "Pravlast bantu",
+   "y": -2500,
+   "lat": 6.0,
+   "lon": 11.0,
+   "r": 350,
+   "t": "Bantuské jazyky pocházejí z pomezí Nigérie a Kamerunu."
+  },
+  {
+   "g": "nig",
+   "n": "Bantuská expanze do střední Afriky",
+   "y": -1000,
+   "lat": -3.0,
+   "lon": 20.0,
+   "r": 1300,
+   "t": "Zemědělci a kováři šířili bantuské jazyky přes deštné pralesy."
+  },
+  {
+   "g": "nig",
+   "n": "Bantu ve východní a jižní Africe",
+   "y": 300,
+   "lat": -12.0,
+   "lon": 30.0,
+   "r": 2200,
+   "t": "Kolem roku 300 dosáhly bantuské jazyky jižní Afriky. Dnes jich je přes 500 – zulština, xhoština, šona, kikujština…"
+  },
+  {
+   "g": "nig",
+   "n": "Svahilština",
+   "y": 900,
+   "lat": -5.0,
+   "lon": 39.0,
+   "r": 800,
+   "t": "Bantuský jazyk obchodníků východoafrického pobřeží s mnoha arabskými slovy; dnes lingua franca východní Afriky s asi 100 miliony mluvčích."
+  },
+  {
+   "g": "nig",
+   "n": "Jorubština, igboština a západoafrické jazyky",
+   "y": 500,
+   "lat": 8.0,
+   "lon": 4.0,
+   "r": 1000,
+   "t": "Jorubštinou mluví asi 45 milionů, igboštinou asi 30 milionů lidí. Západní Afrika patří k jazykově nejpestřejším oblastem světa."
+  },
+  {
+   "g": "nig",
+   "n": "Mande a fulbština",
+   "y": 1000,
+   "lat": 13.0,
+   "lon": -8.0,
+   "r": 900,
+   "t": "Jazyky Mali; fulbština se s pastevci Fulbů šířila po celém Sahelu."
+  },
+  {
+   "g": "oth",
+   "n": "Nilosaharské jazyky",
+   "y": -1000,
+   "lat": 9.0,
+   "lon": 28.0,
+   "r": 1100,
+   "t": "Luo, kanuri, dinka, masajština – jazyky Sahelu a horního Nilu."
+  }
+ ]
+}
