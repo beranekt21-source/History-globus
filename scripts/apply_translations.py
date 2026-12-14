@@ -3,6 +3,8 @@
 Wikidata u mnoha událostí nemají český název ani popis, proto je překládáme
 ručně. Překlady jsou v adresáři scripts/preklady/ jako TSV (anglicky<TAB>česky);
 "-" místo překladu znamená, že položka do aplikace nepatří a vyřadí se.
+Úryvky z anglické Wikipedie (u událostí bez českého článku) překládá
+uryvky.tsv ve tvaru QID<TAB>český text.
 
 Použití: python3 scripts/apply_translations.py   (spouštět po build_events.py)
 """
@@ -57,3 +59,17 @@ for e in evs:
 with open(path, "w", encoding="utf-8") as f:
     f.write("[\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in out) + "\n]\n")
 print(f"názvy {n_name}, popisy {n_desc}, vyřazeno {dropped}, celkem {len(out)}")
+
+# Přeložené úryvky z anglické Wikipedie
+ex_path = os.path.join(ROOT, "data", "extracts.json")
+if os.path.exists(ex_path):
+    exs = json.load(open(ex_path, encoding="utf-8"))
+    tr = load("uryvky.tsv")
+    n_ex = 0
+    for qid, text in tr.items():
+        if qid in exs and exs[qid] != text:
+            exs[qid] = text
+            n_ex += 1
+    with open(ex_path, "w", encoding="utf-8") as f:
+        json.dump(exs, f, ensure_ascii=False)
+    print(f"úryvky přeloženy: {n_ex} (v souboru {len(tr)})")
