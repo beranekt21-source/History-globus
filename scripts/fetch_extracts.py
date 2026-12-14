@@ -1,6 +1,6 @@
 """Stáhne krátké úryvky (první 2–3 věty) z Wikipedie pro nejvýznamnější události.
 
-Použití: python3 scripts/fetch_extracts.py [počet]
+Použití: python3 scripts/fetch_extracts.py [počet] [výstupní_soubor]
 Výstup: data/extracts.json  {"Q123": "text", ...}
 """
 import json, os, sys, time, urllib.parse, urllib.request
@@ -29,7 +29,7 @@ def fetch(lang, titles):
     return out
 
 
-OUT = os.path.join(ROOT, "data", "extracts.json")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "data", "extracts.json")
 try:
     res = json.load(open(OUT))  # pokračuje tam, kde minule skončil
 except Exception:
