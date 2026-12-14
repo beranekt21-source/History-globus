@@ -1,0 +1,40 @@
+{
+  "id": "electricity",
+  "name": "Elektřina",
+  "from": 1800,
+  "desc": "Od prvních pokusů přes elektrické osvětlení měst až po elektrifikaci venkova. Žluté skvrny ukazují, kam se elektřina dostala.",
+  "source": "Wikipedie: Timeline of electrical and electronic engineering, Electrification, Pearl Street Station",
+  "groups": {
+    "lab": {"name": "Objevy a vynálezy", "color": "#7d3c98"},
+    "city": {"name": "První elektrárny a osvětlení měst", "color": "#f2b705"},
+    "grid": {"name": "Elektrifikace celých zemí", "color": "#e67e22"}
+  },
+  "items": [
+    {"g":"lab","n":"Voltův článek","y":1800,"lat":45.81,"lon":9.08,"r":120,"t":"Alessandro Volta sestrojil první baterii a poprvé získal trvalý elektrický proud."},
+    {"g":"lab","n":"Faradayova elektromagnetická indukce","y":1831,"lat":51.51,"lon":-0.14,"r":120,"t":"Princip, na kterém dodnes pracují všechny generátory a elektrárny."},
+    {"g":"lab","n":"Morseův telegraf Washington – Baltimore","y":1844,"lat":39.1,"lon":-76.8,"r":200,"t":"První zpráva: ‚What hath God wrought‘."},
+    {"g":"lab","n":"Transatlantický telegrafní kabel","y":1866,"lat":51.9,"lon":-10.3,"r":250,"t":"Zprávy mezi Evropou a Amerikou nově trvaly minuty místo týdnů."},
+    {"g":"lab","n":"Edisonova žárovka (Menlo Park)","y":1879,"lat":40.56,"lon":-74.34,"r":150},
+    {"g":"city","n":"Godalming – první veřejná dodávka elektřiny","y":1881,"lat":51.19,"lon":-0.61,"r":150},
+    {"g":"city","n":"Kimberley – elektrické pouliční osvětlení","y":1882,"lat":-28.74,"lon":24.77,"r":250,"t":"První město na jižní polokouli s elektrickým osvětlením ulic."},
+    {"g":"city","n":"New York – Pearl Street Station","y":1882,"lat":40.71,"lon":-74.01,"r":300,"t":"Edisonova první komerční elektrárna osvětlila část Manhattanu."},
+    {"g":"city","n":"Londýn – Holborn Viaduct","y":1882,"lat":51.52,"lon":-0.1,"r":250},
+    {"g":"city","n":"Šanghaj – obloukové lampy","y":1882,"lat":31.23,"lon":121.47,"r":300},
+    {"g":"city","n":"Milán – elektrárna Santa Radegonda","y":1883,"lat":45.46,"lon":9.19,"r":250},
+    {"g":"city","n":"Petrohrad – osvětlení Něvského prospektu","y":1883,"lat":59.93,"lon":30.33,"r":300},
+    {"g":"city","n":"Berlín – první městská elektrárna","y":1884,"lat":52.52,"lon":13.4,"r":300},
+    {"g":"city","n":"Tokio","y":1887,"lat":35.68,"lon":139.76,"r":300},
+    {"g":"city","n":"Tamworth – první v Austrálii","y":1888,"lat":-31.09,"lon":150.93,"r":300},
+    {"g":"city","n":"Vídeň","y":1889,"lat":48.2,"lon":16.37,"r":250},
+    {"g":"city","n":"Praha – Křižíkova elektrická dráha","y":1891,"lat":50.1,"lon":14.43,"r":180,"t":"František Křižík předvedl na Jubilejní výstavě tramvaj i světelnou fontánu."},
+    {"g":"city","n":"Niagarské vodopády – střídavý proud","y":1895,"lat":43.08,"lon":-79.07,"r":300,"t":"Vodní elektrárna podle systému Tesly a Westinghouse dodávala proud do Buffala vzdáleného 40 km."},
+    {"g":"city","n":"Kalkata","y":1899,"lat":22.57,"lon":88.36,"r":300},
+    {"g":"city","n":"Rio de Janeiro","y":1905,"lat":-22.9,"lon":-43.2,"r":300},
+    {"g":"grid","n":"Plán GOELRO – elektrifikace Ruska","y":1920,"lat":55.75,"lon":37.62,"r":1200,"t":"Lenin: ‚Komunismus je sovětská moc plus elektrifikace celé země.‘"},
+    {"g":"grid","n":"Venkov v USA (Rural Electrification Act)","y":1936,"lat":38,"lon":-95,"r":1500,"t":"V roce 1935 mělo elektřinu jen asi 10 % amerických farem; o 15 let později 90 %."},
+    {"g":"grid","n":"Elektrifikace venkova v Československu","y":1950,"lat":49.6,"lon":16.5,"r":350},
+    {"g":"grid","n":"Elektrifikace venkovské Číny","y":1980,"lat":32,"lon":110,"r":1500},
+    {"g":"grid","n":"Indie: elektřina ve všech vesnicích","y":2018,"lat":23,"lon":79,"r":1200},
+    {"g":"grid","n":"Subsaharská Afrika – stále jen asi polovina lidí","y":2020,"lat":2,"lon":22,"r":2000,"t":"Kolem roku 2020 žila bez elektřiny asi polovina obyvatel subsaharské Afriky."}
+  ]
+}

@@ -14,7 +14,9 @@ const CATS = {
   explore: { name: 'Objevy a výpravy', color: '#17a37a' },
   culture: { name: 'Kultura a stavby', color: '#c2549d' },
 };
-const LAYER_FILES = ['trade', 'religions', 'currency', 'epidemics', 'railways'];
+const DIFF = ['religions', 'writing', 'printing', 'currency', 'crops', 'epidemics', 'railways', 'electricity'];
+const ROUTES = ['trade', 'voyages'];
+const LAYER_FILES = [...ROUTES, ...DIFF];
 const ERAS = [
   ['Rané civilizace', -2500, 500], ['Doba bronzová', -1500, 500], ['Klasická antika', -300, 250],
   ['Římské císařství', 100, 250], ['Raný středověk', 700, 250], ['Vrcholný středověk', 1150, 250],
@@ -195,8 +197,13 @@ function layerItems(layer) {
 }
 function routesNow() {
   const [w0, w1] = win();
-  const L = D.layers.trade;
-  return L ? L.routes.filter((r) => r.y <= w1 && (r.e == null || r.e >= w0)) : [];
+  const out = [];
+  for (const id of ROUTES) {
+    const L = D.layers[id];
+    if (!L || !S.layers.has(id)) continue;
+    for (const r of L.routes) if (r.y <= w1 && (r.e == null || r.e >= w0)) { r.L = L; out.push(r); }
+  }
+  return out;
 }
 function globalNow() {
   const [w0, w1] = win();
@@ -270,7 +277,7 @@ function drawBase() {
 
   // tematické vrstvy (skvrny)
   const [w0, w1] = win();
-  for (const id of ['religions', 'currency', 'epidemics', 'railways']) {
+  for (const id of DIFF) {
     const L = D.layers[id];
     if (!L || !S.layers.has(id)) continue;
     for (const it of layerItems(L)) {
@@ -313,7 +320,7 @@ function drawBase() {
   // popisky říší
   if (S.layers.has('borders') && !interacting) drawPolityLabels(ctx, dark);
 }
-const thematicOn = () => ['religions', 'currency', 'epidemics', 'railways'].some((id) => S.layers.has(id));
+const thematicOn = () => DIFF.some((id) => S.layers.has(id));
 function hexA(hex, a) {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a.toFixed(3)})`;
@@ -359,7 +366,7 @@ function layoutMarkers() {
     else markers.push({ x, y, items: [ce] });
   }
   itemHits = [];
-  for (const id of ['religions', 'currency', 'epidemics', 'railways']) {
+  for (const id of DIFF) {
     const L = D.layers[id];
     if (!L || !S.layers.has(id)) continue;
     for (const it of layerItems(L)) {
@@ -378,7 +385,7 @@ function drawOver(t) {
 
   // obchodní cesty
   routeHits = [];
-  if (S.layers.has('trade')) {
+  {
     const routes = routesNow();
     const maxVol = Math.max(1, ...routes.map((r) => r.vol));
     for (const r of routes) {
@@ -470,7 +477,7 @@ function arrow(ctx, a, b, s) {
 
 /* ---------- hlavní smyčka ---------- */
 function frame(t) {
-  const animating = S.layers.has('trade') || globalNow().length || flight;
+  const animating = ROUTES.some((id) => S.layers.has(id)) || globalNow().length || flight;
   if (flight) stepFlight(t);
   if (dirty) {
     labelBoxes = [];
@@ -630,8 +637,18 @@ function renderPanel() {
       any = true;
       h += `<h3>${esc(r)}</h3><ul class="list">${list.map(evRowCat).join('')}</ul>`;
     }
-    const routes = S.layers.has('trade') ? routesNow() : [];
-    if (routes.length) h += `<h3>Obchodní cesty</h3><ul class="list">${routes.map((r, i) => `<li><button data-route="${i}"><span class="y">${esc(fmtYear(r.y))}</span><span class="nm">${esc(r.n)}</span><span class="rg">${esc(r.there)}</span></button></li>`).join('')}</ul>`;
+    const fresh = [];
+    for (const id of DIFF) {
+      const L = D.layers[id];
+      if (!L || !S.layers.has(id)) continue;
+      for (const it of L.items) if (it.y >= w0 && it.y <= w1) fresh.push({ it, L });
+    }
+    if (fresh.length) {
+      fresh.sort((a, b) => a.it.y - b.it.y);
+      h += `<h3>Nové v tomto období</h3><ul class="list">${fresh.slice(0, 12).map(({ it, L }) => `<li><button data-item="${esc(L.key)}|${esc(it.n)}"><span class="y">${esc(fmtYear(it.y))}</span><span class="nm">${esc(it.n)}</span><span class="rg">${esc(L.name)}</span></button></li>`).join('')}</ul>`;
+    }
+    const routes = routesNow();
+    if (routes.length) h += `<h3>Cesty a plavby</h3><ul class="list">${routes.map((r, i) => `<li><button data-route="${i}"><span class="y">${esc(fmtYear(r.y))}</span><span class="nm">${esc(r.n)}</span><span class="rg">${esc(r.there || r.who || '')}</span></button></li>`).join('')}</ul>`;
     if (!any) h += `<p class="lead">Pro toto období zatím nemáme žádné události. Zkuste delší období nebo jiné filtry.</p>`;
   } else if (sel.type === 'event') {
     const e = sel.e, c = CATS[e.cat];
@@ -654,10 +671,12 @@ function renderPanel() {
   } else if (sel.type === 'route') {
     const r = sel.r;
     h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(r.n)}</h2><div class="when">${esc(r.e ? fmtRange(r.y, r.e) : 'od ' + fmtYear(r.y))}</div>`;
-    h += `<span class="chip" style="background:${esc(r.c)}">Obchod</span>`;
-    h += `<h3>Směrem šipek putovalo</h3><p>${esc(r.there)}</p><h3>Zpět putovalo</h3><p>${esc(r.back)}</p>`;
+    h += `<span class="chip" style="background:${esc(r.c)}">${esc(r.L.name)}</span>`;
+    if (r.who) h += `<p><b>${esc(r.who)}</b></p>`;
+    if (r.there) h += `<h3>Směrem šipek putovalo</h3><p>${esc(r.there)}</p>`;
+    if (r.back) h += `<h3>Zpět putovalo</h3><p>${esc(r.back)}</p>`;
     if (r.t) h += `<p class="extract">${esc(r.t)}</p>`;
-    h += `<p class="desc">Zdroj: ${esc(D.layers.trade.source)}</p>`;
+    h += `<p class="desc">Zdroj: ${esc(r.L.source)}</p>`;
   } else if (sel.type === 'item') {
     const { it, L } = sel, g = L.groups[it.g];
     h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(it.n)}</h2><div class="when">${esc(it.e != null ? fmtRange(it.y, it.e) : 'od ' + fmtYear(it.y))}</div>`;
@@ -685,6 +704,11 @@ panelBody.addEventListener('click', (ev) => {
     const e = byId.get(b.dataset.ev);
     if (e) { ensureVisible(e); selectEvent(e, true); }
   }
+  if (b.dataset.item) {
+    const [lid, n] = b.dataset.item.split('|');
+    const L = D.layers[lid], it = L?.items.find((x) => x.n === n);
+    if (it) { S.selected = { type: 'item', it, L }; renderPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.8)); }
+  }
   if (b.dataset.route) {
     const r = routesNow()[+b.dataset.route];
     if (r) { S.selected = { type: 'route', r }; renderPanel(); const m = r.path[Math.floor(r.path.length / 2)]; flyTo(m[0], m[1], Math.min(S.zoom, 1.6)); }
@@ -704,10 +728,15 @@ const LAYER_UI = [
   { id: 'borders', name: 'Říše a státy', color: '#b08d57', from: MIN_Y },
   { id: 'events', name: 'Události (bubliny)', color: '#ff5a3c', from: MIN_Y },
   { id: 'trade', name: 'Obchod', color: '#d4442a' },
+  { id: 'voyages', name: 'Objevitelské plavby', color: '#1f6fb2' },
   { id: 'religions', name: 'Náboženství', color: '#8e44ad' },
+  { id: 'writing', name: 'Písmo', color: '#6b4f2a' },
+  { id: 'printing', name: 'Knihtisk', color: '#34495e' },
   { id: 'currency', name: 'Měna', color: '#d4a017' },
+  { id: 'crops', name: 'Výměna plodin', color: '#3f9a3a' },
   { id: 'epidemics', name: 'Epidemie', color: '#2b2b2b' },
   { id: 'railways', name: 'Železnice', color: '#0f8b8d' },
+  { id: 'electricity', name: 'Elektřina', color: '#f2b705' },
 ];
 function renderSide() {
   const [, w1] = win();
@@ -879,7 +908,7 @@ async function init() {
   D.events = evs.map((a) => ({ id: a[0], cat: a[1], name: a[2], y0: a[3], y1: a[4], fz: a[5], lon: a[6], lat: a[7], spread: a[8], sl: a[9], desc: a[10], cs: a[11], en: a[12], glob: a[13], region: region(a[6], a[7]) }));
   for (const e of D.events) byId.set(e.id, e);
   const ls = await Promise.all(LAYER_FILES.map((f) => getJSON(`data/layers/${f}.json`)));
-  LAYER_FILES.forEach((f, i) => { D.layers[f === 'religions' ? 'religions' : f] = ls[i]; });
+  LAYER_FILES.forEach((f, i) => { D.layers[f] = ls[i]; ls[i].key = f; });
   const y0 = readHash();
   await setYear(y0 ?? S.year);
   $('#loading').classList.add('done');

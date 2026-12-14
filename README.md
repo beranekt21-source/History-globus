@@ -29,7 +29,7 @@ Na GitHub Pages stačí zapnout Pages pro větev `main` (kořen repozitáře).
 | `data/extracts.json` | úryvky článků | [Wikipedie](https://cs.wikipedia.org), CC BY-SA 4.0 – `scripts/fetch_extracts.py` |
 | `data/borders/*.json` | hranice států pro ~50 let | [historical-basemaps](https://github.com/aourednik/historical-basemaps), GPL-3.0, zjednodušeno nástrojem mapshaper |
 | `data/base/land-*.json` | pevniny | Natural Earth přes [world-atlas](https://github.com/topojson/world-atlas), volné dílo |
-| `data/layers/*.json` | obchod, náboženství, měna, epidemie, železnice | ručně sestaveno podle článků Wikipedie (zdroj je uveden v každém souboru) |
+| `data/layers/*.json` | obchod, objevitelské plavby, náboženství, písmo, knihtisk, měna, výměna plodin, epidemie, železnice, elektřina | ručně sestaveno podle článků Wikipedie (zdroj je uveden v každém souboru) |
 | `data/names_cs.json` | české názvy států | vlastní překlad |
 
 ### Aktualizace událostí
@@ -48,6 +48,6 @@ Obchodní cesty mají místo položek `routes` s trasou `path` jako seznamem `[l
 
 ## Další nápady
 
-Viz `napady.md`: elektřina, knihtisk, písmo, výměna plodin, objevitelské plavby, univerzity, volební právo…
+Viz `napady.md`: telegraf a telefon, rozhlas a televize, internet, zrušení otroctví, volební právo žen, univerzity, velká města…
 
 Data jsou neúplná a víc pokrývají Evropu. Opravy a doplnění jsou vítány.
