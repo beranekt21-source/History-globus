@@ -29,7 +29,11 @@ def fetch(lang, titles):
     return out
 
 
-res = {}
+OUT = os.path.join(ROOT, "data", "extracts.json")
+try:
+    res = json.load(open(OUT))  # pokračuje tam, kde minule skončil
+except Exception:
+    res = {}
 for lang, idx in (("cs", 11), ("en", 12)):
     todo = [e for e in events if e[idx] and e[0] not in res]
     for i in range(0, len(todo), 20):
@@ -43,6 +47,9 @@ for lang, idx in (("cs", 11), ("en", 12)):
         for e in chunk:
             if e[idx] in got:
                 res[e[0]] = got[e[idx]]
-        time.sleep(1.2)
+        if (i // 20) % 10 == 0:
+            json.dump(res, open(OUT, "w"), ensure_ascii=False)
+            print(lang, i, "/", len(todo), "celkem", len(res), flush=True)
+        time.sleep(2)
     print(lang, "hotovo, celkem", len(res), flush=True)
-json.dump(res, open(os.path.join(ROOT, "data", "extracts.json"), "w"), ensure_ascii=False)
+json.dump(res, open(OUT, "w"), ensure_ascii=False)
