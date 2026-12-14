@@ -33,9 +33,10 @@ for f in glob.glob(os.path.join(ROOT, "data", "borders", "*.json")):
     t = json.load(open(f, encoding="utf-8"))
     for o in t["objects"].values():
         for g in o["geometries"]:
-            n = (g.get("properties") or {}).get("NAME")
-            if n:
-                found.add(n)
+            pr = g.get("properties") or {}
+            for key in ("NAME", "SUBJECTO", "n", "o"):  # n, o = cshapes.json
+                if pr.get(key):
+                    found.add(pr[key])
 
 
 def tr(n):

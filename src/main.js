@@ -132,26 +132,74 @@ const visible = (lon, lat) => geoDistance([lon, lat], center()) < Math.PI / 2 - 
 const kmToPx = (km) => (km / R_EARTH) * proj.scale();
 
 /* ---------- výběr dat pro aktuální období ---------- */
+// Od roku 1886 používáme přesné hranice CShapes 2.0 (platné k danému datu),
+// pro starší dobu přibližné mapy historical-basemaps.
+const CS_FROM = 1886, CS_TO = 2019;
 function borderYearFor(y) {
+  if (y >= CS_FROM) return 'cs' + Math.min(y, CS_TO);
   let best = D.borderYears[0];
-  for (const by of D.borderYears) if (by <= y) best = by;
+  for (const by of D.borderYears) if (by <= y && by < CS_FROM) best = by;
   return best;
+}
+function mkBorder(f, name, ruler, prec) {
+  let a = geoArea(f);
+  if (a > 2 * Math.PI) { // obrácené pořadí bodů – d3 by vyplnil zbytek světa
+    f.geometry = rewind(f.geometry);
+    a = geoArea(f);
+  }
+  if (ruler === name) ruler = null;
+  return { f, name, cs: D.names[name] || name, ruler, rulerCs: ruler ? (D.names[ruler] || ruler) : null,
+    prec: prec || 1, area: a, c: labelPoint(f), colorKey: ruler || name };
+}
+// Názvy států, které se v čase měnily (CShapes je vede pod jedním jménem).
+const CS_NAMES = {
+  'Turkey (Ottoman Empire)': [[1923.8, 'Osmanská říše'], [1e9, 'Turecko']],
+  'Russia (Soviet Union)': [[1917.85, 'Ruské impérium'], [1922.99, 'Sovětské Rusko'], [1991.98, 'Sovětský svaz'], [1e9, 'Rusko']],
+  'Yugoslavia/Serbia': [[1918.92, 'Srbsko'], [1929.75, 'Království SHS'], [1992.3, 'Jugoslávie'], [2003.1, 'Svazová republika Jugoslávie'], [2006.4, 'Srbsko a Černá Hora'], [1e9, 'Srbsko']],
+  'Germany (Prussia)': [[1918.86, 'Německé císařství'], [1e9, 'Německo']],
+  'Austria-Hungary': [[1e9, 'Rakousko-Uhersko']],
+  'Iran (Persia)': [[1935.22, 'Persie'], [1e9, 'Írán']],
+  'Myanmar (Burma)': [[1989.47, 'Barma'], [1e9, 'Myanmar']],
+  'Congo, Democratic Republic of (Zaire)': [[1971.82, 'Kongo'], [1997.38, 'Zair'], [1e9, 'Demokratická republika Kongo']],
+  'Zimbabwe (Rhodesia)': [[1980.3, 'Rhodesie'], [1e9, 'Zimbabwe']],
+  'Sri Lanka (Ceylon)': [[1972.39, 'Cejlon'], [1e9, 'Srí Lanka']],
+  'Burkina Faso (Upper Volta)': [[1984.6, 'Horní Volta'], [1e9, 'Burkina Faso']],
+  'Swaziland (Eswatini)': [[2018.3, 'Svazijsko'], [1e9, 'Eswatini']],
+  'Tanzania (Tanganyika)': [[1964.32, 'Tanganika'], [1e9, 'Tanzanie']],
+  'Macedonia (FYROM/North Macedonia)': [[2019.12, 'Makedonie'], [1e9, 'Severní Makedonie']],
+  'Yemen (Arab Republic of Yemen)': [[1990.39, 'Severní Jemen'], [1e9, 'Jemen']],
+  'Cambodia (Kampuchea)': [[1e9, 'Kambodža']],
+};
+const csName = (n, y) => { const l = CS_NAMES[n]; if (!l) return D.names[n] || n; for (const [to, cs] of l) if (y < to) return cs; return D.names[n] || n; };
+let csAll = null;
+async function loadCShapes() {
+  if (!csAll) {
+    const t = await (await fetch('data/borders/cshapes.json')).json();
+    const k = Object.keys(t.objects)[0];
+    csAll = feature(t, t.objects[k]).features.filter((f) => f.geometry).map((f) => {
+      const p = f.properties;
+      return Object.assign(mkBorder(f, p.n, p.o || null, p.p), { s: p.s, e: p.e });
+    });
+  }
+  return csAll;
 }
 async function loadBorders(by) {
   if (D.borders.has(by)) return D.borders.get(by);
-  const t = await (await fetch(`data/borders/${by}.json`)).json();
-  const k = Object.keys(t.objects)[0];
-  const feats = feature(t, t.objects[k]).features.filter((f) => f.geometry).map((f) => {
-    const p = f.properties;
-    let a = geoArea(f);
-    if (a > 2 * Math.PI) { // obrácené pořadí bodů – d3 by vyplnil zbytek světa
-      f.geometry = rewind(f.geometry);
-      a = geoArea(f);
-    }
-    const ruler = p.SUBJECTO && p.SUBJECTO !== p.NAME ? p.SUBJECTO : null;
-    return { f, name: p.NAME, cs: D.names[p.NAME] || p.NAME, ruler, rulerCs: ruler ? (D.names[ruler] || ruler) : null,
-      prec: p.BORDERPRECISION || 1, area: a, c: labelPoint(f), colorKey: p.SUBJECTO || p.NAME };
-  });
+  let feats;
+  if (typeof by === 'string') {
+    const mid = +by.slice(2) + (+by.slice(2) >= CS_TO ? 0.99 : 0.5); // stav k 1. červenci (u posledního roku ke konci roku)
+    feats = (await loadCShapes()).filter((b) => b.s <= mid && b.e > mid).map((b) => {
+      if (!CS_NAMES[b.name] && !CS_NAMES[b.ruler]) return b;
+      return Object.assign({}, b, { cs: csName(b.name, mid), rulerCs: b.ruler ? csName(b.ruler, mid) : null });
+    });
+  } else {
+    const t = await (await fetch(`data/borders/${by}.json`)).json();
+    const k = Object.keys(t.objects)[0];
+    feats = feature(t, t.objects[k]).features.filter((f) => f.geometry).map((f) => {
+      const p = f.properties;
+      return mkBorder(f, p.NAME, p.SUBJECTO || null, p.BORDERPRECISION);
+    });
+  }
   D.borders.set(by, feats);
   return feats;
 }
@@ -260,6 +308,9 @@ function drawBase() {
 
   // říše
   if (S.layers.has('borders')) {
+    // výplň i hranice ořízneme podle pevniny, aby pobřeží bylo hladké
+    ctx.save();
+    ctx.beginPath(); pathB(land); ctx.clip();
     for (const b of curBorders) {
       if (b.area < 1e-7) continue;
       ctx.beginPath(); pathB(b.f);
@@ -275,6 +326,10 @@ function drawBase() {
         ctx.strokeStyle = dark ? 'rgba(0,0,0,.3)' : 'rgba(60,45,30,.3)'; ctx.lineWidth = 0.7; ctx.stroke();
       }
     }
+    ctx.restore();
+    // pobřeží znovu navrch
+    ctx.beginPath(); pathB(land);
+    ctx.strokeStyle = dark ? '#4d4738' : '#9c8c66'; ctx.lineWidth = 0.6; ctx.stroke();
   }
 
   // tematické vrstvy (skvrny)
@@ -489,7 +544,7 @@ function frame(t) {
     dirty = false;
     drawOver(t);
   } else if (animating && !reduced) {
-    if (globalNow().length) { drawBase(); labelBoxes.forEach((b) => (b.base = true)); }
+    if (globalNow().length) { labelBoxes = []; drawBase(); labelBoxes.forEach((b) => (b.base = true)); }
     drawOver(t);
   }
   requestAnimationFrame(frame);
@@ -691,7 +746,10 @@ function renderPanel() {
     h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(b.cs)}</h2>`;
     if (b.cs !== b.name) h += `<p class="desc">${esc(b.name)}</p>`;
     if (b.rulerCs) h += `<p>Pod nadvládou: <b>${esc(b.rulerCs)}</b></p>`;
-    h += `<p class="desc">Hranice podle mapy pro rok ${esc(fmtYear(curBorderYear))}. Přesnost hranic: ${['', 'přibližná', 'středně přesná', 'přesná (mezinárodně uznaná)'][b.prec] || 'přibližná'}.</p>`;
+    if (typeof curBorderYear === 'string') {
+      const yy = +curBorderYear.slice(2);
+      h += `<p class="desc">Hranice ${yy >= CS_TO ? 'ke konci roku ' + CS_TO : 'k 1. červenci ' + yy} podle datové sady CShapes 2.0${b.prec < 3 ? ' (hranice tehdy nebyla přesně vymezená)' : ''}.</p>`;
+    } else h += `<p class="desc">Hranice podle přibližné mapy pro rok ${esc(fmtYear(curBorderYear))}. Přesnost hranic: ${['', 'přibližná', 'středně přesná', 'přesná (mezinárodně uznaná)'][b.prec] || 'přibližná'}.</p>`;
     const inside = D.events.filter((o) => S.cats.has(o.cat) && o.y0 <= w1 && o.y1 >= w0 && geoContains(b.f, [o.lon, o.lat])).sort((a, c) => c.sl - a.sl).slice(0, 8);
     if (inside.length) h += `<h3>Události na tomto území v letech ${esc(fmtRange(w0, w1))}</h3><ul class="list">${inside.map(evRow).join('')}</ul>`;
   }
