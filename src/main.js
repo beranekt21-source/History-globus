@@ -16,7 +16,8 @@ const CATS = {
 };
 const DIFF = ['languages', 'religions', 'writing', 'printing', 'currency', 'crops', 'epidemics', 'railways', 'electricity'];
 const ROUTES = ['trade', 'voyages'];
-const LAYER_FILES = [...ROUTES, ...DIFF];
+const POP = 'population';
+const LAYER_FILES = [...ROUTES, ...DIFF, POP];
 const ERAS = [
   ['Rané civilizace', -2500, 500], ['Doba bronzová', -1500, 500], ['Klasická antika', -300, 250],
   ['Římské císařství', 100, 250], ['Raný středověk', 700, 250], ['Vrcholný středověk', 1150, 250],
@@ -355,6 +356,28 @@ function drawBase() {
     }
   }
 
+  // počet obyvatel: kruhy oblastí (plocha ~ počet lidí) a velká města
+  const pn = popNow();
+  if (pn) {
+    for (const { r, v } of pn.regions.slice().sort((a, b) => b.v - a.v)) {
+      if (!visible(r.lon, r.lat)) continue;
+      const [x, y] = proj([r.lon, r.lat]);
+      const rr = Math.max(4, kmToPx(regionRadiusKm(v)));
+      const sel = S.selected?.type === 'pop' && S.selected.x === r;
+      ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI);
+      ctx.fillStyle = hexA(POP_COL, dark ? 0.3 : 0.24); ctx.fill();
+      ctx.strokeStyle = hexA(POP_COL, sel ? 1 : 0.75); ctx.lineWidth = sel ? 2.5 : 1.2; ctx.stroke();
+    }
+    for (const { c, v } of pn.cities) {
+      if (!visible(c.lon, c.lat)) continue;
+      const [x, y] = proj([c.lon, c.lat]);
+      const rr = cityRadiusPx(v);
+      ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI);
+      ctx.fillStyle = hexA(dark ? '#9fc3ff' : CITY_COL, 0.8); ctx.fill();
+      ctx.strokeStyle = dark ? '#0b1220' : '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+  }
+
   // rozsah velkých událostí (války bez přesného místa apod.)
   let n = 0;
   for (const { e, v } of curEvents) {
@@ -382,6 +405,46 @@ function hexA(hex, a) {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a.toFixed(3)})`;
 }
+/* ---------- počet obyvatel ---------- */
+// hodnota řady [[rok, hodnota], …] v daném roce; mezi body geometrická interpolace
+function popAt(p, y, clamp = true) {
+  if (y < p[0][0]) return clamp ? p[0][1] : null;
+  const last = p[p.length - 1];
+  if (y > last[0]) return clamp || last[0] >= MAX_Y - 1 ? last[1] : null;
+  for (let i = 1; i < p.length; i++) {
+    const [y0, v0] = p[i - 1], [y1, v1] = p[i];
+    if (y <= y1) {
+      const f = (y - y0) / (y1 - y0);
+      return v0 > 0 && v1 > 0 ? v0 * (v1 / v0) ** f : v0 + (v1 - v0) * f;
+    }
+  }
+  return last[1];
+}
+function fmtPop(mil) {
+  if (mil >= 1000) return `${(mil / 1000).toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} mld.`;
+  if (mil >= 10) return `${Math.round(mil).toLocaleString('cs-CZ')} mil.`;
+  if (mil >= 1) return `${mil.toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} mil.`;
+  const k = mil * 1000;
+  return `${(k >= 10 ? Math.round(k) : k.toFixed(1)).toLocaleString('cs-CZ')} tis.`;
+}
+const POP_COL = '#c0392b', CITY_COL = '#1a3c6e';
+function popNow() {
+  const L = D.layers[POP];
+  if (!L || !S.layers.has(POP)) return null;
+  const y = S.year;
+  const regions = L.regions.map((r) => ({ r, v: popAt(r.p, y) }));
+  const cities = L.cities.map((c) => ({ c, v: popAt(c.p, y, false) / 1000 })).filter((c) => c.v > 0.004);
+  const world = popAt(L.world, y);
+  popScale = (world / 2000) ** -0.3;
+  return { y, world, regions, cities };
+}
+// plocha kruhu ~ počet lidí v daném roce; měřítko se s růstem lidstva mírně zmenšuje,
+// aby byly vidět malé oblasti ve starověku a kruhy se dnes nepřekrývaly přes celé kontinenty
+let popScale = 1;
+const regionRadiusKm = (mil) => 80 * popScale * Math.sqrt(mil);
+const cityRadiusPx = (mil) => 2.5 + Math.sqrt(mil * 1000) / 7;
+let popHits = [];
+
 let labelBoxes = [];
 function collide(b) {
   for (const o of labelBoxes) if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return true;
@@ -421,6 +484,20 @@ function layoutMarkers() {
     for (const m of markers) if ((m.x - x) ** 2 + (m.y - y) ** 2 < cell * cell) { hit = m; break; }
     if (hit) hit.items.push(ce);
     else markers.push({ x, y, items: [ce] });
+  }
+  popHits = [];
+  const pn = popNow();
+  if (pn) {
+    for (const { c, v } of pn.cities) {
+      if (!visible(c.lon, c.lat)) continue;
+      const [x, y] = proj([c.lon, c.lat]);
+      popHits.push({ x, y, r: Math.max(7, cityRadiusPx(v) + 2), o: c, city: true, v });
+    }
+    for (const { r, v } of pn.regions) {
+      if (!visible(r.lon, r.lat)) continue;
+      const [x, y] = proj([r.lon, r.lat]);
+      popHits.push({ x, y, r: Math.max(10, kmToPx(regionRadiusKm(v))), o: r, v });
+    }
   }
   itemHits = [];
   for (const id of DIFF) {
@@ -513,6 +590,23 @@ function drawOver(t) {
     ctx.lineWidth = 3.5; ctx.strokeStyle = dark ? 'rgba(4,7,12,.85)' : 'rgba(255,255,255,.9)';
     ctx.strokeText(txt, x, y);
     ctx.fillStyle = dark ? '#fff' : '#14202b'; ctx.fillText(txt, x, y);
+  }
+  // počet obyvatel: popisky měst a oblastí
+  if (popHits.length) {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const lab = (txt, x, y, font) => {
+      ctx.font = font;
+      const tw = ctx.measureText(txt).width;
+      if (collide([x - tw / 2 - 2, y - 8, x + tw / 2 + 2, y + 8])) return;
+      ctx.lineWidth = 3; ctx.strokeStyle = dark ? 'rgba(4,7,12,.85)' : 'rgba(255,255,255,.9)';
+      ctx.strokeText(txt, x, y); ctx.fillStyle = dark ? '#fff' : '#1b1b1b'; ctx.fillText(txt, x, y);
+    };
+    const cities = popHits.filter((h) => h.city).sort((a, b) => b.v - a.v);
+    cities.slice(0, S.zoom > 2 ? 40 : 8).forEach((h) => lab(`${h.o.n} ${fmtPop(h.v)}`, h.x, h.y - h.r - 7, '600 11px Inter, sans-serif'));
+    for (const h of popHits.filter((h) => !h.city).sort((a, b) => b.v - a.v)) {
+      if (h.r < 14 && S.zoom < 2.5) continue;
+      lab(fmtPop(h.v), h.x, h.y, '700 12px Inter, sans-serif');
+    }
   }
   // popisky tematických skvrn při přiblížení
   if (S.zoom > 2.2) {
@@ -631,6 +725,7 @@ function pick(x, y) {
   for (const h of routeHits) { const d = Math.hypot(h.p[0] - x, h.p[1] - y); if (d < bd) { bd = d; best = h; } }
   if (best) return { kind: 'route', r: best.r };
   for (const h of itemHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'item', h };
+  for (const h of popHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'pop', h };
   if (S.layers.has('borders')) {
     const p = proj.invert([x, y]);
     if (p && visible(p[0], p[1])) {
@@ -659,6 +754,7 @@ function click(x, y) {
     }
   } else if (h.kind === 'route') { S.selected = { type: 'route', r: h.r }; renderPanel(); }
   else if (h.kind === 'item') { S.selected = { type: 'item', it: h.h.it, L: h.h.L }; renderPanel(); }
+  else if (h.kind === 'pop') { S.selected = { type: 'pop', x: h.h.o, city: !!h.h.city }; renderPanel(); dirty = true; }
   else if (h.kind === 'polity') { S.selected = { type: 'polity', b: h.b }; renderPanel(); }
   dirty = true;
 }
@@ -687,6 +783,14 @@ function renderPanel() {
     for (const { e, v } of curEvents) if (v === 1) (by[e.region] ||= []).push(e);
     const order = ['Evropa', 'Asie', 'Afrika', 'Severní a Střední Amerika', 'Jižní Amerika', 'Austrálie a Oceánie'];
     h += `<h2>Svět v letech ${esc(fmtRange(w0, w1))}</h2><p class="lead">Nejvýznamnější události, které probíhaly současně v různých částech světa.</p>`;
+    const pn = popNow();
+    if (pn) {
+      h += `<h3>Počet obyvatel v roce ${esc(fmtYear(pn.y))}</h3><p class="lead">Na světě žilo asi <b>${esc(fmtPop(pn.world))}</b> lidí.</p>`;
+      const top = pn.regions.slice().sort((a, b) => b.v - a.v).slice(0, 5);
+      h += `<ul class="list">${top.map(({ r, v }) => `<li><button data-pop="r|${esc(r.n)}"><span class="y">${esc(fmtPop(v))}</span><span class="nm">${esc(r.n)}</span><span class="rg">${Math.round((v / pn.world) * 100)} % lidstva</span></button></li>`).join('')}</ul>`;
+      const tc = pn.cities.slice().sort((a, b) => b.v - a.v).slice(0, 5);
+      if (tc.length) h += `<h3>Největší města</h3><ul class="list">${tc.map(({ c, v }) => `<li><button data-pop="c|${esc(c.n)}"><span class="y">${esc(fmtPop(v))}</span><span class="nm">${esc(c.n)}</span></button></li>`).join('')}</ul>`;
+    }
     let any = false;
     for (const r of order) {
       const list = (by[r] || []).sort((a, b) => b.sl - a.sl).slice(0, 5);
@@ -742,6 +846,16 @@ function renderPanel() {
     h += `<span class="chip" style="background:${esc(g.color)}">${esc(L.name)}: ${esc(g.name)}</span>`;
     if (it.t) h += `<p class="extract">${esc(it.t)}</p>`;
     h += `<p class="desc">Barevná skvrna ukazuje přibližnou oblast (poloměr asi ${it.r} km), ne přesnou hranici. Zdroj: ${esc(L.source)}</p>`;
+  } else if (sel.type === 'pop') {
+    const o = sel.x, L = D.layers[POP], k = sel.city ? 1 / 1000 : 1;
+    const v = popAt(o.p, S.year, !sel.city);
+    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(o.n)}</h2>`;
+    h += `<span class="chip" style="background:${sel.city ? CITY_COL : POP_COL}">${sel.city ? 'Město' : 'Oblast'}: počet obyvatel</span>`;
+    h += v != null && v > 0 ? `<p>V roce ${esc(fmtYear(S.year))} asi <b>${esc(fmtPop(v * k))}</b> obyvatel${sel.city ? '' : ` (${(v / popAt(L.world, S.year) * 100).toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} % světa)`}.</p>` : `<p>V roce ${esc(fmtYear(S.year))} město neexistovalo nebo bylo opuštěné.</p>`;
+    if (o.t) h += `<p class="extract">${esc(o.t)}</p>`;
+    const mx = Math.max(...o.p.map((q) => q[1]));
+    h += `<h3>Vývoj</h3><table class="poptab">${o.p.map(([y, q]) => `<tr${Math.abs(y - S.year) < 1 ? ' class="cur"' : ''}><td>${esc(fmtYear(y))}</td><td><i style="width:${(q / mx) * 100}%;background:${sel.city ? CITY_COL : POP_COL}"></i></td><td>${q > 0 ? esc(fmtPop(q * k)) : '–'}</td></tr>`).join('')}</table>`;
+    h += `<p class="desc">Údaje před rokem 1800 jsou hrubé odhady historiků a demografů; mezi uvedenými roky se hodnota dopočítává. ${sel.city ? 'U měst jde o obyvatele celé aglomerace.' : 'Oblasti odpovídají dnešním státům.'} Zdroj: ${esc(L.source)}</p>`;
   } else if (sel.type === 'polity') {
     const b = sel.b;
     h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(b.cs)}</h2>`;
@@ -771,6 +885,11 @@ panelBody.addEventListener('click', (ev) => {
     const L = D.layers[lid], it = L?.items.find((x) => x.n === n);
     if (it) { S.selected = { type: 'item', it, L }; renderPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.8)); }
   }
+  if (b.dataset.pop) {
+    const [k, n] = b.dataset.pop.split('|');
+    const L = D.layers[POP], o = (k === 'c' ? L.cities : L.regions).find((x) => x.n === n);
+    if (o) { S.selected = { type: 'pop', x: o, city: k === 'c' }; renderPanel(); flyTo(o.lon, o.lat, Math.max(S.zoom, k === 'c' ? 2.5 : 1.4)); dirty = true; }
+  }
   if (b.dataset.route) {
     const r = routesNow()[+b.dataset.route];
     if (r) { S.selected = { type: 'route', r }; renderPanel(); const m = r.path[Math.floor(r.path.length / 2)]; flyTo(m[0], m[1], Math.min(S.zoom, 1.6)); }
@@ -799,6 +918,7 @@ const LAYER_UI = [
   { id: 'writing', name: 'Písmo', color: '#6b4f2a' },
   { id: 'printing', name: 'Knihtisk', color: '#34495e' },
   { id: 'currency', name: 'Měna', color: '#d4a017' },
+  { id: 'population', name: 'Počet obyvatel', color: '#c0392b' },
   { id: 'crops', name: 'Výměna plodin', color: '#3f9a3a' },
   { id: 'epidemics', name: 'Epidemie', color: '#2b2b2b' },
   { id: 'railways', name: 'Železnice', color: '#0f8b8d' },
@@ -810,7 +930,7 @@ const GROUPS = [
   { id: 'culture', name: 'Jazyky, víra, písmo a vzdělanost', layers: ['languages', 'religions', 'writing', 'printing'] },
   { id: 'money', name: 'Obchod a peníze', layers: ['trade', 'currency'] },
   { id: 'tech', name: 'Objevy a technika', layers: ['voyages', 'railways', 'electricity'] },
-  { id: 'life', name: 'Lidé a příroda', layers: ['crops', 'epidemics'] },
+  { id: 'life', name: 'Lidé a příroda', layers: ['population', 'crops', 'epidemics'] },
 ];
 function layerRow(l) {
   const L = D.layers[l.id];
@@ -821,6 +941,7 @@ function layerRow(l) {
   let h = `<label class="opt"><input type="checkbox" data-layer="${l.id}" ${S.layers.has(l.id) ? 'checked' : ''}><span class="dot" style="background:${l.color}"></span>${esc(l.name)}${isNew ? '<span class="new">nové</span>' : ''}</label>`;
   if (L && S.layers.has(l.id)) {
     h += `<div class="legend"><p>${esc(L.desc)}</p>`;
+    if (l.id === POP) h += `<span><i style="background:${POP_COL}"></i>Oblasti (plocha kruhu = počet lidí)</span><span><i style="background:${CITY_COL}"></i>Velká města</span>`;
     if (L.groups) {
       const used = new Set(layerItems(L).map((i) => i.g));
       h += Object.entries(L.groups).filter(([k]) => used.has(k)).map(([, g]) => `<span><i style="background:${g.color}"></i>${esc(g.name)}</span>`).join('');
@@ -955,6 +1076,12 @@ function buildSearch() {
     for (const it of L.items) searchIndex.push({ kind: 'item', it, L, name: it.n, y0: it.y, y1: it.e ?? it.y, color: L.groups[it.g].color, sub: `${L.name}: ${L.groups[it.g].name}`,
       hay: norm([it.n, it.t, L.name, L.groups[it.g].name].join(' ')), nameN: norm(it.n), score: 40 });
   }
+  { const L = D.layers[POP];
+    for (const [k, arr] of [['r', L.regions], ['c', L.cities]]) for (const o of arr) {
+      const y0 = k === 'c' ? o.p[0][0] : MIN_Y, last = o.p[o.p.length - 1][0];
+      searchIndex.push({ kind: 'pop', o, city: k === 'c', L, name: `${o.n} – počet obyvatel`, y0, y1: last, color: k === 'c' ? CITY_COL : POP_COL, sub: k === 'c' ? 'Velké město' : 'Počet obyvatel oblasti',
+        hay: norm([o.n, o.t, 'počet obyvatel populace obyvatelstvo lidnatost', k === 'c' ? 'město' : ''].join(' ')), nameN: norm(o.n), score: 30 });
+    } }
   for (const id of ROUTES) {
     const L = D.layers[id];
     for (const r of L.routes) { r.L = L; searchIndex.push({ kind: 'route', r, L, name: r.n, y0: r.y, y1: r.e ?? r.y, color: r.c, sub: L.name + (r.who ? ` – ${r.who}` : ''),
@@ -1027,6 +1154,11 @@ async function goTo(x) {
     await setYear(x.it.y);
     S.selected = { type: 'item', it: x.it, L: x.L }; renderPanel(); openPanel();
     flyTo(x.it.lon, x.it.lat, x.it.r < 300 ? 4 : x.it.r < 800 ? 2.6 : 1.6);
+  } else if (x.kind === 'pop') {
+    S.layers.add(POP); S.seenLayers.add(POP);
+    if (x.city && (S.year < x.y0 || S.year > x.y1)) await setYear(x.o.p.reduce((a, b) => (b[1] > a[1] ? b : a))[0]);
+    S.selected = { type: 'pop', x: x.o, city: x.city }; renderPanel(); openPanel();
+    flyTo(x.o.lon, x.o.lat, x.city ? 3 : 1.6);
   } else {
     S.layers.add(x.L.key); S.seenLayers.add(x.L.key);
     await setYear(x.r.y);

@@ -148,3 +148,10 @@ dialog h2{font:700 24px Spectral,serif;margin:0 0 8px}
   .span select{font-size:16px;padding:6px 4px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.poptab{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
+.poptab td{padding:2px 4px;white-space:nowrap}
+.poptab td:first-child{color:var(--mute);width:1%}
+.poptab td:nth-child(2){width:100%}
+.poptab td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.poptab i{display:block;height:8px;border-radius:4px;min-width:2px;opacity:.75}
+.poptab tr.cur td{font-weight:700}
