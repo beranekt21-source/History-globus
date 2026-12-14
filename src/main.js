@@ -660,7 +660,8 @@ function renderPanel() {
     h += `<span class="chip" style="background:${c.color}">${esc(c.name)}</span>`;
     if (e.glob) h += `<span class="chip" style="background:var(--accent)">Celosvětová událost</span>`;
     if (e.desc) h += `<p class="desc">${esc(e.desc)}</p>`;
-    if (ex) h += `<p class="extract">${esc(ex)}</p>`;
+    if (ex && e.cs) h += `<p class="extract">${esc(ex)}</p>`;
+    else if (ex) h += `<p class="extract-note">Česká Wikipedie o této události zatím článek nemá. Úryvek z anglické Wikipedie:</p><p class="extract" lang="en">${esc(ex)}</p>`;
     if (e.spread > 100) h += `<p class="desc">Místo je přibližné: událost se odehrávala na větším území (asi ${Math.round(e.spread)} km kolem bodu).</p>`;
     h += `<div class="links">${e.cs ? `<a href="https://cs.wikipedia.org/wiki/${encodeURIComponent(e.cs.replace(/ /g, '_'))}" target="_blank" rel="noopener">Česká Wikipedie</a>` : ''}${e.en ? `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e.en.replace(/ /g, '_'))}" target="_blank" rel="noopener">Anglická Wikipedie</a>` : ''}<a href="https://www.wikidata.org/wiki/${esc(e.id)}" target="_blank" rel="noopener">Wikidata</a></div>`;
     // současně jinde ve světě

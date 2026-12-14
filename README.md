@@ -39,6 +39,8 @@ Na GitHub Pages stačí zapnout Pages pro větev `main` (kořen repozitáře).
 ```bash
 python3 scripts/fetch_events.py /tmp/raw        # stáhne surová data z Wikidat
 python3 scripts/build_events.py /tmp/raw        # vytvoří data/events.json
+python3 scripts/apply_translations.py           # české názvy a popisy (scripts/preklady/*.tsv)
+python3 scripts/translate_polities.py           # české názvy států do data/names_cs.json
 python3 scripts/fetch_extracts.py 4000          # úryvky pro 4000 nejvýznamnějších
 ```
 
