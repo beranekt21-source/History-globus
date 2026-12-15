@@ -1,88 +1,2953 @@
 {
-  "id": "rail",
-  "name": "Železnice",
-  "from": 1825,
-  "desc": "Kdy v které zemi vyjel první parní vlak. Barevné skvrny se rozšiřují, jak železnice přibývá.",
-  "source": "Wikipedie: History of rail transport by country, Timeline of railway history",
-  "groups": {
-    "first": {"name": "První železnice v zemi", "color": "#0f8b8d"},
-    "trans": {"name": "Velké transkontinentální tratě", "color": "#7a4bd1"},
-    "fast": {"name": "Vysokorychlostní tratě", "color": "#1f9ed1"}
+ "id": "rail",
+ "name": "Železnice",
+ "from": 1825,
+ "desc": "Kdy v které zemi vyjel první parní vlak a kudy vedly hlavní tratě. Skvrny ukazují, kde železnice vznikala; čáry jsou nejvýznamnější tratě podle roku otevření.",
+ "source": "Wikipedie: History of rail transport by country, Timeline of railway history",
+ "groups": {
+  "main": {
+   "name": "Hlavní tratě",
+   "color": "#3d4a57"
   },
-  "items": [
-    {"g":"first","n":"Stockton – Darlington, Anglie","y":1825,"lat":54.57,"lon":-1.32,"r":220,"t":"První veřejná železnice s parní lokomotivou (Locomotion No. 1, George Stephenson)."},
-    {"g":"first","n":"Liverpool – Manchester","y":1830,"lat":53.45,"lon":-2.6,"r":200,"t":"První meziměstská trať jen s parními vlaky a jízdním řádem."},
-    {"g":"first","n":"Baltimore & Ohio, USA","y":1830,"lat":39.29,"lon":-76.61,"r":350,"t":"První železnice v USA pro cestující i náklad."},
-    {"g":"first","n":"Koněspřežka Č. Budějovice – Linec","y":1832,"lat":48.97,"lon":14.47,"r":120,"t":"Druhá nejstarší veřejná železnice na kontinentu, ještě tažená koňmi."},
-    {"g":"first","n":"Saint-Étienne – Lyon, Francie","y":1832,"lat":45.44,"lon":4.39,"r":350,"t":"První francouzská trať, parní provoz od 1832."},
-    {"g":"first","n":"Dublin – Kingstown, Irsko","y":1834,"lat":53.33,"lon":-6.25,"r":150},
-    {"g":"first","n":"Brusel – Mechelen, Belgie","y":1835,"lat":50.85,"lon":4.35,"r":150,"t":"První železnice v kontinentální Evropě s parními lokomotivami."},
-    {"g":"first","n":"Norimberk – Fürth, Německo","y":1835,"lat":49.45,"lon":11.08,"r":350,"t":"Ludwigsbahn, první německá železnice."},
-    {"g":"first","n":"Champlain & St. Lawrence, Kanada","y":1836,"lat":45.4,"lon":-73.5,"r":300},
-    {"g":"first","n":"Petrohrad – Carské Selo, Rusko","y":1837,"lat":59.93,"lon":30.33,"r":400},
-    {"g":"first","n":"Vídeň – Deutsch-Wagram (Severní dráha)","y":1837,"lat":48.2,"lon":16.37,"r":250,"t":"Severní dráha císaře Ferdinanda, první parní železnice v Rakousku."},
-    {"g":"first","n":"Havana – Bejucal, Kuba","y":1837,"lat":23.13,"lon":-82.38,"r":200,"t":"První železnice v Latinské Americe (a ve Španělském impériu)."},
-    {"g":"first","n":"Amsterdam – Haarlem, Nizozemsko","y":1839,"lat":52.37,"lon":4.9,"r":150},
-    {"g":"first","n":"Neapol – Portici, Itálie","y":1839,"lat":40.85,"lon":14.27,"r":300},
-    {"g":"first","n":"Břeclav – Brno","y":1839,"lat":49.19,"lon":16.61,"r":180,"t":"První parní vlak v českých zemích (Severní dráha)."},
-    {"g":"first","n":"Varšava – Grodzisk, Polsko","y":1845,"lat":52.23,"lon":21.01,"r":300},
-    {"g":"first","n":"Olomouc – Praha","y":1845,"lat":50.08,"lon":14.43,"r":180,"t":"Státní dráha, do Prahy přijel první vlak 20. 8. 1845."},
-    {"g":"first","n":"Pešť – Vác, Uhry","y":1846,"lat":47.5,"lon":19.04,"r":250},
-    {"g":"first","n":"Curych – Baden, Švýcarsko","y":1847,"lat":47.37,"lon":8.54,"r":120},
-    {"g":"first","n":"Kodaň – Roskilde, Dánsko","y":1847,"lat":55.68,"lon":12.57,"r":150},
-    {"g":"first","n":"Barcelona – Mataró, Španělsko","y":1848,"lat":41.39,"lon":2.17,"r":350},
-    {"g":"first","n":"Lima – Callao, Peru","y":1851,"lat":-12.05,"lon":-77.04,"r":250},
-    {"g":"first","n":"Caldera – Copiapó, Chile","y":1851,"lat":-27.06,"lon":-70.82,"r":250},
-    {"g":"first","n":"Moskva – Petrohrad","y":1851,"lat":55.75,"lon":37.62,"r":400},
-    {"g":"first","n":"Bombaj – Thane, Indie","y":1853,"lat":18.94,"lon":72.84,"r":450,"t":"První osobní vlak v Asii."},
-    {"g":"first","n":"Oslo – Eidsvoll, Norsko","y":1854,"lat":59.91,"lon":10.75,"r":200},
-    {"g":"first","n":"Mauá, Brazílie","y":1854,"lat":-22.9,"lon":-43.2,"r":350},
-    {"g":"first","n":"Melbourne, Austrálie","y":1854,"lat":-37.82,"lon":144.96,"r":350},
-    {"g":"first","n":"Alexandrie – Káhira, Egypt","y":1854,"lat":31.2,"lon":29.92,"r":300,"t":"První železnice v Africe a na Blízkém východě."},
-    {"g":"first","n":"Panamská železnice","y":1855,"lat":9.0,"lon":-79.5,"r":150,"t":"První transkontinentální železnice (přes Panamskou šíji)."},
-    {"g":"first","n":"Izmir – Aydın, Osmanská říše","y":1856,"lat":38.42,"lon":27.14,"r":250},
-    {"g":"first","n":"Lisabon – Carregado, Portugalsko","y":1856,"lat":38.72,"lon":-9.14,"r":200},
-    {"g":"first","n":"Örebro – Ervalla, Švédsko","y":1856,"lat":59.27,"lon":15.21,"r":300},
-    {"g":"first","n":"Buenos Aires, Argentina","y":1857,"lat":-34.6,"lon":-58.38,"r":350},
-    {"g":"first","n":"Durban, Jižní Afrika","y":1860,"lat":-29.86,"lon":31.02,"r":300},
-    {"g":"first","n":"Karáčí – Kotri","y":1861,"lat":24.86,"lon":67.0,"r":300},
-    {"g":"first","n":"Asunción, Paraguay","y":1861,"lat":-25.26,"lon":-57.58,"r":200},
-    {"g":"first","n":"Helsinky – Hämeenlinna, Finsko","y":1862,"lat":60.17,"lon":24.94,"r":250},
-    {"g":"first","n":"Alžír – Blida, Alžírsko","y":1862,"lat":36.75,"lon":3.06,"r":250},
-    {"g":"first","n":"Christchurch, Nový Zéland","y":1863,"lat":-43.53,"lon":172.64,"r":250},
-    {"g":"first","n":"Colombo, Cejlon","y":1864,"lat":6.93,"lon":79.85,"r":150},
-    {"g":"first","n":"Ruse – Varna, Bulharsko","y":1866,"lat":43.85,"lon":25.97,"r":200},
-    {"g":"first","n":"Semarang, Jáva","y":1867,"lat":-6.97,"lon":110.42,"r":300},
-    {"g":"first","n":"Atény – Pireus, Řecko","y":1869,"lat":37.98,"lon":23.73,"r":150},
-    {"g":"first","n":"Bukurešť – Giurgiu, Rumunsko","y":1869,"lat":44.43,"lon":26.1,"r":200},
-    {"g":"first","n":"Tokio – Jokohama, Japonsko","y":1872,"lat":35.67,"lon":139.76,"r":300},
-    {"g":"first","n":"Mexiko – Veracruz","y":1873,"lat":19.43,"lon":-99.13,"r":400},
-    {"g":"first","n":"Woosung Road, Šanghaj, Čína","y":1876,"lat":31.23,"lon":121.47,"r":400,"t":"První železnice v Číně; o rok později ji úřady rozebraly. Trvalé tratě až od 1881."},
-    {"g":"first","n":"Rangún – Prome, Barma","y":1877,"lat":16.87,"lon":96.2,"r":250},
-    {"g":"first","n":"Bělehrad – Niš, Srbsko","y":1884,"lat":44.82,"lon":20.46,"r":150},
-    {"g":"first","n":"Saigon – My Tho, Vietnam","y":1885,"lat":10.78,"lon":106.7,"r":200},
-    {"g":"first","n":"Dakar – Saint-Louis, Senegal","y":1885,"lat":14.69,"lon":-17.44,"r":250},
-    {"g":"first","n":"Teherán, Persie","y":1888,"lat":35.69,"lon":51.39,"r":200},
-    {"g":"first","n":"Keelung – Tchaj-pej, Tchaj-wan","y":1891,"lat":25.03,"lon":121.56,"r":120},
-    {"g":"first","n":"Jaffa – Jeruzalém","y":1892,"lat":31.77,"lon":35.21,"r":120},
-    {"g":"first","n":"Manila – Dagupan, Filipíny","y":1892,"lat":14.6,"lon":120.98,"r":250},
-    {"g":"first","n":"Bangkok – Paknam, Siam","y":1893,"lat":13.75,"lon":100.5,"r":250},
-    {"g":"first","n":"Bejrút – Damašek","y":1895,"lat":33.51,"lon":36.29,"r":200},
-    {"g":"first","n":"Matadi – Léopoldville, Kongo","y":1898,"lat":-4.32,"lon":15.31,"r":350},
-    {"g":"first","n":"Soul – Inčchon, Korea","y":1899,"lat":37.57,"lon":126.98,"r":200},
-    {"g":"first","n":"Wadi Halfa – Chartúm, Súdán","y":1899,"lat":15.5,"lon":32.56,"r":350},
-    {"g":"first","n":"Mombasa – Kisumu (Ugandská dráha)","y":1901,"lat":-1.29,"lon":36.82,"r":400},
-    {"g":"first","n":"Lagos – Ibadan, Nigérie","y":1901,"lat":6.52,"lon":3.38,"r":300},
-    {"g":"first","n":"Hidžázská dráha, Medína","y":1908,"lat":24.47,"lon":39.61,"r":350},
-    {"g":"first","n":"Džibutsko – Addis Abeba, Etiopie","y":1917,"lat":9.03,"lon":38.74,"r":350},
-    {"g":"trans","n":"První transkontinentální dráha USA (Promontory)","y":1869,"lat":41.62,"lon":-112.55,"r":900,"t":"Spojení východního a západního pobřeží USA, cesta zkrácena z měsíců na týden."},
-    {"g":"trans","n":"Kanadská pacifická dráha","y":1885,"lat":50.98,"lon":-118.63,"r":900},
-    {"g":"trans","n":"Transsibiřská magistrála – začátek stavby","y":1891,"lat":43.12,"lon":131.89,"r":500,"t":"Stavba začala ve Vladivostoku i v Čeljabinsku."},
-    {"g":"trans","n":"Transsibiřská magistrála – Irkutsk","y":1898,"lat":52.29,"lon":104.3,"r":700},
-    {"g":"trans","n":"Transsibiřská magistrála dokončena","y":1916,"lat":55.0,"lon":82.9,"r":1100,"t":"9 289 km z Moskvy do Vladivostoku, nejdelší železnice světa."},
-    {"g":"fast","n":"Šinkansen Tokio – Ósaka","y":1964,"lat":35.0,"lon":136.9,"r":350,"t":"První vysokorychlostní trať světa (210 km/h)."},
-    {"g":"fast","n":"TGV Paříž – Lyon","y":1981,"lat":46.5,"lon":3.6,"r":350},
-    {"g":"fast","n":"AVE Madrid – Sevilla","y":1992,"lat":39.0,"lon":-4.5,"r":350},
-    {"g":"fast","n":"Peking – Tchien-ťin, Čína","y":2008,"lat":39.6,"lon":116.9,"r":400,"t":"Začátek největší sítě rychlotratí na světě (dnes přes 40 000 km)."}
-  ]
+  "first": {
+   "name": "První železnice v zemi",
+   "color": "#0f8b8d"
+  },
+  "trans": {
+   "name": "Velké transkontinentální tratě",
+   "color": "#7a4bd1"
+  },
+  "fast": {
+   "name": "Vysokorychlostní tratě",
+   "color": "#1f9ed1"
+  }
+ },
+ "items": [
+  {
+   "g": "first",
+   "n": "Stockton – Darlington, Anglie",
+   "y": 1825,
+   "lat": 54.57,
+   "lon": -1.32,
+   "r": 220,
+   "t": "První veřejná železnice s parní lokomotivou (Locomotion No. 1, George Stephenson)."
+  },
+  {
+   "g": "first",
+   "n": "Liverpool – Manchester",
+   "y": 1830,
+   "lat": 53.45,
+   "lon": -2.6,
+   "r": 200,
+   "t": "První meziměstská trať jen s parními vlaky a jízdním řádem."
+  },
+  {
+   "g": "first",
+   "n": "Baltimore & Ohio, USA",
+   "y": 1830,
+   "lat": 39.29,
+   "lon": -76.61,
+   "r": 350,
+   "t": "První železnice v USA pro cestující i náklad."
+  },
+  {
+   "g": "first",
+   "n": "Koněspřežka Č. Budějovice – Linec",
+   "y": 1832,
+   "lat": 48.97,
+   "lon": 14.47,
+   "r": 120,
+   "t": "Druhá nejstarší veřejná železnice na kontinentu, ještě tažená koňmi."
+  },
+  {
+   "g": "first",
+   "n": "Saint-Étienne – Lyon, Francie",
+   "y": 1832,
+   "lat": 45.44,
+   "lon": 4.39,
+   "r": 350,
+   "t": "První francouzská trať, parní provoz od 1832."
+  },
+  {
+   "g": "first",
+   "n": "Dublin – Kingstown, Irsko",
+   "y": 1834,
+   "lat": 53.33,
+   "lon": -6.25,
+   "r": 150
+  },
+  {
+   "g": "first",
+   "n": "Brusel – Mechelen, Belgie",
+   "y": 1835,
+   "lat": 50.85,
+   "lon": 4.35,
+   "r": 150,
+   "t": "První železnice v kontinentální Evropě s parními lokomotivami."
+  },
+  {
+   "g": "first",
+   "n": "Norimberk – Fürth, Německo",
+   "y": 1835,
+   "lat": 49.45,
+   "lon": 11.08,
+   "r": 350,
+   "t": "Ludwigsbahn, první německá železnice."
+  },
+  {
+   "g": "first",
+   "n": "Champlain & St. Lawrence, Kanada",
+   "y": 1836,
+   "lat": 45.4,
+   "lon": -73.5,
+   "r": 300
+  },
+  {
+   "g": "first",
+   "n": "Petrohrad – Carské Selo, Rusko",
+   "y": 1837,
+   "lat": 59.93,
+   "lon": 30.33,
+   "r": 400
+  },
+  {
+   "g": "first",
+   "n": "Vídeň – Deutsch-Wagram (Severní dráha)",
+   "y": 1837,
+   "lat": 48.2,
+   "lon": 16.37,
+   "r": 250,
+   "t": "Severní dráha císaře Ferdinanda, první parní železnice v Rakousku."
+  },
+  {
+   "g": "first",
+   "n": "Havana – Bejucal, Kuba",
+   "y": 1837,
+   "lat": 23.13,
+   "lon": -82.38,
+   "r": 200,
+   "t": "První železnice v Latinské Americe (a ve Španělském impériu)."
+  },
+  {
+   "g": "first",
+   "n": "Amsterdam – Haarlem, Nizozemsko",
+   "y": 1839,
+   "lat": 52.37,
+   "lon": 4.9,
+   "r": 150
+  },
+  {
+   "g": "first",
+   "n": "Neapol – Portici, Itálie",
+   "y": 1839,
+   "lat": 40.85,
+   "lon": 14.27,
+   "r": 300
+  },
+  {
+   "g": "first",
+   "n": "Břeclav – Brno",
+   "y": 1839,
+   "lat": 49.19,
+   "lon": 16.61,
+   "r": 180,
+   "t": "První parní vlak v českých zemích (Severní dráha)."
+  },
+  {
+   "g": "first",
+   "n": "Varšava – Grodzisk, Polsko",
+   "y": 1845,
+   "lat": 52.23,
+   "lon": 21.01,
+   "r": 300
+  },
+  {
+   "g": "first",
+   "n": "Olomouc – Praha",
+   "y": 1845,
+   "lat": 50.08,
+   "lon": 14.43,
+   "r": 180,
+   "t": "Státní dráha, do Prahy přijel první vlak 20. 8. 1845."
+  },
+  {
+   "g": "first",
+   "n": "Pešť – Vác, Uhry",
+   "y": 1846,
+   "lat": 47.5,
+   "lon": 19.04,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Curych – Baden, Švýcarsko",
+   "y": 1847,
+   "lat": 47.37,
+   "lon": 8.54,
+   "r": 120
+  },
+  {
+   "g": "first",
+   "n": "Kodaň – Roskilde, Dánsko",
+   "y": 1847,
+   "lat": 55.68,
+   "lon": 12.57,
+   "r": 150
+  },
+  {
+   "g": "first",
+   "n": "Barcelona – Mataró, Španělsko",
+   "y": 1848,
+   "lat": 41.39,
+   "lon": 2.17,
+   "r": 350
+  },
+  {
+   "g": "first",
+   "n": "Lima – Callao, Peru",
+   "y": 1851,
+   "lat": -12.05,
+   "lon": -77.04,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Caldera – Copiapó, Chile",
+   "y": 1851,
+   "lat": -27.06,
+   "lon": -70.82,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Moskva – Petrohrad",
+   "y": 1851,
+   "lat": 55.75,
+   "lon": 37.62,
+   "r": 400
+  },
+  {
+   "g": "first",
+   "n": "Bombaj – Thane, Indie",
+   "y": 1853,
+   "lat": 18.94,
+   "lon": 72.84,
+   "r": 450,
+   "t": "První osobní vlak v Asii."
+  },
+  {
+   "g": "first",
+   "n": "Oslo – Eidsvoll, Norsko",
+   "y": 1854,
+   "lat": 59.91,
+   "lon": 10.75,
+   "r": 200
+  },
+  {
+   "g": "first",
+   "n": "Mauá, Brazílie",
+   "y": 1854,
+   "lat": -22.9,
+   "lon": -43.2,
+   "r": 350
+  },
+  {
+   "g": "first",
+   "n": "Melbourne, Austrálie",
+   "y": 1854,
+   "lat": -37.82,
+   "lon": 144.96,
+   "r": 350
+  },
+  {
+   "g": "first",
+   "n": "Alexandrie – Káhira, Egypt",
+   "y": 1854,
+   "lat": 31.2,
+   "lon": 29.92,
+   "r": 300,
+   "t": "První železnice v Africe a na Blízkém východě."
+  },
+  {
+   "g": "first",
+   "n": "Panamská železnice",
+   "y": 1855,
+   "lat": 9.0,
+   "lon": -79.5,
+   "r": 150,
+   "t": "První transkontinentální železnice (přes Panamskou šíji)."
+  },
+  {
+   "g": "first",
+   "n": "Izmir – Aydın, Osmanská říše",
+   "y": 1856,
+   "lat": 38.42,
+   "lon": 27.14,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Lisabon – Carregado, Portugalsko",
+   "y": 1856,
+   "lat": 38.72,
+   "lon": -9.14,
+   "r": 200
+  },
+  {
+   "g": "first",
+   "n": "Örebro – Ervalla, Švédsko",
+   "y": 1856,
+   "lat": 59.27,
+   "lon": 15.21,
+   "r": 300
+  },
+  {
+   "g": "first",
+   "n": "Buenos Aires, Argentina",
+   "y": 1857,
+   "lat": -34.6,
+   "lon": -58.38,
+   "r": 350
+  },
+  {
+   "g": "first",
+   "n": "Durban, Jižní Afrika",
+   "y": 1860,
+   "lat": -29.86,
+   "lon": 31.02,
+   "r": 300
+  },
+  {
+   "g": "first",
+   "n": "Karáčí – Kotri",
+   "y": 1861,
+   "lat": 24.86,
+   "lon": 67.0,
+   "r": 300
+  },
+  {
+   "g": "first",
+   "n": "Asunción, Paraguay",
+   "y": 1861,
+   "lat": -25.26,
+   "lon": -57.58,
+   "r": 200
+  },
+  {
+   "g": "first",
+   "n": "Helsinky – Hämeenlinna, Finsko",
+   "y": 1862,
+   "lat": 60.17,
+   "lon": 24.94,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Alžír – Blida, Alžírsko",
+   "y": 1862,
+   "lat": 36.75,
+   "lon": 3.06,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Christchurch, Nový Zéland",
+   "y": 1863,
+   "lat": -43.53,
+   "lon": 172.64,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Colombo, Cejlon",
+   "y": 1864,
+   "lat": 6.93,
+   "lon": 79.85,
+   "r": 150
+  },
+  {
+   "g": "first",
+   "n": "Ruse – Varna, Bulharsko",
+   "y": 1866,
+   "lat": 43.85,
+   "lon": 25.97,
+   "r": 200
+  },
+  {
+   "g": "first",
+   "n": "Semarang, Jáva",
+   "y": 1867,
+   "lat": -6.97,
+   "lon": 110.42,
+   "r": 300
+  },
+  {
+   "g": "first",
+   "n": "Atény – Pireus, Řecko",
+   "y": 1869,
+   "lat": 37.98,
+   "lon": 23.73,
+   "r": 150
+  },
+  {
+   "g": "first",
+   "n": "Bukurešť – Giurgiu, Rumunsko",
+   "y": 1869,
+   "lat": 44.43,
+   "lon": 26.1,
+   "r": 200
+  },
+  {
+   "g": "first",
+   "n": "Tokio – Jokohama, Japonsko",
+   "y": 1872,
+   "lat": 35.67,
+   "lon": 139.76,
+   "r": 300
+  },
+  {
+   "g": "first",
+   "n": "Mexiko – Veracruz",
+   "y": 1873,
+   "lat": 19.43,
+   "lon": -99.13,
+   "r": 400
+  },
+  {
+   "g": "first",
+   "n": "Woosung Road, Šanghaj, Čína",
+   "y": 1876,
+   "lat": 31.23,
+   "lon": 121.47,
+   "r": 400,
+   "t": "První železnice v Číně; o rok později ji úřady rozebraly. Trvalé tratě až od 1881."
+  },
+  {
+   "g": "first",
+   "n": "Rangún – Prome, Barma",
+   "y": 1877,
+   "lat": 16.87,
+   "lon": 96.2,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Bělehrad – Niš, Srbsko",
+   "y": 1884,
+   "lat": 44.82,
+   "lon": 20.46,
+   "r": 150
+  },
+  {
+   "g": "first",
+   "n": "Saigon – My Tho, Vietnam",
+   "y": 1885,
+   "lat": 10.78,
+   "lon": 106.7,
+   "r": 200
+  },
+  {
+   "g": "first",
+   "n": "Dakar – Saint-Louis, Senegal",
+   "y": 1885,
+   "lat": 14.69,
+   "lon": -17.44,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Teherán, Persie",
+   "y": 1888,
+   "lat": 35.69,
+   "lon": 51.39,
+   "r": 200
+  },
+  {
+   "g": "first",
+   "n": "Keelung – Tchaj-pej, Tchaj-wan",
+   "y": 1891,
+   "lat": 25.03,
+   "lon": 121.56,
+   "r": 120
+  },
+  {
+   "g": "first",
+   "n": "Jaffa – Jeruzalém",
+   "y": 1892,
+   "lat": 31.77,
+   "lon": 35.21,
+   "r": 120
+  },
+  {
+   "g": "first",
+   "n": "Manila – Dagupan, Filipíny",
+   "y": 1892,
+   "lat": 14.6,
+   "lon": 120.98,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Bangkok – Paknam, Siam",
+   "y": 1893,
+   "lat": 13.75,
+   "lon": 100.5,
+   "r": 250
+  },
+  {
+   "g": "first",
+   "n": "Bejrút – Damašek",
+   "y": 1895,
+   "lat": 33.51,
+   "lon": 36.29,
+   "r": 200
+  },
+  {
+   "g": "first",
+   "n": "Matadi – Léopoldville, Kongo",
+   "y": 1898,
+   "lat": -4.32,
+   "lon": 15.31,
+   "r": 350
+  },
+  {
+   "g": "first",
+   "n": "Soul – Inčchon, Korea",
+   "y": 1899,
+   "lat": 37.57,
+   "lon": 126.98,
+   "r": 200
+  },
+  {
+   "g": "first",
+   "n": "Wadi Halfa – Chartúm, Súdán",
+   "y": 1899,
+   "lat": 15.5,
+   "lon": 32.56,
+   "r": 350
+  },
+  {
+   "g": "first",
+   "n": "Mombasa – Kisumu (Ugandská dráha)",
+   "y": 1901,
+   "lat": -1.29,
+   "lon": 36.82,
+   "r": 400
+  },
+  {
+   "g": "first",
+   "n": "Lagos – Ibadan, Nigérie",
+   "y": 1901,
+   "lat": 6.52,
+   "lon": 3.38,
+   "r": 300
+  },
+  {
+   "g": "first",
+   "n": "Hidžázská dráha, Medína",
+   "y": 1908,
+   "lat": 24.47,
+   "lon": 39.61,
+   "r": 350
+  },
+  {
+   "g": "first",
+   "n": "Džibutsko – Addis Abeba, Etiopie",
+   "y": 1917,
+   "lat": 9.03,
+   "lon": 38.74,
+   "r": 350
+  },
+  {
+   "g": "trans",
+   "n": "První transkontinentální dráha USA (Promontory)",
+   "y": 1869,
+   "lat": 41.62,
+   "lon": -112.55,
+   "r": 900,
+   "t": "Spojení východního a západního pobřeží USA, cesta zkrácena z měsíců na týden."
+  },
+  {
+   "g": "trans",
+   "n": "Kanadská pacifická dráha",
+   "y": 1885,
+   "lat": 50.98,
+   "lon": -118.63,
+   "r": 900
+  },
+  {
+   "g": "trans",
+   "n": "Transsibiřská magistrála – začátek stavby",
+   "y": 1891,
+   "lat": 43.12,
+   "lon": 131.89,
+   "r": 500,
+   "t": "Stavba začala ve Vladivostoku i v Čeljabinsku."
+  },
+  {
+   "g": "trans",
+   "n": "Transsibiřská magistrála – Irkutsk",
+   "y": 1898,
+   "lat": 52.29,
+   "lon": 104.3,
+   "r": 700
+  },
+  {
+   "g": "trans",
+   "n": "Transsibiřská magistrála dokončena",
+   "y": 1916,
+   "lat": 55.0,
+   "lon": 82.9,
+   "r": 1100,
+   "t": "9 289 km z Moskvy do Vladivostoku, nejdelší železnice světa."
+  },
+  {
+   "g": "fast",
+   "n": "Šinkansen Tokio – Ósaka",
+   "y": 1964,
+   "lat": 35.0,
+   "lon": 136.9,
+   "r": 350,
+   "t": "První vysokorychlostní trať světa (210 km/h)."
+  },
+  {
+   "g": "fast",
+   "n": "TGV Paříž – Lyon",
+   "y": 1981,
+   "lat": 46.5,
+   "lon": 3.6,
+   "r": 350
+  },
+  {
+   "g": "fast",
+   "n": "AVE Madrid – Sevilla",
+   "y": 1992,
+   "lat": 39.0,
+   "lon": -4.5,
+   "r": 350
+  },
+  {
+   "g": "fast",
+   "n": "Peking – Tchien-ťin, Čína",
+   "y": 2008,
+   "lat": 39.6,
+   "lon": 116.9,
+   "r": 400,
+   "t": "Začátek největší sítě rychlotratí na světě (dnes přes 40 000 km)."
+  }
+ ],
+ "lines": [
+  {
+   "g": "main",
+   "n": "Liverpool – Manchester",
+   "y": 1830,
+   "path": [
+    [
+     -2.98,
+     53.41
+    ],
+    [
+     -2.6,
+     53.45
+    ],
+    [
+     -2.24,
+     53.48
+    ]
+   ],
+   "t": "První meziměstská železnice na světě s pravidelným parním provozem; na zahájení zahynul poslanec Huskisson pod koly Stephensonovy Rakety."
+  },
+  {
+   "g": "main",
+   "n": "Londýn – Birmingham",
+   "y": 1838,
+   "path": [
+    [
+     -0.13,
+     51.53
+    ],
+    [
+     -0.47,
+     51.75
+    ],
+    [
+     -0.76,
+     52.04
+    ],
+    [
+     -1.15,
+     52.25
+    ],
+    [
+     -1.52,
+     52.41
+    ],
+    [
+     -1.9,
+     52.48
+    ]
+   ],
+   "t": "První hlavní trať do Londýna (Robert Stephenson)."
+  },
+  {
+   "g": "main",
+   "n": "Great Western: Londýn – Bristol",
+   "y": 1841,
+   "path": [
+    [
+     -0.18,
+     51.52
+    ],
+    [
+     -0.97,
+     51.46
+    ],
+    [
+     -1.78,
+     51.56
+    ],
+    [
+     -2.36,
+     51.38
+    ],
+    [
+     -2.58,
+     51.45
+    ]
+   ],
+   "t": "Trať I. K. Brunela se širokým rozchodem 2 140 mm."
+  },
+  {
+   "g": "main",
+   "n": "Londýn – York – Edinburgh",
+   "y": 1850,
+   "path": [
+    [
+     -0.12,
+     51.53
+    ],
+    [
+     -0.24,
+     52.57
+    ],
+    [
+     -1.08,
+     53.96
+    ],
+    [
+     -1.55,
+     54.52
+    ],
+    [
+     -1.61,
+     54.97
+    ],
+    [
+     -2.0,
+     55.77
+    ],
+    [
+     -3.19,
+     55.95
+    ]
+   ],
+   "t": "Východní pobřežní hlavní trať; z ní později slavný expres Flying Scotsman."
+  },
+  {
+   "g": "main",
+   "n": "Birmingham – Manchester – Glasgow",
+   "y": 1848,
+   "path": [
+    [
+     -1.9,
+     52.48
+    ],
+    [
+     -2.18,
+     53.0
+    ],
+    [
+     -2.24,
+     53.48
+    ],
+    [
+     -2.7,
+     53.76
+    ],
+    [
+     -2.93,
+     54.89
+    ],
+    [
+     -3.44,
+     55.45
+    ],
+    [
+     -4.25,
+     55.86
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Norimberk – Fürth",
+   "y": 1835,
+   "path": [
+    [
+     11.08,
+     49.45
+    ],
+    [
+     10.99,
+     49.48
+    ]
+   ],
+   "t": "První německá železnice s parní lokomotivou Adler."
+  },
+  {
+   "g": "main",
+   "n": "Lipsko – Drážďany",
+   "y": 1839,
+   "path": [
+    [
+     12.37,
+     51.34
+    ],
+    [
+     12.9,
+     51.3
+    ],
+    [
+     13.74,
+     51.05
+    ]
+   ],
+   "t": "První německá dálková trať."
+  },
+  {
+   "g": "main",
+   "n": "Severní dráha císaře Ferdinanda",
+   "y": 1839,
+   "path": [
+    [
+     16.37,
+     48.21
+    ],
+    [
+     16.88,
+     48.76
+    ],
+    [
+     16.61,
+     49.2
+    ]
+   ],
+   "t": "První parní železnice v Rakousku a na území Česka: Vídeň – Břeclav – Brno (1839), pak dál na Přerov, Ostravu a Bohumín (1847) a do Krakova."
+  },
+  {
+   "g": "main",
+   "n": "Severní dráha: Břeclav – Přerov – Bohumín – Krakov",
+   "y": 1847,
+   "path": [
+    [
+     16.88,
+     48.76
+    ],
+    [
+     17.45,
+     49.45
+    ],
+    [
+     18.26,
+     49.82
+    ],
+    [
+     18.36,
+     49.9
+    ],
+    [
+     19.03,
+     50.26
+    ],
+    [
+     19.94,
+     50.06
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Olomouc – Pardubice – Praha",
+   "y": 1845,
+   "path": [
+    [
+     17.25,
+     49.59
+    ],
+    [
+     16.48,
+     49.95
+    ],
+    [
+     15.78,
+     50.04
+    ],
+    [
+     15.2,
+     50.03
+    ],
+    [
+     14.43,
+     50.09
+    ]
+   ],
+   "t": "Severní státní dráha. Příjezd prvního vlaku do Prahy 20. srpna 1845."
+  },
+  {
+   "g": "main",
+   "n": "Praha – Drážďany",
+   "y": 1851,
+   "path": [
+    [
+     14.43,
+     50.09
+    ],
+    [
+     14.26,
+     50.53
+    ],
+    [
+     14.04,
+     50.66
+    ],
+    [
+     13.74,
+     51.05
+    ]
+   ],
+   "t": "Trať údolím Labe, spojila Rakousko se Saskem a severním Německem."
+  },
+  {
+   "g": "main",
+   "n": "Jižní dráha: Vídeň – Semmering – Terst",
+   "y": 1857,
+   "path": [
+    [
+     16.37,
+     48.21
+    ],
+    [
+     16.24,
+     47.82
+    ],
+    [
+     15.83,
+     47.64
+    ],
+    [
+     15.44,
+     47.07
+    ],
+    [
+     15.65,
+     46.56
+    ],
+    [
+     15.26,
+     46.23
+    ],
+    [
+     14.51,
+     46.06
+    ],
+    [
+     13.78,
+     45.65
+    ]
+   ],
+   "t": "Horská trať přes Semmering (1854) – první vysokohorská železnice světa, dnes památka UNESCO."
+  },
+  {
+   "g": "main",
+   "n": "Berlín – Hamburk",
+   "y": 1846,
+   "path": [
+    [
+     13.37,
+     52.53
+    ],
+    [
+     11.86,
+     53.0
+    ],
+    [
+     10.0,
+     53.55
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Berlín – Vratislav",
+   "y": 1846,
+   "path": [
+    [
+     13.4,
+     52.52
+    ],
+    [
+     14.55,
+     52.35
+    ],
+    [
+     15.0,
+     51.65
+    ],
+    [
+     16.17,
+     51.21
+    ],
+    [
+     17.03,
+     51.11
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Kolín – Hannover – Berlín",
+   "y": 1847,
+   "path": [
+    [
+     6.96,
+     50.94
+    ],
+    [
+     7.47,
+     51.51
+    ],
+    [
+     8.53,
+     52.02
+    ],
+    [
+     9.73,
+     52.38
+    ],
+    [
+     10.52,
+     52.27
+    ],
+    [
+     11.63,
+     52.13
+    ],
+    [
+     13.37,
+     52.53
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Mnichov – Augsburg – Ulm – Stuttgart",
+   "y": 1854,
+   "path": [
+    [
+     11.56,
+     48.14
+    ],
+    [
+     10.9,
+     48.37
+    ],
+    [
+     9.99,
+     48.4
+    ],
+    [
+     9.18,
+     48.78
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Vídeň – Budapešť",
+   "y": 1846,
+   "path": [
+    [
+     16.37,
+     48.21
+    ],
+    [
+     17.11,
+     48.15
+    ],
+    [
+     18.0,
+     47.75
+    ],
+    [
+     19.04,
+     47.5
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Paříž – Lille – Brusel",
+   "y": 1846,
+   "path": [
+    [
+     2.35,
+     48.88
+    ],
+    [
+     2.3,
+     49.9
+    ],
+    [
+     3.06,
+     50.63
+    ],
+    [
+     3.95,
+     50.45
+    ],
+    [
+     4.35,
+     50.85
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Paříž – Lyon – Marseille",
+   "y": 1856,
+   "path": [
+    [
+     2.37,
+     48.84
+    ],
+    [
+     3.57,
+     47.8
+    ],
+    [
+     4.83,
+     46.78
+    ],
+    [
+     4.84,
+     45.76
+    ],
+    [
+     4.89,
+     44.93
+    ],
+    [
+     4.8,
+     43.95
+    ],
+    [
+     5.38,
+     43.3
+    ]
+   ],
+   "t": "Páteřní trať PLM, spojila Paříž se Středomořím."
+  },
+  {
+   "g": "main",
+   "n": "Paříž – Bordeaux",
+   "y": 1853,
+   "path": [
+    [
+     2.36,
+     48.84
+    ],
+    [
+     1.9,
+     47.9
+    ],
+    [
+     0.69,
+     47.39
+    ],
+    [
+     0.34,
+     46.58
+    ],
+    [
+     0.15,
+     45.65
+    ],
+    [
+     -0.57,
+     44.84
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Antverpy – Brusel – Lutych – Kolín",
+   "y": 1843,
+   "path": [
+    [
+     4.4,
+     51.22
+    ],
+    [
+     4.48,
+     51.03
+    ],
+    [
+     4.35,
+     50.85
+    ],
+    [
+     4.7,
+     50.88
+    ],
+    [
+     5.57,
+     50.63
+    ],
+    [
+     6.08,
+     50.78
+    ],
+    [
+     6.96,
+     50.94
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Neapol – Portici",
+   "y": 1839,
+   "path": [
+    [
+     14.27,
+     40.85
+    ],
+    [
+     14.34,
+     40.81
+    ]
+   ],
+   "t": "První železnice v Itálii (Království obojí Sicílie)."
+  },
+  {
+   "g": "main",
+   "n": "Turín – Milán – Benátky",
+   "y": 1857,
+   "path": [
+    [
+     7.68,
+     45.07
+    ],
+    [
+     8.62,
+     45.45
+    ],
+    [
+     9.19,
+     45.48
+    ],
+    [
+     9.67,
+     45.7
+    ],
+    [
+     10.99,
+     45.44
+    ],
+    [
+     11.88,
+     45.41
+    ],
+    [
+     12.32,
+     45.44
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Řím – Neapol",
+   "y": 1863,
+   "path": [
+    [
+     12.5,
+     41.9
+    ],
+    [
+     13.35,
+     41.45
+    ],
+    [
+     14.04,
+     41.08
+    ],
+    [
+     14.27,
+     40.85
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Gotthardská dráha",
+   "y": 1882,
+   "path": [
+    [
+     8.54,
+     47.38
+    ],
+    [
+     8.31,
+     47.05
+    ],
+    [
+     8.59,
+     46.88
+    ],
+    [
+     8.6,
+     46.6
+    ],
+    [
+     9.02,
+     46.19
+    ],
+    [
+     9.07,
+     45.81
+    ],
+    [
+     9.19,
+     45.48
+    ]
+   ],
+   "t": "Gotthardský tunel (15 km) spojil Švýcarsko s Itálií; při stavbě zahynulo přes 200 dělníků."
+  },
+  {
+   "g": "main",
+   "n": "Madrid – Barcelona",
+   "y": 1865,
+   "path": [
+    [
+     -3.69,
+     40.41
+    ],
+    [
+     -2.7,
+     41.15
+    ],
+    [
+     -0.88,
+     41.65
+    ],
+    [
+     0.62,
+     41.62
+    ],
+    [
+     2.17,
+     41.39
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Madrid – Lisabon",
+   "y": 1866,
+   "path": [
+    [
+     -3.69,
+     40.41
+    ],
+    [
+     -5.0,
+     39.9
+    ],
+    [
+     -6.37,
+     39.47
+    ],
+    [
+     -7.0,
+     38.9
+    ],
+    [
+     -8.0,
+     39.3
+    ],
+    [
+     -9.14,
+     38.72
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Petrohrad – Moskva",
+   "y": 1851,
+   "path": [
+    [
+     30.36,
+     59.93
+    ],
+    [
+     31.27,
+     58.52
+    ],
+    [
+     33.04,
+     57.67
+    ],
+    [
+     35.9,
+     56.86
+    ],
+    [
+     37.65,
+     55.78
+    ]
+   ],
+   "t": "Nikolajevská dráha, téměř dokonale přímá – podle legendy car Mikuláš I. trasu vyznačil podle pravítka."
+  },
+  {
+   "g": "main",
+   "n": "Moskva – Kyjev – Oděsa",
+   "y": 1870,
+   "path": [
+    [
+     37.62,
+     55.75
+    ],
+    [
+     36.25,
+     54.51
+    ],
+    [
+     34.36,
+     53.24
+    ],
+    [
+     33.0,
+     51.6
+    ],
+    [
+     30.52,
+     50.45
+    ],
+    [
+     29.0,
+     48.0
+    ],
+    [
+     30.73,
+     46.48
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Orient Expres: Paříž – Vídeň – Istanbul",
+   "y": 1888,
+   "path": [
+    [
+     2.37,
+     48.84
+    ],
+    [
+     4.03,
+     48.3
+    ],
+    [
+     7.75,
+     48.58
+    ],
+    [
+     9.18,
+     48.78
+    ],
+    [
+     11.56,
+     48.14
+    ],
+    [
+     13.04,
+     47.8
+    ],
+    [
+     16.37,
+     48.21
+    ],
+    [
+     19.04,
+     47.5
+    ],
+    [
+     20.46,
+     44.82
+    ],
+    [
+     21.9,
+     43.32
+    ],
+    [
+     23.32,
+     42.7
+    ],
+    [
+     24.75,
+     42.14
+    ],
+    [
+     26.56,
+     41.68
+    ],
+    [
+     28.98,
+     41.01
+    ]
+   ],
+   "t": "Od roku 1888 přímé vlakové spojení Paříže s Istanbulem; z luxusního Orient Expresu se stala legenda."
+  },
+  {
+   "g": "trans",
+   "n": "Transsibiřská magistrála",
+   "y": 1904,
+   "path": [
+    [
+     37.66,
+     55.78
+    ],
+    [
+     40.4,
+     56.13
+    ],
+    [
+     44.0,
+     56.33
+    ],
+    [
+     49.66,
+     58.6
+    ],
+    [
+     56.25,
+     58.01
+    ],
+    [
+     60.6,
+     56.84
+    ],
+    [
+     65.53,
+     57.15
+    ],
+    [
+     73.37,
+     54.99
+    ],
+    [
+     82.92,
+     55.03
+    ],
+    [
+     92.87,
+     56.01
+    ],
+    [
+     97.0,
+     55.94
+    ],
+    [
+     104.28,
+     52.29
+    ],
+    [
+     107.6,
+     51.83
+    ],
+    [
+     113.5,
+     52.03
+    ],
+    [
+     116.0,
+     50.6
+    ],
+    [
+     117.5,
+     49.6
+    ]
+   ],
+   "t": "Nejdelší železnice světa (dnes 9 289 km) z Moskvy do Vladivostoku. Stavba začala 1891; od roku 1904 se dalo dojet vlakem až k Tichému oceánu – zprvu zkratkou přes čínské Mandžusko (Čínská východní dráha)."
+  },
+  {
+   "g": "trans",
+   "n": "Transsibiřská magistrála – Amurská dráha",
+   "y": 1916,
+   "path": [
+    [
+     113.5,
+     52.03
+    ],
+    [
+     119.0,
+     52.97
+    ],
+    [
+     124.73,
+     51.4
+    ],
+    [
+     127.5,
+     50.26
+    ],
+    [
+     133.0,
+     48.5
+    ],
+    [
+     135.07,
+     48.48
+    ],
+    [
+     132.0,
+     45.0
+    ],
+    [
+     131.88,
+     43.12
+    ]
+   ],
+   "t": "Úsek z Čity přes Chabarovsk do Vladivostoku po ruském území. Dokončením mostu přes Amur v roce 1916 byla celá Transsibiřská magistrála hotová."
+  },
+  {
+   "g": "trans",
+   "n": "Čínská východní dráha",
+   "y": 1901,
+   "path": [
+    [
+     117.5,
+     49.6
+    ],
+    [
+     122.0,
+     48.0
+    ],
+    [
+     126.64,
+     45.75
+    ],
+    [
+     129.6,
+     44.6
+    ],
+    [
+     131.88,
+     43.12
+    ]
+   ],
+   "t": "Zkratka Transsibiřské magistrály přes Mandžusko do Vladivostoku; odbočka vedla do Port Arthuru."
+  },
+  {
+   "g": "trans",
+   "n": "Bajkalsko-amurská magistrála (BAM)",
+   "y": 1984,
+   "path": [
+    [
+     98.0,
+     55.94
+    ],
+    [
+     105.75,
+     56.79
+    ],
+    [
+     109.32,
+     55.68
+    ],
+    [
+     114.4,
+     56.15
+    ],
+    [
+     123.9,
+     56.68
+    ],
+    [
+     131.2,
+     56.0
+    ],
+    [
+     136.9,
+     50.57
+    ],
+    [
+     140.3,
+     49.03
+    ]
+   ],
+   "t": "Druhá trať přes Sibiř severně od Bajkalu, stavba trvala s přestávkami půl století."
+  },
+  {
+   "g": "trans",
+   "n": "Bagdádská dráha",
+   "y": 1940,
+   "path": [
+    [
+     28.98,
+     41.01
+    ],
+    [
+     29.93,
+     40.77
+    ],
+    [
+     30.52,
+     39.77
+    ],
+    [
+     32.49,
+     37.87
+    ],
+    [
+     35.32,
+     36.99
+    ],
+    [
+     37.17,
+     36.2
+    ],
+    [
+     41.0,
+     36.8
+    ],
+    [
+     43.13,
+     36.34
+    ],
+    [
+     44.37,
+     33.31
+    ]
+   ],
+   "t": "Německo-osmanský projekt „Berlín – Bagdád“, zahájený 1903, dokončený až 1940."
+  },
+  {
+   "g": "main",
+   "n": "Hidžázská dráha",
+   "y": 1908,
+   "path": [
+    [
+     36.29,
+     33.51
+    ],
+    [
+     36.1,
+     32.62
+    ],
+    [
+     36.0,
+     31.95
+    ],
+    [
+     35.92,
+     30.95
+    ],
+    [
+     35.73,
+     29.6
+    ],
+    [
+     36.58,
+     28.38
+    ],
+    [
+     38.0,
+     26.7
+    ],
+    [
+     39.61,
+     24.47
+    ]
+   ],
+   "t": "Dráha z Damašku do Medíny pro poutníky do Mekky. Za 1. světové války ji opakovaně přepadal Lawrence z Arábie."
+  },
+  {
+   "g": "main",
+   "n": "New York – Chicago",
+   "y": 1853,
+   "path": [
+    [
+     -74.0,
+     40.71
+    ],
+    [
+     -73.75,
+     42.65
+    ],
+    [
+     -76.15,
+     43.05
+    ],
+    [
+     -78.88,
+     42.89
+    ],
+    [
+     -81.69,
+     41.5
+    ],
+    [
+     -83.55,
+     41.65
+    ],
+    [
+     -86.25,
+     41.68
+    ],
+    [
+     -87.63,
+     41.88
+    ]
+   ]
+  },
+  {
+   "g": "trans",
+   "n": "První transkontinentální železnice USA",
+   "y": 1869,
+   "path": [
+    [
+     -95.94,
+     41.26
+    ],
+    [
+     -98.34,
+     40.92
+    ],
+    [
+     -100.76,
+     41.12
+    ],
+    [
+     -104.82,
+     41.14
+    ],
+    [
+     -107.24,
+     41.79
+    ],
+    [
+     -110.96,
+     41.27
+    ],
+    [
+     -112.55,
+     41.62
+    ],
+    [
+     -114.0,
+     40.9
+    ],
+    [
+     -115.76,
+     40.83
+    ],
+    [
+     -117.74,
+     40.97
+    ],
+    [
+     -119.81,
+     39.53
+    ],
+    [
+     -120.24,
+     39.33
+    ],
+    [
+     -121.49,
+     38.58
+    ]
+   ],
+   "t": "Spojení dráhy Union Pacific a Central Pacific na Promontory Summit (10. května 1869) zkrátilo cestu přes kontinent z měsíců na týden. Na západě ji stavěly tisíce čínských dělníků."
+  },
+  {
+   "g": "main",
+   "n": "Chicago – Omaha",
+   "y": 1867,
+   "path": [
+    [
+     -87.63,
+     41.88
+    ],
+    [
+     -89.4,
+     41.8
+    ],
+    [
+     -91.67,
+     41.98
+    ],
+    [
+     -93.62,
+     41.59
+    ],
+    [
+     -95.94,
+     41.26
+    ]
+   ]
+  },
+  {
+   "g": "trans",
+   "n": "Kanadská pacifická železnice",
+   "y": 1885,
+   "path": [
+    [
+     -73.57,
+     45.5
+    ],
+    [
+     -75.7,
+     45.42
+    ],
+    [
+     -79.4,
+     46.3
+    ],
+    [
+     -84.33,
+     46.5
+    ],
+    [
+     -89.25,
+     48.38
+    ],
+    [
+     -97.14,
+     49.9
+    ],
+    [
+     -104.62,
+     50.45
+    ],
+    [
+     -110.68,
+     50.04
+    ],
+    [
+     -114.07,
+     51.05
+    ],
+    [
+     -116.2,
+     51.42
+    ],
+    [
+     -118.2,
+     51.0
+    ],
+    [
+     -121.0,
+     50.4
+    ],
+    [
+     -123.12,
+     49.28
+    ]
+   ],
+   "t": "Spojila Montreal s Vancouverem a stmelila nově vzniklou Kanadu."
+  },
+  {
+   "g": "main",
+   "n": "Panamská železnice",
+   "y": 1855,
+   "path": [
+    [
+     -79.9,
+     9.36
+    ],
+    [
+     -79.69,
+     9.12
+    ],
+    [
+     -79.52,
+     8.95
+    ]
+   ],
+   "t": "První trať napříč Amerikou – zlatokopové jí zkracovali cestu do Kalifornie."
+  },
+  {
+   "g": "main",
+   "n": "Mexiko – Veracruz",
+   "y": 1873,
+   "path": [
+    [
+     -99.13,
+     19.43
+    ],
+    [
+     -98.2,
+     19.05
+    ],
+    [
+     -97.1,
+     18.85
+    ],
+    [
+     -96.13,
+     19.18
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Southern Pacific: Los Angeles – New Orleans",
+   "y": 1883,
+   "path": [
+    [
+     -118.24,
+     34.05
+    ],
+    [
+     -114.6,
+     32.7
+    ],
+    [
+     -110.97,
+     32.22
+    ],
+    [
+     -106.49,
+     31.76
+    ],
+    [
+     -103.0,
+     30.5
+    ],
+    [
+     -98.49,
+     29.42
+    ],
+    [
+     -95.37,
+     29.76
+    ],
+    [
+     -90.07,
+     29.95
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Buenos Aires – Mendoza",
+   "y": 1885,
+   "path": [
+    [
+     -58.38,
+     -34.6
+    ],
+    [
+     -60.64,
+     -32.95
+    ],
+    [
+     -64.18,
+     -31.42
+    ],
+    [
+     -66.34,
+     -33.3
+    ],
+    [
+     -68.84,
+     -32.89
+    ]
+   ]
+  },
+  {
+   "g": "trans",
+   "n": "Transandská železnice",
+   "y": 1910,
+   "path": [
+    [
+     -68.84,
+     -32.89
+    ],
+    [
+     -69.6,
+     -32.75
+    ],
+    [
+     -70.07,
+     -32.83
+    ],
+    [
+     -70.6,
+     -32.83
+    ],
+    [
+     -70.67,
+     -33.45
+    ]
+   ],
+   "t": "Přes Andy z Argentiny do Chile ve výšce přes 3 000 m."
+  },
+  {
+   "g": "main",
+   "n": "Lima – Huancayo (Ferrocarril Central)",
+   "y": 1908,
+   "path": [
+    [
+     -77.04,
+     -12.05
+    ],
+    [
+     -76.6,
+     -11.85
+    ],
+    [
+     -76.15,
+     -11.6
+    ],
+    [
+     -75.9,
+     -11.78
+    ],
+    [
+     -75.21,
+     -12.07
+    ]
+   ],
+   "t": "Jedna z nejvýše položených tratí světa (průsmyk Ticlio, 4 783 m)."
+  },
+  {
+   "g": "main",
+   "n": "Alexandrie – Káhira",
+   "y": 1856,
+   "path": [
+    [
+     29.92,
+     31.2
+    ],
+    [
+     30.4,
+     30.79
+    ],
+    [
+     31.24,
+     30.04
+    ]
+   ],
+   "t": "První železnice v Africe a na Blízkém východě."
+  },
+  {
+   "g": "main",
+   "n": "Káhira – Asuán – Chartúm",
+   "y": 1899,
+   "path": [
+    [
+     31.24,
+     30.04
+    ],
+    [
+     31.18,
+     27.18
+    ],
+    [
+     32.65,
+     25.69
+    ],
+    [
+     32.9,
+     24.09
+    ],
+    [
+     31.32,
+     21.8
+    ],
+    [
+     33.0,
+     20.8
+    ],
+    [
+     33.98,
+     17.7
+    ],
+    [
+     32.53,
+     15.6
+    ]
+   ],
+   "t": "Trať do Súdánu stavěli Britové hlavně kvůli vojenskému tažení proti mahdistům."
+  },
+  {
+   "g": "trans",
+   "n": "Kapské Město – Kimberley – Bulawayo – Viktoriiny vodopády",
+   "y": 1904,
+   "path": [
+    [
+     18.42,
+     -33.92
+    ],
+    [
+     19.45,
+     -33.64
+    ],
+    [
+     22.2,
+     -32.35
+    ],
+    [
+     24.76,
+     -28.74
+    ],
+    [
+     25.6,
+     -25.86
+    ],
+    [
+     27.5,
+     -21.17
+    ],
+    [
+     28.58,
+     -20.15
+    ],
+    [
+     25.85,
+     -17.93
+    ]
+   ],
+   "t": "Součást snu Cecila Rhodese o železnici „z Kapska do Káhiry“, který se nikdy nenaplnil."
+  },
+  {
+   "g": "main",
+   "n": "Ugandská dráha: Mombasa – Nairobi – Kisumu",
+   "y": 1901,
+   "path": [
+    [
+     39.67,
+     -4.05
+    ],
+    [
+     38.56,
+     -3.4
+    ],
+    [
+     37.0,
+     -2.4
+    ],
+    [
+     36.82,
+     -1.29
+    ],
+    [
+     36.08,
+     -0.3
+    ],
+    [
+     34.76,
+     -0.1
+    ]
+   ],
+   "t": "Britové ji přezdívali „Lunatic Express“; při stavbě útočili lvi z Tsava na dělníky."
+  },
+  {
+   "g": "main",
+   "n": "Dakar – Niger (Dakar – Bamako)",
+   "y": 1923,
+   "path": [
+    [
+     -17.44,
+     14.69
+    ],
+    [
+     -16.07,
+     14.79
+    ],
+    [
+     -14.2,
+     14.4
+    ],
+    [
+     -12.18,
+     14.45
+    ],
+    [
+     -11.43,
+     14.44
+    ],
+    [
+     -8.0,
+     12.65
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Benguelská dráha",
+   "y": 1929,
+   "path": [
+    [
+     13.4,
+     -12.58
+    ],
+    [
+     15.73,
+     -12.78
+    ],
+    [
+     19.0,
+     -11.8
+    ],
+    [
+     22.4,
+     -10.7
+    ],
+    [
+     25.47,
+     -10.71
+    ],
+    [
+     27.48,
+     -11.66
+    ]
+   ],
+   "t": "Spojila měděné doly Katangy s atlantským pobřežím Angoly."
+  },
+  {
+   "g": "main",
+   "n": "Bombaj – Kalkata",
+   "y": 1870,
+   "path": [
+    [
+     72.84,
+     18.94
+    ],
+    [
+     73.79,
+     19.99
+    ],
+    [
+     75.9,
+     21.0
+    ],
+    [
+     79.95,
+     23.18
+    ],
+    [
+     81.85,
+     25.44
+    ],
+    [
+     83.0,
+     25.32
+    ],
+    [
+     86.0,
+     25.0
+    ],
+    [
+     88.36,
+     22.57
+    ]
+   ],
+   "t": "Britská Indie vybudovala jednu z největších železničních sítí světa; první trať vyjela 1853 z Bombaje do Thane."
+  },
+  {
+   "g": "main",
+   "n": "Bombaj – Madrás",
+   "y": 1871,
+   "path": [
+    [
+     72.84,
+     18.94
+    ],
+    [
+     73.86,
+     18.52
+    ],
+    [
+     75.9,
+     17.66
+    ],
+    [
+     77.6,
+     15.5
+    ],
+    [
+     78.0,
+     14.0
+    ],
+    [
+     80.27,
+     13.08
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Kalkata – Dillí – Láhaur – Péšávar",
+   "y": 1883,
+   "path": [
+    [
+     88.36,
+     22.57
+    ],
+    [
+     86.0,
+     25.0
+    ],
+    [
+     83.0,
+     25.32
+    ],
+    [
+     81.85,
+     25.44
+    ],
+    [
+     80.33,
+     26.45
+    ],
+    [
+     78.0,
+     27.18
+    ],
+    [
+     77.21,
+     28.61
+    ],
+    [
+     75.85,
+     30.9
+    ],
+    [
+     74.34,
+     31.55
+    ],
+    [
+     73.05,
+     33.6
+    ],
+    [
+     71.58,
+     34.01
+    ]
+   ],
+   "t": "Velká hlavní trať severní Indie (Grand Trunk), zčásti podél staré Velké hlavní cesty."
+  },
+  {
+   "g": "main",
+   "n": "Tokio – Jokohama",
+   "y": 1872,
+   "path": [
+    [
+     139.76,
+     35.68
+    ],
+    [
+     139.63,
+     35.45
+    ]
+   ],
+   "t": "První japonská železnice, postavená s britskou pomocí za reforem Meidži."
+  },
+  {
+   "g": "main",
+   "n": "Tókaidó: Tokio – Ósaka – Kóbe",
+   "y": 1889,
+   "path": [
+    [
+     139.76,
+     35.68
+    ],
+    [
+     139.63,
+     35.45
+    ],
+    [
+     139.07,
+     35.1
+    ],
+    [
+     138.38,
+     34.97
+    ],
+    [
+     137.73,
+     34.71
+    ],
+    [
+     136.88,
+     35.17
+    ],
+    [
+     135.76,
+     34.99
+    ],
+    [
+     135.5,
+     34.69
+    ],
+    [
+     135.19,
+     34.69
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Peking – Chan-kchou",
+   "y": 1906,
+   "path": [
+    [
+     116.4,
+     39.9
+    ],
+    [
+     115.46,
+     38.87
+    ],
+    [
+     114.51,
+     38.04
+    ],
+    [
+     114.48,
+     36.6
+    ],
+    [
+     113.62,
+     34.75
+    ],
+    [
+     114.07,
+     32.12
+    ],
+    [
+     114.3,
+     30.58
+    ]
+   ]
+  },
+  {
+   "g": "main",
+   "n": "Kanton – Chan-kchou",
+   "y": 1936,
+   "path": [
+    [
+     114.3,
+     30.58
+    ],
+    [
+     113.0,
+     28.2
+    ],
+    [
+     112.94,
+     27.83
+    ],
+    [
+     113.0,
+     26.89
+    ],
+    [
+     113.6,
+     25.0
+    ],
+    [
+     113.26,
+     23.13
+    ]
+   ]
+  },
+  {
+   "g": "trans",
+   "n": "Čching-chajsko-tibetská dráha",
+   "y": 2006,
+   "path": [
+    [
+     101.78,
+     36.62
+    ],
+    [
+     97.37,
+     37.37
+    ],
+    [
+     94.9,
+     36.4
+    ],
+    [
+     93.0,
+     35.0
+    ],
+    [
+     92.0,
+     32.5
+    ],
+    [
+     91.53,
+     31.47
+    ],
+    [
+     91.13,
+     29.65
+    ]
+   ],
+   "t": "Nejvýše položená železnice světa (průsmyk Tanggula, 5 072 m) do Lhasy."
+  },
+  {
+   "g": "main",
+   "n": "Sydney – Melbourne",
+   "y": 1883,
+   "path": [
+    [
+     151.21,
+     -33.87
+    ],
+    [
+     150.0,
+     -34.5
+    ],
+    [
+     147.37,
+     -35.12
+    ],
+    [
+     146.92,
+     -36.08
+    ],
+    [
+     145.3,
+     -36.8
+    ],
+    [
+     144.96,
+     -37.81
+    ]
+   ],
+   "t": "Na hranici kolonií museli cestující přestupovat – každá kolonie měla jiný rozchod kolejí."
+  },
+  {
+   "g": "trans",
+   "n": "Transaustralská železnice",
+   "y": 1917,
+   "path": [
+    [
+     137.77,
+     -32.49
+    ],
+    [
+     135.0,
+     -31.0
+    ],
+    [
+     131.0,
+     -30.5
+    ],
+    [
+     127.0,
+     -30.6
+    ],
+    [
+     124.0,
+     -30.8
+    ],
+    [
+     121.47,
+     -30.75
+    ],
+    [
+     118.0,
+     -31.5
+    ],
+    [
+     115.86,
+     -31.95
+    ]
+   ],
+   "t": "Přes pustou Nullarborskou planinu, s nejdelším přímým úsekem železnice na světě (478 km)."
+  },
+  {
+   "g": "fast",
+   "n": "Šinkansen Tokio – Ósaka",
+   "y": 1964,
+   "path": [
+    [
+     139.76,
+     35.68
+    ],
+    [
+     139.07,
+     35.1
+    ],
+    [
+     138.38,
+     34.97
+    ],
+    [
+     137.73,
+     34.71
+    ],
+    [
+     136.88,
+     35.17
+    ],
+    [
+     135.76,
+     34.99
+    ],
+    [
+     135.5,
+     34.73
+    ]
+   ],
+   "t": "První vysokorychlostní trať světa, otevřená před olympiádou v Tokiu (210 km/h)."
+  },
+  {
+   "g": "fast",
+   "n": "TGV Paříž – Lyon",
+   "y": 1981,
+   "path": [
+    [
+     2.37,
+     48.84
+    ],
+    [
+     3.5,
+     47.5
+    ],
+    [
+     4.5,
+     46.5
+    ],
+    [
+     4.86,
+     45.76
+    ]
+   ],
+   "t": "První evropská vysokorychlostní trať, rychlost 260–300 km/h."
+  },
+  {
+   "g": "fast",
+   "n": "TGV Středomoří: Lyon – Marseille",
+   "y": 2001,
+   "path": [
+    [
+     4.86,
+     45.76
+    ],
+    [
+     4.89,
+     44.93
+    ],
+    [
+     4.8,
+     43.95
+    ],
+    [
+     5.38,
+     43.3
+    ]
+   ]
+  },
+  {
+   "g": "fast",
+   "n": "Eurotunel: Londýn – Paříž",
+   "y": 1994,
+   "path": [
+    [
+     -0.13,
+     51.53
+    ],
+    [
+     0.52,
+     51.27
+    ],
+    [
+     1.15,
+     51.1
+    ],
+    [
+     1.85,
+     50.95
+    ],
+    [
+     2.3,
+     50.3
+    ],
+    [
+     2.35,
+     48.88
+    ]
+   ],
+   "t": "Tunel pod kanálem La Manche (50 km), vlaky Eurostar."
+  },
+  {
+   "g": "fast",
+   "n": "AVE Madrid – Sevilla",
+   "y": 1992,
+   "path": [
+    [
+     -3.69,
+     40.41
+    ],
+    [
+     -3.93,
+     38.98
+    ],
+    [
+     -4.78,
+     37.89
+    ],
+    [
+     -5.98,
+     37.39
+    ]
+   ]
+  },
+  {
+   "g": "fast",
+   "n": "ICE: Hamburk – Hannover – Würzburg – Mnichov",
+   "y": 1991,
+   "path": [
+    [
+     10.0,
+     53.55
+    ],
+    [
+     9.73,
+     52.38
+    ],
+    [
+     9.93,
+     51.53
+    ],
+    [
+     9.68,
+     50.55
+    ],
+    [
+     9.94,
+     49.79
+    ],
+    [
+     11.08,
+     49.45
+    ],
+    [
+     11.58,
+     48.14
+    ]
+   ],
+   "t": "Německé vysokorychlostní vlaky ICE vyjely roku 1991 na nových tratích Hannover – Würzburg a Mannheim – Stuttgart."
+  },
+  {
+   "g": "fast",
+   "n": "Peking – Šanghaj",
+   "y": 2011,
+   "path": [
+    [
+     116.38,
+     39.87
+    ],
+    [
+     117.2,
+     39.13
+    ],
+    [
+     117.0,
+     36.65
+    ],
+    [
+     117.18,
+     34.26
+    ],
+    [
+     118.8,
+     32.06
+    ],
+    [
+     120.59,
+     31.3
+    ],
+    [
+     121.32,
+     31.2
+    ]
+   ],
+   "t": "Čína během 15 let postavila víc vysokorychlostních tratí (přes 45 000 km) než zbytek světa dohromady."
+  },
+  {
+   "g": "fast",
+   "n": "Peking – Kanton",
+   "y": 2012,
+   "path": [
+    [
+     116.38,
+     39.87
+    ],
+    [
+     114.51,
+     38.04
+    ],
+    [
+     113.62,
+     34.75
+    ],
+    [
+     114.3,
+     30.58
+    ],
+    [
+     113.0,
+     28.2
+    ],
+    [
+     113.26,
+     23.13
+    ]
+   ],
+   "t": "Nejdelší vysokorychlostní trať světa (2 298 km)."
+  },
+  {
+   "g": "fast",
+   "n": "Madrid – Barcelona AVE",
+   "y": 2008,
+   "path": [
+    [
+     -3.69,
+     40.41
+    ],
+    [
+     -2.7,
+     41.15
+    ],
+    [
+     -0.88,
+     41.65
+    ],
+    [
+     2.14,
+     41.38
+    ]
+   ]
+  }
+ ]
 }

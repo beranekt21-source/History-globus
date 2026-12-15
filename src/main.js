@@ -1,5 +1,5 @@
 // Globus dějin – interaktivní zeměkoule světových dějin.
-import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoCentroid, geoArea, geoInterpolate, geoContains, geoCircle } from 'd3-geo';
+import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoCentroid, geoArea, geoInterpolate, geoContains, geoCircle, geoLength } from 'd3-geo';
 import { feature } from 'topojson-client';
 
 const $ = (s) => document.querySelector(s);
@@ -256,6 +256,13 @@ function routesNow() {
   }
   return out;
 }
+function railsNow() {
+  const L = D.layers.railways;
+  if (!L?.lines || !S.layers.has('railways')) return [];
+  const [, w1] = win();
+  return L.lines.filter((l) => l.y <= w1);
+}
+let railHits = [];
 function globalNow() {
   const [w0, w1] = win();
   const out = D.events.filter((e) => e.glob && e.y0 <= w1 && e.y1 >= w0).map((e) => ({ name: e.name, ev: e }));
@@ -281,13 +288,13 @@ function drawMergedBlobs(ctx) {
     if (!L || !S.layers.has(id)) continue;
     const by = new Map();
     for (const it of layerItems(L)) {
-      const rr = Math.max(9, kmToPx(it.r * (id === 'railways' ? 1.3 : 1)));
+      const rr = Math.max(9, kmToPx(it.r * (id === 'railways' ? 0.8 : 1)));
       const deg = rr * k;
       // vynechat skvrny celé za obzorem
       if (geoDistance([it.lon, it.lat], center) > Math.PI / 2 + (deg * Math.PI) / 180) continue;
       const ending = it.e != null && it.e <= w1; // končící (vytlačené) jsou bledší
       const key = it.g + (ending ? '|e' : '');
-      if (!by.has(key)) by.set(key, { col: L.groups[it.g]?.color || '#888', a: (id === 'epidemics' || id === 'railways' ? 0.78 : 0.58) * (ending ? 0.5 : 1), list: [] });
+      if (!by.has(key)) by.set(key, { col: L.groups[it.g]?.color || '#888', a: (id === 'epidemics' ? 0.78 : id === 'railways' ? 0.32 : 0.58) * (ending ? 0.5 : 1), list: [] });
       by.get(key).list.push({ c: [it.lon, it.lat], deg, rr });
     }
     buckets.push(...by.values());
@@ -591,6 +598,38 @@ function drawOver(t) {
     }
   }
 
+  // železnice: hlavní tratě (čára se střídavými bílými úseky jako na mapách)
+  railHits = [];
+  {
+    const [w0] = win();
+    const L = D.layers.railways;
+    for (const l of railsNow().sort((a, b) => (a.g === 'fast') - (b.g === 'fast'))) {
+      const col = L.groups[l.g].color;
+      const sel = S.selected?.type === 'rail' && S.selected.l === l;
+      const fresh = l.y >= w0;
+      const w = (l.g === 'main' ? 3 : 3.8) + (sel ? 2 : fresh ? 0.8 : 0);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); pathO({ type: 'LineString', coordinates: l.path });
+      if (l.g === 'fast') {
+        ctx.strokeStyle = dark ? 'rgba(4,7,12,.8)' : 'rgba(255,255,255,.9)'; ctx.lineWidth = w + 2.5; ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke();
+      } else {
+        ctx.strokeStyle = dark ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.75)'; ctx.lineWidth = w + 2; ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke();
+        ctx.setLineDash([5, 5]); ctx.lineCap = 'butt';
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.2, w - 2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      for (let i = 0; i < l.path.length - 1; i++) {
+        const ip = geoInterpolate(l.path[i], l.path[i + 1]);
+        for (let k = 0; k <= 6; k++) {
+          const p = ip(k / 6);
+          if (visible(p[0], p[1])) railHits.push({ p: proj(p), l });
+        }
+      }
+    }
+  }
+
   // bubliny událostí
   const selId = S.selected?.type === 'event' ? S.selected.e.id : null;
   for (const m of markers) {
@@ -775,6 +814,9 @@ function pick(x, y) {
   let best = null, bd = 10;
   for (const h of routeHits) { const d = Math.hypot(h.p[0] - x, h.p[1] - y); if (d < bd) { bd = d; best = h; } }
   if (best) return { kind: 'route', r: best.r };
+  let rb = null, rd = 8;
+  for (const h of railHits) { const d = Math.hypot(h.p[0] - x, h.p[1] - y); if (d < rd) { rd = d; rb = h; } }
+  if (rb) return { kind: 'rail', l: rb.l };
   for (const h of itemHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'item', h };
   for (const h of popHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'pop', h };
   if (S.layers.has('borders')) {
@@ -805,6 +847,7 @@ function click(x, y) {
     }
   } else if (h.kind === 'route') { S.selected = { type: 'route', r: h.r }; renderPanel(); }
   else if (h.kind === 'item') { S.selected = { type: 'item', it: h.h.it, L: h.h.L }; renderPanel(); }
+  else if (h.kind === 'rail') { S.selected = { type: 'rail', l: h.l }; renderPanel(); dirty = true; }
   else if (h.kind === 'pop') { S.selected = { type: 'pop', x: h.h.o, city: !!h.h.city }; renderPanel(); dirty = true; }
   else if (h.kind === 'polity') { S.selected = { type: 'polity', b: h.b }; renderPanel(); }
   dirty = true;
@@ -854,10 +897,11 @@ function renderPanel() {
       const L = D.layers[id];
       if (!L || !S.layers.has(id)) continue;
       for (const it of L.items) if (it.y >= w0 && it.y <= w1) fresh.push({ it, L });
+      if (L.lines) for (const it of L.lines) if (it.y >= w0 && it.y <= w1) fresh.push({ it, L, rail: true });
     }
     if (fresh.length) {
       fresh.sort((a, b) => a.it.y - b.it.y);
-      h += `<h3>Nové v tomto období</h3><ul class="list">${fresh.slice(0, 12).map(({ it, L }) => `<li><button data-item="${esc(L.key)}|${esc(it.n)}"><span class="y">${esc(fmtYear(it.y))}</span><span class="nm">${esc(it.n)}</span><span class="rg">${esc(L.name)}</span></button></li>`).join('')}</ul>`;
+      h += `<h3>Nové v tomto období</h3><ul class="list">${fresh.slice(0, 12).map(({ it, L, rail }) => `<li><button ${rail ? `data-rail="${esc(it.n)}"` : `data-item="${esc(L.key)}|${esc(it.n)}"`}><span class="y">${esc(fmtYear(it.y))}</span><span class="nm">${esc(it.n)}</span><span class="rg">${esc(L.name)}</span></button></li>`).join('')}</ul>`;
     }
     const routes = routesNow();
     if (routes.length) h += `<h3>Cesty a plavby</h3><ul class="list">${routes.map((r, i) => `<li><button data-route="${i}"><span class="y">${esc(fmtYear(r.y))}</span><span class="nm">${esc(r.n)}</span><span class="rg">${esc(r.there || r.who || '')}</span></button></li>`).join('')}</ul>`;
@@ -897,6 +941,14 @@ function renderPanel() {
     h += `<span class="chip" style="background:${esc(g.color)}">${esc(L.name)}: ${esc(g.name)}</span>`;
     if (it.t) h += `<p class="extract">${esc(it.t)}</p>`;
     h += `<p class="desc">Barevná skvrna ukazuje přibližnou oblast (poloměr asi ${it.r} km), ne přesnou hranici. Zdroj: ${esc(L.source)}</p>`;
+  } else if (sel.type === 'rail') {
+    const l = sel.l, L = D.layers.railways, g = L.groups[l.g];
+    const km = Math.round((geoLength({ type: 'LineString', coordinates: l.path }) * R_EARTH) / 10) * 10;
+    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(l.n)}</h2><div class="when">otevřeno ${esc(fmtYear(l.y))}</div>`;
+    h += `<span class="chip" style="background:${esc(g.color)}">Železnice: ${esc(g.name)}</span>`;
+    if (l.t) h += `<p class="extract">${esc(l.t)}</p>`;
+    h += `<p>Délka zakreslené trasy asi <b>${km.toLocaleString('cs-CZ')} km</b>.</p>`;
+    h += `<p class="desc">Trasa je zakreslená zjednodušeně přes hlavní města a uzly, rok je otevření celé trati (dílčí úseky často jezdily dřív). Zdroj: ${esc(L.source)}</p>`;
   } else if (sel.type === 'pop') {
     const o = sel.x, L = D.layers[POP], k = sel.city ? 1 / 1000 : 1;
     const v = popAt(o.p, S.year, !sel.city);
@@ -935,6 +987,10 @@ panelBody.addEventListener('click', (ev) => {
     const [lid, n] = b.dataset.item.split('|');
     const L = D.layers[lid], it = L?.items.find((x) => x.n === n);
     if (it) { S.selected = { type: 'item', it, L }; renderPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.8)); }
+  }
+  if (b.dataset.rail) {
+    const l = D.layers.railways.lines.find((x) => x.n === b.dataset.rail);
+    if (l) { S.selected = { type: 'rail', l }; renderPanel(); const m = l.path[Math.floor(l.path.length / 2)]; flyTo(m[0], m[1], Math.max(S.zoom, 1.6)); dirty = true; }
   }
   if (b.dataset.pop) {
     const [k, n] = b.dataset.pop.split('|');
@@ -995,6 +1051,7 @@ function layerRow(l) {
     if (l.id === POP) h += `<span><i style="background:${POP_COL}"></i>Oblasti (plocha kruhu = počet lidí)</span><span><i style="background:${CITY_COL}"></i>Velká města</span>`;
     if (L.groups) {
       const used = new Set(layerItems(L).map((i) => i.g));
+      if (l.id === 'railways') for (const x of railsNow()) used.add(x.g);
       h += Object.entries(L.groups).filter(([k]) => used.has(k)).map(([, g]) => `<span><i style="background:${g.color}"></i>${esc(g.name)}</span>`).join('');
     }
     h += `</div>`;
@@ -1127,6 +1184,9 @@ function buildSearch() {
     for (const it of L.items) searchIndex.push({ kind: 'item', it, L, name: it.n, y0: it.y, y1: it.e ?? it.y, color: L.groups[it.g].color, sub: `${L.name}: ${L.groups[it.g].name}`,
       hay: norm([it.n, it.t, L.name, L.groups[it.g].name].join(' ')), nameN: norm(it.n), score: 40 });
   }
+  { const L = D.layers.railways;
+    for (const l of L.lines || []) searchIndex.push({ kind: 'rail', l, L, name: l.n, y0: l.y, y1: l.y, color: L.groups[l.g].color, sub: `Železnice: ${L.groups[l.g].name}`,
+      hay: norm([l.n, l.t, 'železnice trať dráha vlak', L.groups[l.g].name].join(' ')), nameN: norm(l.n), score: 42 }); }
   { const L = D.layers[POP];
     for (const [k, arr] of [['r', L.regions], ['c', L.cities]]) for (const o of arr) {
       const y0 = k === 'c' ? o.p[0][0] : MIN_Y, last = o.p[o.p.length - 1][0];
@@ -1205,6 +1265,12 @@ async function goTo(x) {
     await setYear(x.it.y);
     S.selected = { type: 'item', it: x.it, L: x.L }; renderPanel(); openPanel();
     flyTo(x.it.lon, x.it.lat, x.it.r < 300 ? 4 : x.it.r < 800 ? 2.6 : 1.6);
+  } else if (x.kind === 'rail') {
+    S.layers.add('railways'); S.seenLayers.add('railways');
+    if (S.year < x.l.y) await setYear(x.l.y);
+    S.selected = { type: 'rail', l: x.l }; renderPanel(); openPanel();
+    const m = x.l.path[Math.floor(x.l.path.length / 2)];
+    flyTo(m[0], m[1], 2);
   } else if (x.kind === 'pop') {
     S.layers.add(POP); S.seenLayers.add(POP);
     if (x.city && (S.year < x.y0 || S.year > x.y1)) await setYear(x.o.p.reduce((a, b) => (b[1] > a[1] ? b : a))[0]);
