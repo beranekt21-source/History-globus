@@ -1,5 +1,5 @@
 // Globus dějin – interaktivní zeměkoule světových dějin.
-import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoCentroid, geoArea, geoInterpolate, geoContains } from 'd3-geo';
+import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoCentroid, geoArea, geoInterpolate, geoContains, geoCircle } from 'd3-geo';
 import { feature } from 'topojson-client';
 
 const $ = (s) => document.querySelector(s);
@@ -347,12 +347,20 @@ function drawBase() {
       const fresh = it.y >= w0;
       const ending = it.e != null && it.e <= w1;
       const a = id === 'epidemics' || id === 'railways' ? 0.85 : fresh ? 0.8 : 0.62;
+      // sytá plocha až skoro k okraji, krátký přechod a tenký obrys
+      const aa = ending ? a * 0.5 : a;
       const g = ctx.createRadialGradient(x, y, 0, x, y, rr);
-      g.addColorStop(0, hexA(col, ending ? a * 0.5 : a));
-      g.addColorStop(0.55, hexA(col, (ending ? a * 0.5 : a) * 0.55));
+      g.addColorStop(0, hexA(col, aa));
+      g.addColorStop(0.72, hexA(col, aa * 0.88));
+      g.addColorStop(0.88, hexA(col, aa * 0.72));
       g.addColorStop(1, hexA(col, 0));
+      // kruh na povrchu koule: u okraje glóbu se správně zkrátí a ořízne
+      const deg = (rr / proj.scale()) * (180 / Math.PI);
+      const circ = (k) => geoCircle().center([it.lon, it.lat]).radius(deg * k).precision(deg > 6 ? 4 : 8)();
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI); ctx.fill();
+      ctx.beginPath(); pathB(circ(1)); ctx.fill();
+      ctx.beginPath(); pathB(circ(0.88));
+      ctx.strokeStyle = hexA(col, Math.min(1, aa * 1.1)); ctx.lineWidth = rr > 30 ? 1.4 : 1; ctx.stroke();
     }
   }
 
