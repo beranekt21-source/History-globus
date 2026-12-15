@@ -264,6 +264,51 @@ function globalNow() {
   return out;
 }
 
+/* ---------- slité skvrny tematických vrstev ---------- */
+const tcan = document.createElement('canvas'), tctx = tcan.getContext('2d'), pathT = geoPath(proj, tctx);
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = (v) => Math.round(v * f).toString(16).padStart(2, '0');
+  return `#${c(n >> 16)}${c((n >> 8) & 255)}${c(n & 255)}`;
+}
+function drawMergedBlobs(ctx) {
+  const [, w1] = win();
+  const rot = proj.rotate(), center = [-rot[0], -rot[1]];
+  const k = (180 / Math.PI) / proj.scale(); // px -> stupně na kouli
+  const buckets = [];
+  for (const id of DIFF) {
+    const L = D.layers[id];
+    if (!L || !S.layers.has(id)) continue;
+    const by = new Map();
+    for (const it of layerItems(L)) {
+      const rr = Math.max(9, kmToPx(it.r * (id === 'railways' ? 1.3 : 1)));
+      const deg = rr * k;
+      // vynechat skvrny celé za obzorem
+      if (geoDistance([it.lon, it.lat], center) > Math.PI / 2 + (deg * Math.PI) / 180) continue;
+      const ending = it.e != null && it.e <= w1; // končící (vytlačené) jsou bledší
+      const key = it.g + (ending ? '|e' : '');
+      if (!by.has(key)) by.set(key, { col: L.groups[it.g]?.color || '#888', a: (id === 'epidemics' || id === 'railways' ? 0.78 : 0.58) * (ending ? 0.5 : 1), list: [] });
+      by.get(key).list.push({ c: [it.lon, it.lat], deg, rr });
+    }
+    buckets.push(...by.values());
+  }
+  if (!buckets.length) return;
+  const pw = Math.round(W * DPR), ph = Math.round(H * DPR);
+  if (tcan.width !== pw || tcan.height !== ph) { tcan.width = pw; tcan.height = ph; }
+  for (const bk of buckets) {
+    tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.clearRect(0, 0, pw, ph);
+    tctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // 1) celé území tmavší barvou (z něj zbude obrys), 2) vnitřek o kousek menší
+    tctx.beginPath();
+    for (const o of bk.list) pathT(geoCircle().center(o.c).radius(o.deg).precision(o.deg > 6 ? 4 : 8)());
+    tctx.fillStyle = shade(bk.col, 0.62); tctx.fill();
+    tctx.beginPath();
+    for (const o of bk.list) pathT(geoCircle().center(o.c).radius(Math.max(0.01, o.deg - 1.8 * k)).precision(o.deg > 6 ? 4 : 8)());
+    tctx.fillStyle = bk.col; tctx.fill();
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = bk.a; ctx.drawImage(tcan, 0, 0); ctx.restore();
+  }
+}
+
 /* ---------- kreslení: podklad ---------- */
 let dirty = true, interacting = false, curBorders = [], curBorderYear = null;
 
@@ -285,11 +330,18 @@ function drawBase() {
   }
   const glob = globalNow();
   const pulse = glob.length && !reduced ? 0.5 + 0.5 * Math.sin(performance.now() / 600) : 0;
-  const atm = ctx.createRadialGradient(cx, cy, r * 0.95, cx, cy, r * (glob.length ? 1.22 + pulse * 0.04 : 1.12));
-  atm.addColorStop(0, glob.length ? 'rgba(255,90,60,.55)' : dark ? 'rgba(90,160,255,.35)' : 'rgba(80,140,200,.35)');
+  const atm = ctx.createRadialGradient(cx, cy, r * 0.95, cx, cy, r * 1.12);
+  atm.addColorStop(0, dark ? 'rgba(90,160,255,.35)' : 'rgba(80,140,200,.35)');
   atm.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = atm;
   ctx.beginPath(); ctx.arc(cx, cy, r * 1.3, 0, 2 * Math.PI); ctx.fill();
+  if (glob.length) {
+    // celosvětová událost: jen tenký pulzující prstenec kolem glóbu
+    ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, 2 * Math.PI);
+    ctx.strokeStyle = `rgba(255,90,60,${(0.45 + 0.3 * pulse).toFixed(3)})`; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r + 9, 0, 2 * Math.PI);
+    ctx.strokeStyle = `rgba(255,90,60,${(0.12 + 0.1 * pulse).toFixed(3)})`; ctx.lineWidth = 5; ctx.stroke();
+  }
 
   // oceán se stínováním
   const oc = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
@@ -333,36 +385,9 @@ function drawBase() {
     ctx.strokeStyle = dark ? '#4d4738' : '#9c8c66'; ctx.lineWidth = 0.6; ctx.stroke();
   }
 
-  // tematické vrstvy (skvrny)
-  const [w0, w1] = win();
-  for (const id of DIFF) {
-    const L = D.layers[id];
-    if (!L || !S.layers.has(id)) continue;
-    for (const it of layerItems(L)) {
-      if (!visible(it.lon, it.lat)) continue;
-      const [x, y] = proj([it.lon, it.lat]);
-      const rr = Math.max(9, kmToPx(it.r * (id === 'railways' ? 1.3 : 1)));
-      const col = L.groups[it.g]?.color || '#888';
-      // nové (v aktuálním období) jsou sytější, starší blednou
-      const fresh = it.y >= w0;
-      const ending = it.e != null && it.e <= w1;
-      const a = id === 'epidemics' || id === 'railways' ? 0.85 : fresh ? 0.8 : 0.62;
-      // sytá plocha až skoro k okraji, krátký přechod a tenký obrys
-      const aa = ending ? a * 0.5 : a;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, rr);
-      g.addColorStop(0, hexA(col, aa));
-      g.addColorStop(0.72, hexA(col, aa * 0.88));
-      g.addColorStop(0.88, hexA(col, aa * 0.72));
-      g.addColorStop(1, hexA(col, 0));
-      // kruh na povrchu koule: u okraje glóbu se správně zkrátí a ořízne
-      const deg = (rr / proj.scale()) * (180 / Math.PI);
-      const circ = (k) => geoCircle().center([it.lon, it.lat]).radius(deg * k).precision(deg > 6 ? 4 : 8)();
-      ctx.fillStyle = g;
-      ctx.beginPath(); pathB(circ(1)); ctx.fill();
-      ctx.beginPath(); pathB(circ(0.88));
-      ctx.strokeStyle = hexA(col, Math.min(1, aa * 1.1)); ctx.lineWidth = rr > 30 ? 1.4 : 1; ctx.stroke();
-    }
-  }
+  // tematické vrstvy (skvrny): skvrny jedné skupiny se slijí do jednoho území
+  // se společným obrysem – překryvy netmavnou a obrysy se nekříží
+  drawMergedBlobs(ctx);
 
   // počet obyvatel: kruhy oblastí (plocha ~ počet lidí) a velká města
   const pn = popNow();
@@ -387,16 +412,17 @@ function drawBase() {
   }
 
   // rozsah velkých událostí (války bez přesného místa apod.)
+  // jen u nejvýznamnějších, ať se překryvy nesčítají do souvislého nádechu
   let n = 0;
-  for (const { e, v } of curEvents) {
-    if (e.spread < 120 || n > 40) continue;
+  for (const { e, v } of curEvents.slice().sort((a, b) => b.e.sl - a.e.sl)) {
+    if (e.spread < 120 || e.glob || n >= 12) continue;
     if (!visible(e.lon, e.lat)) continue;
     n++;
     const [x, y] = proj([e.lon, e.lat]);
     const rr = Math.max(10, kmToPx(e.spread * 1.1));
     const g = ctx.createRadialGradient(x, y, 0, x, y, rr);
     const col = CATS[e.cat].color;
-    g.addColorStop(0, hexA(col, 0.32 * v)); g.addColorStop(1, hexA(col, 0));
+    g.addColorStop(0, hexA(col, 0.22 * v)); g.addColorStop(1, hexA(col, 0));
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI); ctx.fill();
   }
 
@@ -484,15 +510,22 @@ function layoutMarkers() {
   markers = [];
   const cell = 30;
   const sorted = curEvents.slice().sort((a, b) => b.e.sl - a.e.sl);
+  // jen nejvýznamnější události jsou velké bubliny (při přiblížení víc), ostatní malé tečky
+  const nMajor = Math.round(30 + 22 * Math.min(S.zoom, 8));
+  const minors = [];
+  let i = 0;
   for (const ce of sorted) {
     const e = ce.e;
     if (!visible(e.lon, e.lat)) continue;
     const [x, y] = proj([e.lon, e.lat]);
+    if (i++ >= nMajor && !(S.selected?.type === 'event' && S.selected.e === e)) { minors.push({ x, y, items: [ce], minor: true, r: 3.2 }); continue; }
     let hit = null;
     for (const m of markers) if ((m.x - x) ** 2 + (m.y - y) ** 2 < cell * cell) { hit = m; break; }
     if (hit) hit.items.push(ce);
     else markers.push({ x, y, items: [ce] });
   }
+  // tečky, které by ležely pod velkou bublinou, se nekreslí
+  for (const d of minors) if (!markers.some((m) => (m.x - d.x) ** 2 + (m.y - d.y) ** 2 < 16 * 16)) markers.push(d);
   popHits = [];
   const pn = popNow();
   if (pn) {
@@ -561,6 +594,16 @@ function drawOver(t) {
   // bubliny událostí
   const selId = S.selected?.type === 'event' ? S.selected.e.id : null;
   for (const m of markers) {
+    if (!m.minor) continue;
+    const e = m.items[0].e;
+    ctx.globalAlpha = 0.75 * m.items[0].v;
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 2 * Math.PI);
+    ctx.fillStyle = CATS[e.cat].color; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  for (const m of markers) {
+    if (m.minor) continue;
     const top = m.items[0].e;
     const n = m.items.length;
     const v = Math.max(...m.items.map((i) => i.v));
@@ -569,7 +612,7 @@ function drawOver(t) {
     ctx.globalAlpha = v;
     if (top.glob && !reduced) {
       ctx.beginPath(); ctx.arc(m.x, m.y, rad + 6 + 3 * Math.sin(t / 300), 0, 2 * Math.PI);
-      ctx.fillStyle = 'rgba(255,90,60,.25)'; ctx.fill();
+      ctx.fillStyle = 'rgba(255,90,60,.16)'; ctx.fill();
     }
     ctx.beginPath(); ctx.arc(m.x, m.y, rad, 0, 2 * Math.PI);
     ctx.fillStyle = CATS[top.cat].color; ctx.fill();
@@ -585,7 +628,7 @@ function drawOver(t) {
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   let shown = 0;
   const limit = Math.min(18, 6 + S.zoom * 3);
-  for (const m of markers.slice().sort((a, b) => b.items[0].e.sl - a.items[0].e.sl)) {
+  for (const m of markers.filter((m) => !m.minor).sort((a, b) => b.items[0].e.sl - a.items[0].e.sl)) {
     if (shown >= limit) break;
     const e = m.items[0].e;
     const txt = e.name.length > 38 ? e.name.slice(0, 36) + '…' : e.name;

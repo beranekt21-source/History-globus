@@ -42,7 +42,7 @@ h1{font:700 44px/1 Spectral,Georgia,serif;margin:0;letter-spacing:-.015em;white-
 #results .empty{display:block;color:var(--mute);cursor:default}
 #results mark{background:none;color:var(--accent);font-weight:600}
 #global{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto;justify-content:center}
-#global button{border:0;border-radius:999px;padding:6px 12px;background:var(--accent);color:#fff;font-weight:600;font-size:13px;cursor:pointer;box-shadow:0 0 18px rgba(255,90,60,.55)}
+#global button{border:0;border-radius:999px;padding:6px 12px;background:var(--accent);color:#fff;font-weight:600;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(255,90,60,.35)}
 
 #side,#panel{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #sideWrap{position:absolute;left:16px;top:104px;bottom:calc(var(--timeH,170px) + 26px);width:218px;transition:transform .3s ease;z-index:2;pointer-events:none}
