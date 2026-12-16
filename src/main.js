@@ -115,10 +115,40 @@ let W = 0, H = 0, DPR = 1, R0 = 300;
 const proj = geoOrthographic().clipAngle(90).precision(0.4);
 const pathB = geoPath(proj, bctx), pathO = geoPath(proj, octx);
 
+/* ---------- plynulé přechody při změně roku ----------
+   Před změnou se současný obraz (podklad + popředí) zkopíruje na horní plátno,
+   pod ním se nakreslí nový stav a kopie se průhledností rozplyne. */
+const fadeC = $('#fade'), fctx = fadeC.getContext('2d');
+let fadeRAF = 0, fadeMs = 0;
+function startFade(ms) {
+  if (reduced || !W) return;
+  cancelAnimationFrame(fadeRAF); fadeMs = ms;
+  fadeC.style.transition = 'none';
+  fctx.setTransform(1, 0, 0, 1, 0, 0);
+  fctx.clearRect(0, 0, fadeC.width, fadeC.height);
+  fctx.drawImage(base, 0, 0); fctx.drawImage(over, 0, 0);
+  fadeC.style.opacity = '1';
+}
+// rozplynout až po vykreslení nového stavu (o dva snímky později)
+function finishFade() {
+  if (!fadeMs) return;
+  const ms = fadeMs; fadeMs = 0;
+  cancelAnimationFrame(fadeRAF);
+  fadeRAF = requestAnimationFrame(() => { fadeRAF = requestAnimationFrame(() => {
+    fadeC.style.transition = `opacity ${ms}ms ease-out`;
+    fadeC.style.opacity = '0';
+  }); });
+}
+function stopFade() {
+  if (fadeC.style.opacity === '0' && fadeC.style.transition === 'none') return;
+  cancelAnimationFrame(fadeRAF); fadeMs = 0;
+  fadeC.style.transition = 'none'; fadeC.style.opacity = '0';
+}
+
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = innerWidth; H = innerHeight;
-  for (const c of [base, over]) { c.width = W * DPR; c.height = H * DPR; }
+  for (const c of [base, over, fadeC]) { c.width = W * DPR; c.height = H * DPR; }
   const timeH = $('#time').offsetHeight;
   document.documentElement.style.setProperty('--timeH', timeH + 'px');
   R0 = Math.min(W, H - timeH) * 0.42;
@@ -747,6 +777,7 @@ function flyTo(lon, lat, zoom) {
   flight = { t0: performance.now(), r0, r1, z0, z1, d: 900 };
 }
 function stepFlight(t) {
+  stopFade();
   const f = flight, k = Math.min(1, (t - f.t0) / f.d), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
   S.rot = [f.r0[0] + (f.r1[0] - f.r0[0]) * e, f.r0[1] + (f.r1[1] - f.r0[1]) * e];
   const mid = Math.min(f.z0, f.z1) * 0.8;
@@ -772,7 +803,7 @@ over.addEventListener('pointermove', (ev) => {
   if (ptrs.size === 2 && pinch0) {
     const [a, b] = [...ptrs.values()];
     S.zoom = clampZoom(pinch0.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch0.d);
-    interacting = true; dirty = true; moved = 99; return;
+    interacting = true; dirty = true; moved = 99; stopFade(); return;
   }
   if (!drag) return;
   const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
@@ -782,7 +813,7 @@ over.addEventListener('pointermove', (ev) => {
   const k = 180 / Math.PI / proj.scale();
   S.rot = [S.rot[0] + dx * k, Math.max(-88, Math.min(88, S.rot[1] - dy * k))];
   drag = { x: ev.clientX, y: ev.clientY };
-  interacting = true; dirty = true;
+  interacting = true; dirty = true; stopFade();
 });
 function endPtr(ev) {
   ptrs.delete(ev.pointerId);
@@ -800,7 +831,7 @@ over.addEventListener('wheel', (ev) => {
   ev.preventDefault();
   S.zoom = clampZoom(S.zoom * Math.exp(-ev.deltaY * 0.0015));
   dirty = true;
-  clearTimeout(wheelT); interacting = true; wheelT = setTimeout(() => { interacting = false; dirty = true; }, 160);
+  clearTimeout(wheelT); stopFade(); interacting = true; wheelT = setTimeout(() => { interacting = false; dirty = true; }, 160);
 }, { passive: false });
 let wheelT;
 over.addEventListener('dblclick', (ev) => {
@@ -1106,8 +1137,10 @@ $('#panelTab').addEventListener('click', () => { S.panelHid = !S.panelHid; setHi
 /* ---------- čas ---------- */
 const slider = $('#slider');
 async function setYear(y, fromSlider) {
-  S.year = Math.max(MIN_Y, Math.min(MAX_Y, Math.round(y)));
-  if (S.year === 0) S.year = 1;
+  let ny = Math.max(MIN_Y, Math.min(MAX_Y, Math.round(y)));
+  if (ny === 0) ny = 1;
+  if (ny !== S.year && D.events) startFade(S.playing ? 180 : fromSlider ? 260 : 480);
+  S.year = ny;
   if (!fromSlider) slider.value = Math.round(yearToPos(S.year) * 10000);
   $('#yearLabel').textContent = fmtYear(S.year);
   const [w0, w1] = win();
@@ -1123,6 +1156,7 @@ async function setYear(y, fromSlider) {
   renderSide(); renderPanel();
   dirty = true;
   writeHash();
+  finishFade();
 }
 slider.addEventListener('input', () => setYear(niceYear(posToYear(slider.value / 10000)), true));
 $('#span').addEventListener('change', (ev) => { S.span = +ev.target.value; setYear(S.year); save(); });

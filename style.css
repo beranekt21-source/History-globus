@@ -22,6 +22,7 @@ button,select,input{font:inherit;color:inherit}
 #app{position:fixed;inset:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #over{cursor:grab}
+#fade{pointer-events:none;opacity:0}
 #over.drag{cursor:grabbing}
 #over.hot{cursor:pointer}
 
