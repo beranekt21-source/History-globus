@@ -107,11 +107,12 @@ const isDark = () => {
   return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH = matchMedia('(pointer: coarse)').matches; // prst = větší plocha pro klepnutí
 
 /* ---------- plátno a projekce ---------- */
 const base = $('#base'), over = $('#over');
 const bctx = base.getContext('2d'), octx = over.getContext('2d');
-let W = 0, H = 0, DPR = 1, R0 = 300;
+let W = 0, H = 0, DPR = 1, R0 = 300, MOB = null;
 const proj = geoOrthographic().clipAngle(90).precision(0.4);
 const pathB = geoPath(proj, bctx), pathO = geoPath(proj, octx);
 
@@ -151,12 +152,31 @@ function resize() {
   for (const c of [base, over, fadeC]) { c.width = W * DPR; c.height = H * DPR; }
   const timeH = $('#time').offsetHeight;
   document.documentElement.style.setProperty('--timeH', timeH + 'px');
-  R0 = Math.min(W, H - timeH) * 0.42;
+  if (W <= 860) {
+    // telefon: glóbus co největší do volného místa mezi hlavičkou a dolními panely
+    const top = $('#top').getBoundingClientRect().bottom + 6;
+    const bottom = H - timeH - 8 - (W <= 600 ? 46 : 0); // sbalený panel podrobností
+    // při rozbaleném panelu podrobností (46 % výšky) se glóbus posune nahoru do volného místa
+    const panelTop = H - timeH - 4 - H * 0.46;
+    MOB = { top, cy: (top + bottom) / 2, cyOpen: Math.max(top + 60, (top + panelTop) / 2), cur: MOB?.cur };
+    R0 = Math.max(120, Math.min(W * 0.47, (bottom - top) * 0.5));
+  } else {
+    MOB = null;
+    R0 = Math.min(W, H - timeH) * 0.42;
+  }
   dirty = true;
 }
 function updateProj() {
   const timeH = $('#time').offsetHeight;
-  proj.rotate([S.rot[0], S.rot[1], 0]).scale(R0 * S.zoom).translate([W / 2, (H - timeH) / 2 + 10]);
+  let cy = (H - timeH) / 2 + 10;
+  if (MOB) {
+    const target = W <= 600 && !$('#panel').classList.contains('min') ? MOB.cyOpen : MOB.cy;
+    MOB.cur = MOB.cur == null ? target : MOB.cur + (target - MOB.cur) * 0.22;
+    MOB.anim = Math.abs(target - MOB.cur) > 0.5;
+    if (!MOB.anim) MOB.cur = target;
+    cy = MOB.cur;
+  }
+  proj.rotate([S.rot[0], S.rot[1], 0]).scale(R0 * S.zoom).translate([W / 2, cy]);
 }
 const center = () => [-S.rot[0], -S.rot[1]];
 const visible = (lon, lat) => geoDistance([lon, lat], center()) < Math.PI / 2 - 0.02;
@@ -518,6 +538,7 @@ let popHits = [];
 
 let labelBoxes = [];
 function collide(b) {
+  if (b[0] < 3 || b[2] > W - 3 || b[1] < (MOB ? MOB.top : 3) || b[3] > H - 3) return true; // popisek by přetekl přes okraj nebo pod hlavičku
   for (const o of labelBoxes) if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return true;
   labelBoxes.push(b); return false;
 }
@@ -755,7 +776,7 @@ function frame(t) {
     drawBase();
     labelBoxes.forEach((b) => (b.base = true));
     layoutMarkers();
-    dirty = false;
+    dirty = !!MOB?.anim; // glóbus na telefonu ještě dojíždí nad/pod panel
     drawOver(t);
   } else if (animating && !reduced) {
     if (globalNow().length) { labelBoxes = []; drawBase(); labelBoxes.forEach((b) => (b.base = true)); }
@@ -791,6 +812,7 @@ function stepFlight(t) {
 const ptrs = new Map();
 let drag = null, moved = 0, pinch0 = null;
 over.addEventListener('pointerdown', (ev) => {
+  if ($('#sideWrap').classList.contains('open')) { $('#sideWrap').classList.remove('open'); $('#btnLayers').setAttribute('aria-expanded', 'false'); }
   over.setPointerCapture(ev.pointerId);
   ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
   flight = null;
@@ -841,11 +863,14 @@ over.addEventListener('dblclick', (ev) => {
 const clampZoom = (z) => Math.max(0.6, Math.min(40, z));
 
 function pick(x, y) {
-  for (const m of markers) if ((m.x - x) ** 2 + (m.y - y) ** 2 <= (m.r + 4) ** 2) return { kind: 'marker', m };
-  let best = null, bd = 10;
+  const pad = TOUCH ? 12 : 4;
+  let mk = null, md = Infinity;
+  for (const m of markers) { const d = Math.hypot(m.x - x, m.y - y) - m.r; if (d <= pad && d < md) { md = d; mk = m; } }
+  if (mk) return { kind: 'marker', m: mk };
+  let best = null, bd = TOUCH ? 18 : 10;
   for (const h of routeHits) { const d = Math.hypot(h.p[0] - x, h.p[1] - y); if (d < bd) { bd = d; best = h; } }
   if (best) return { kind: 'route', r: best.r };
-  let rb = null, rd = 8;
+  let rb = null, rd = TOUCH ? 16 : 8;
   for (const h of railHits) { const d = Math.hypot(h.p[0] - x, h.p[1] - y); if (d < rd) { rd = d; rb = h; } }
   if (rb) return { kind: 'rail', l: rb.l };
   for (const h of itemHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'item', h };
@@ -1003,6 +1028,8 @@ function renderPanel() {
     if (inside.length) h += `<h3>Události na tomto území v letech ${esc(fmtRange(w0, w1))}</h3><ul class="list">${inside.map(evRow).join('')}</ul>`;
   }
   panelBody.innerHTML = h;
+  // sbalený panel na telefonu ukazuje aspoň nadpis
+  $('#panelToggle').dataset.label = panelBody.querySelector('h2')?.textContent || 'Podrobnosti';
   panelBody.scrollTop = 0;
 }
 const byId = new Map();
@@ -1040,10 +1067,10 @@ function ensureVisible(e) {
   if (!S.cats.has(e.cat)) { S.cats.add(e.cat); renderSide(); }
 }
 function openPanel() {
-  $('#panel').classList.remove('min');
+  $('#panel').classList.remove('min'); dirty = true;
   if (S.panelHid) { S.panelHid = false; setHidden($('#panel'), $('#panelTab'), false); }
 }
-$('#panelToggle').addEventListener('click', () => $('#panel').classList.toggle('min'));
+$('#panelToggle').addEventListener('click', () => { $('#panel').classList.toggle('min'); dirty = true; });
 
 /* ---------- levý panel: vrstvy a kategorie ---------- */
 const LAYER_UI = [
@@ -1144,7 +1171,7 @@ async function setYear(y, fromSlider) {
   if (!fromSlider) slider.value = Math.round(yearToPos(S.year) * 10000);
   $('#yearLabel').textContent = fmtYear(S.year);
   const [w0, w1] = win();
-  $('#rangeLabel').textContent = S.span > 1 ? `období ${fmtRange(w0, w1)}` : '';
+  $('#rangeLabel').textContent = S.span > 1 ? `${innerWidth <= 600 ? '' : 'období '}${fmtRange(w0, w1)}` : '';
   for (const b of document.querySelectorAll('#eras button')) b.setAttribute('aria-pressed', +b.dataset.y === S.year && +b.dataset.s === S.span);
   const by = borderYearFor(S.year);
   if (by !== curBorderYear) {

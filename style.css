@@ -148,6 +148,40 @@ dialog h2{font:700 24px Spectral,serif;margin:0 0 8px}
   .span{margin-left:0;font-size:0;gap:0}
   .span select{font-size:16px;padding:6px 4px}
 }
+/* ---------- telefony ---------- */
+@media (max-width:600px){
+  #top{top:calc(6px + env(safe-area-inset-top));left:10px;right:10px;gap:6px}
+  .brand{padding-right:92px}
+  h1{font-size:24px;line-height:1.15}
+  .sub{display:none}
+  #q{padding:8px 12px 8px 34px}
+  .fab{top:calc(6px + env(safe-area-inset-top));right:10px;padding:6px 14px}
+  #global button{font-size:12px;padding:4px 10px}
+  #sideWrap{top:calc(92px + env(safe-area-inset-top));left:8px;right:8px}
+  #side{max-height:calc(100dvh - 92px - var(--timeH,170px) - 78px);background:var(--bg2);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  #panel{left:6px;right:6px;bottom:calc(var(--timeH,170px) + 4px);max-height:46%}
+  #panelBody{padding:4px 14px 14px}
+  .grip{height:auto;min-height:40px;padding:12px 14px 6px;text-align:left;font:700 16px/1.2 Spectral,Georgia,serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .grip::after{top:4px}
+  #panel:not(.min) .grip{min-height:18px;padding:0;font-size:0}
+  #panel.min .grip::before{content:attr(data-label) "  ▴"}
+  #panel h2{font-size:20px}
+  #time{left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom));padding:6px 10px 4px}
+  .row1{gap:5px}
+  #yearLabel{font-size:20px}
+  #rangeLabel{font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .ic{width:36px;height:36px;font-size:18px}
+  .span select{font-size:14px;padding:5px 2px;max-width:104px}
+  #sliderWrap{margin-top:2px;padding-bottom:14px}
+  #slider{height:30px}
+  #ticks{font-size:10px}
+  #eras{padding:4px 0 0}
+  #eras button{padding:4px 10px;font-size:12px}
+  dialog{margin:auto 10px;padding:16px}
+}
+@media (max-width:600px) and (max-height:700px){
+  #eras{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .poptab{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
 .poptab td{padding:2px 4px;white-space:nowrap}
