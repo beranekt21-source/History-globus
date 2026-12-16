@@ -152,6 +152,7 @@ function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = innerWidth; H = innerHeight;
   for (const c of [base, over, fadeC]) { c.width = W * DPR; c.height = H * DPR; }
+  requestAnimationFrame(() => drawTimeline());
   const timeH = $('#time').offsetHeight;
   document.documentElement.style.setProperty('--timeH', timeH + 'px');
   if (W <= 860) {
@@ -202,7 +203,7 @@ function mkBorder(f, name, ruler, prec) {
   }
   if (ruler === name) ruler = null;
   return { f, name, cs: D.names[name] || name, ruler, rulerCs: ruler ? (D.names[ruler] || ruler) : null,
-    prec: prec || 1, area: a, c: labelPoint(f), colorKey: ruler || name };
+    prec: prec || 1, area: a, c: labelPoint(f), colorKey: ruler || name, pk: f._k, pi: f._i };
 }
 // Názvy států, které se v čase měnily (CShapes je vede pod jedním jménem).
 const CS_NAMES = {
@@ -229,7 +230,7 @@ async function loadCShapes() {
   if (!csAll) {
     const t = await (await fetch('data/borders/cshapes.json')).json();
     const k = Object.keys(t.objects)[0];
-    csAll = feature(t, t.objects[k]).features.filter((f) => f.geometry).map((f) => {
+    csAll = feature(t, t.objects[k]).features.map((f, i) => Object.assign(f, { _i: i, _k: 'cshapes' })).filter((f) => f.geometry).map((f) => {
       const p = f.properties;
       return Object.assign(mkBorder(f, p.n, p.o || null, p.p), { s: p.s, e: p.e });
     });
@@ -248,7 +249,7 @@ async function loadBorders(by) {
   } else {
     const t = await (await fetch(`data/borders/${by}.json`)).json();
     const k = Object.keys(t.objects)[0];
-    feats = feature(t, t.objects[k]).features.filter((f) => f.geometry).map((f) => {
+    feats = feature(t, t.objects[k]).features.map((f, i) => Object.assign(f, { _i: i, _k: String(by) })).filter((f) => f.geometry).map((f) => {
       const p = f.properties;
       return mkBorder(f, p.NAME, p.SUBJECTO || null, p.BORDERPRECISION);
     });
@@ -433,18 +434,27 @@ function drawBase() {
   ctx.fillStyle = dark ? '#7c735d' : '#e3d6b4'; ctx.fill();
   ctx.strokeStyle = dark ? '#4d4738' : '#b9a983'; ctx.lineWidth = 0.6; ctx.stroke();
 
-  // říše
-  if (S.layers.has('borders')) {
+  // říše (při vrstvě obyvatel obarvené podle hustoty zalidnění)
+  const dens = popDensOn();
+  if (S.layers.has('borders') || dens) {
     // výplň i hranice ořízneme podle pevniny, aby pobřeží bylo hladké
     ctx.save();
     ctx.beginPath(); pathB(land); ctx.clip();
     for (const b of curBorders) {
       if (b.area < 1e-7) continue;
+      const pp = dens ? polityPop(b) : null;
+      if (dens && !pp) continue;
       ctx.beginPath(); pathB(b.f);
-      ctx.fillStyle = polityColor(b.colorKey, dark);
-      ctx.globalAlpha = thematicOn() ? 0.38 : 0.62; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.fillStyle = dens ? densColor(pp.dens) : polityColor(b.colorKey, dark);
+      ctx.globalAlpha = dens ? (dark ? 0.78 : 0.86) : thematicOn() ? 0.38 : 0.62; ctx.fill(); ctx.globalAlpha = 1;
     }
-    for (const b of curBorders) {
+    if (dens && S.selected?.type === 'polity' && curBorders.includes(S.selected.b)) {
+      ctx.beginPath(); pathB(S.selected.b.f); ctx.strokeStyle = dark ? '#fff' : '#2a1a10'; ctx.lineWidth = 2.2; ctx.stroke();
+    }
+    if (!S.layers.has('borders')) for (const b of curBorders) {
+      ctx.beginPath(); pathB(b.f); ctx.strokeStyle = dark ? 'rgba(0,0,0,.35)' : 'rgba(70,40,20,.28)'; ctx.lineWidth = 0.6; ctx.stroke();
+    }
+    else for (const b of curBorders) {
       ctx.beginPath(); pathB(b.f);
       if (b.prec >= 3) { ctx.strokeStyle = dark ? 'rgba(0,0,0,.55)' : 'rgba(60,45,30,.6)'; ctx.lineWidth = 0.9; ctx.stroke(); }
       else {
@@ -463,25 +473,17 @@ function drawBase() {
   // se společným obrysem – překryvy netmavnou a obrysy se nekříží
   drawMergedBlobs(ctx);
 
-  // počet obyvatel: kruhy oblastí (plocha ~ počet lidí) a velká města
+  // počet obyvatel: velká města (státy jsou obarvené výše)
   const pn = popNow();
   if (pn) {
-    for (const { r, v } of pn.regions.slice().sort((a, b) => b.v - a.v)) {
-      if (!visible(r.lon, r.lat)) continue;
-      const [x, y] = proj([r.lon, r.lat]);
-      const rr = Math.max(4, kmToPx(regionRadiusKm(v)));
-      const sel = S.selected?.type === 'pop' && S.selected.x === r;
-      ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI);
-      ctx.fillStyle = hexA(POP_COL, dark ? 0.3 : 0.24); ctx.fill();
-      ctx.strokeStyle = hexA(POP_COL, sel ? 1 : 0.75); ctx.lineWidth = sel ? 2.5 : 1.2; ctx.stroke();
-    }
     for (const { c, v } of pn.cities) {
       if (!visible(c.lon, c.lat)) continue;
       const [x, y] = proj([c.lon, c.lat]);
       const rr = cityRadiusPx(v);
       ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI);
-      ctx.fillStyle = hexA(dark ? '#9fc3ff' : CITY_COL, 0.8); ctx.fill();
-      ctx.strokeStyle = dark ? '#0b1220' : '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+      const sel = S.selected?.type === 'pop' && S.selected.x === c;
+      ctx.fillStyle = hexA(dark ? '#9fc3ff' : CITY_COL, 0.85); ctx.fill();
+      ctx.strokeStyle = sel ? (dark ? '#fff' : '#000') : dark ? '#0b1220' : '#fff'; ctx.lineWidth = sel ? 2.5 : 1.2; ctx.stroke();
     }
   }
 
@@ -546,11 +548,51 @@ function popNow() {
   popScale = (world / 2000) ** -0.3;
   return { y, world, regions, cities };
 }
-// plocha kruhu ~ počet lidí v daném roce; měřítko se s růstem lidstva mírně zmenšuje,
-// aby byly vidět malé oblasti ve starověku a kruhy se dnes nepřekrývaly přes celé kontinenty
 let popScale = 1;
-const regionRadiusKm = (mil) => 80 * popScale * Math.sqrt(mil);
-const cityRadiusPx = (mil) => 2.5 + Math.sqrt(mil * 1000) / 7;
+// hustota zalidnění států: dnešní země (Gapminder, od 1800; dříve dopočteno z regionálních
+// odhadů) rozpočítané podle plochy na historická území z map hranic
+let PD = null, pdLoading = false;
+function needPD() {
+  if (!PD && !pdLoading) {
+    pdLoading = true;
+    getJSON('data/popdensity.json').then((x) => { PD = x; dirty = true; renderSide(); renderPanel(); drawTimeline(); }).catch(() => { pdLoading = false; });
+  }
+  return PD;
+}
+function pdCountry(c, y) { // v tisících
+  const Y = PD.years, s = PD.pop[c];
+  if (y <= Y[0]) return s[0];
+  if (y >= Y[Y.length - 1]) return s[s.length - 1];
+  let lo = 0, hi = Y.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (Y[m] <= y) lo = m; else hi = m; }
+  const f = (y - Y[lo]) / (Y[hi] - Y[lo]), a = s[lo], b = s[hi];
+  return a > 0 && b > 0 ? a * (b / a) ** f : a + (b - a) * f;
+}
+// odhad obyvatel území b v roce y: { mil, km2, dens (ob./km²) }
+function polityPop(b, y = S.year) {
+  const e = PD?.borders[b.pk]?.[b.pi];
+  if (!e || !e[0]) return null;
+  if (b._py === y && b._pf === e) return b._pv;
+  let k = 0;
+  for (const [c, fr] of e[1]) k += fr * pdCountry(c, y);
+  const v = { mil: k / 1000, km2: e[0], dens: (k * 1000) / e[0] };
+  b._py = y; b._pf = e; b._pv = v;
+  return v;
+}
+const popDensOn = () => S.layers.has(POP) && !!needPD();
+const DENS = [[1, '#fff3cf'], [3, '#fde49a'], [8, '#fdc35e'], [20, '#f99a3a'], [50, '#e9682a'], [120, '#c63f22'], [300, '#93241f'], [800, '#5a1418']];
+const DENS_RGB = DENS.map(([d, c]) => [Math.log(d), parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]);
+function densColor(d) {
+  const l = Math.log(Math.max(0.01, d));
+  if (l <= DENS_RGB[0][0]) return `rgb(${DENS_RGB[0].slice(1)})`;
+  for (let i = 1; i < DENS_RGB.length; i++) {
+    const a = DENS_RGB[i - 1], b = DENS_RGB[i];
+    if (l <= b[0]) { const f = (l - a[0]) / (b[0] - a[0]); return `rgb(${[1, 2, 3].map((j) => Math.round(a[j] + (b[j] - a[j]) * f))})`; }
+  }
+  return `rgb(${DENS_RGB[DENS_RGB.length - 1].slice(1)})`;
+}
+const fmtDens = (d) => (d >= 10 ? Math.round(d) : d >= 1 ? d.toFixed(1) : d.toFixed(2)).toLocaleString('cs-CZ').replace('.', ',');
+const cityRadiusPx = (mil) => 2.2 + Math.sqrt(mil * 1000) / 11;
 let popHits = [];
 
 let labelBoxes = [];
@@ -608,11 +650,6 @@ function layoutMarkers() {
       if (!visible(c.lon, c.lat)) continue;
       const [x, y] = proj([c.lon, c.lat]);
       popHits.push({ x, y, r: Math.max(7, cityRadiusPx(v) + 2), o: c, city: true, v });
-    }
-    for (const { r, v } of pn.regions) {
-      if (!visible(r.lon, r.lat)) continue;
-      const [x, y] = proj([r.lon, r.lat]);
-      popHits.push({ x, y, r: Math.max(10, kmToPx(regionRadiusKm(v))), o: r, v });
     }
   }
   itemHits = [];
@@ -804,11 +841,7 @@ function drawOver(t) {
       ctx.strokeText(txt, x, y); ctx.fillStyle = dark ? '#fff' : '#1b1b1b'; ctx.fillText(txt, x, y);
     };
     const cities = popHits.filter((h) => h.city).sort((a, b) => b.v - a.v);
-    cities.slice(0, S.zoom > 3 ? 60 : S.zoom > 1.8 ? 30 : 10).forEach((h) => lab(`${h.o.n} ${fmtPop(h.v)}`, h.x, h.y - h.r - 7, '600 11px Inter, sans-serif'));
-    for (const h of popHits.filter((h) => !h.city).sort((a, b) => b.v - a.v)) {
-      if (h.r < 14 && S.zoom < 2.5) continue;
-      lab(fmtPop(h.v), h.x, h.y, '700 12px Inter, sans-serif');
-    }
+    cities.slice(0, S.zoom > 3 ? 60 : S.zoom > 1.8 ? 28 : TOUCH && W < 600 ? 8 : 14).forEach((h) => lab(`${h.o.n} ${fmtPop(h.v)}`, h.x, h.y - h.r - 7, '600 11px Inter, sans-serif'));
   }
   // popisky tematických skvrn při přiblížení
   if (S.zoom > 2.2) {
@@ -937,7 +970,7 @@ function pick(x, y) {
   if (rb) return { kind: 'rail', l: rb.l };
   for (const h of itemHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'item', h };
   for (const h of popHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'pop', h };
-  if (S.layers.has('borders')) {
+  if (S.layers.has('borders') || popDensOn()) {
     const p = proj.invert([x, y]);
     if (p && visible(p[0], p[1])) {
       const b = curBorders.filter((b) => geoContainsFast(b.f, p)).sort((a, b) => a.area - b.area)[0];
@@ -954,7 +987,7 @@ function hover(ev) {
 }
 function click(x, y) {
   const h = pick(x, y);
-  if (!h) { if (S.selected) { S.selected = null; renderPanel(); dirty = true; } return; }
+  if (!h) { if (S.selected) { S.selected = S.selected.type === 'theme' ? S.selected : S.themeBack || null; renderPanel(); dirty = true; } return; }
   if (h.kind === 'marker') {
     if (h.m.items.length === 1) selectEvent(h.m.items[0].e);
     else {
@@ -986,6 +1019,130 @@ function evRow(e, showCat) {
   return `<li><button data-ev="${esc(e.id)}"><span class="y">${esc(fmtRange(e.y0, e.y1).replace(' – ', '–'))}</span><span class="nm">${esc(e.name)}</span><span class="rg">${esc(sub)}</span></button></li>`;
 }
 const evRowCat = (e) => evRow(e, true);
+const backBtn = () => `<button class="back" data-back>‹ ${S.themeBack && S.selected?.type !== 'theme' ? 'Zpět: ' + esc(themeInfo(S.themeBack).name) : 'Zpět na přehled'}</button>`;
+// obecný řádek seznamu (vrstvy, mise, milníky)
+const row = (attr, y, n, sub, cls) => `<li${cls ? ` class="${cls}"` : ''}><button ${attr}><span class="y">${esc(y)}</span><span class="nm">${esc(n)}</span>${sub ? `<span class="rg">${esc(sub)}</span>` : ''}</button></li>`;
+const curRow = (y, n) => `<li class="here"><div><span class="y">${esc(y)}</span><span class="nm">${esc(n)}</span><span class="rg">právě vybráno</span></div></li>`;
+
+/* ---------- souvislosti: totéž v jiných dobách ---------- */
+const EPOCHS = [[MIN_Y, 500, 'Starověk'], [500, 1492, 'Středověk'], [1492, 1800, 'Raný novověk'], [1800, 1914, 'Dlouhé 19. století'], [1914, MAX_Y + 1, 'Moderní doba']];
+// z kandidátů (seřazených podle významu) vybere n tak, aby byly rozložené v čase
+function spreadPick(list, n, yOf) {
+  if (!list.length) return [];
+  const ys = list.map(yOf), gap = Math.max(25, (Math.max(...ys) - Math.min(...ys)) / (n * 1.6));
+  const out = [];
+  for (const o of list) { if (out.length >= n) break; if (out.every((p) => Math.abs(yOf(p) - yOf(o)) >= gap)) out.push(o); }
+  for (const o of list) { if (out.length >= n) break; if (!out.includes(o)) out.push(o); }
+  return out.sort((a, b) => yOf(a) - yOf(b));
+}
+function similarEvents(e, n = 6) {
+  const pool = D.events.filter((o) => o !== e && (e.t >= 0 ? o.t === e.t : o.cat === e.cat) && (o.y1 < e.y0 - 40 || o.y0 > e.y1 + 40));
+  const dist = (o) => geoDistance([o.lon, o.lat], [e.lon, e.lat]);
+  const score = (o) => o.sl * (o.region === e.region ? 1.5 : 1) * (dist(o) < 0.25 ? 1.4 : 1);
+  return spreadPick(pool.sort((a, b) => score(b) - score(a)), n, (o) => o.y0);
+}
+// u vrstev: jiné položky téže vrstvy z jiné doby (z každé skupiny jedna), u epidemií i události
+const LAYER_TYPE = { epidemics: 'epidemic', voyages: 'expedition' };
+function itemStart(L, it) { // u skupiny bereme její první výskyt
+  if (!L.groups || !it.g) return it.y;
+  return Math.min(...L.items.filter((x) => x.g === it.g).map((x) => x.y));
+}
+function similarLayer(L, cur, n = 6) {
+  const y0 = cur.y, y1 = cur.e ?? cur.y, far = (y) => y < y0 - 40 || y > y1 + 40;
+  let cands = [];
+  if (L.items && cur.lon != null) {
+    const seen = new Set();
+    for (const it of L.items.slice().sort((a, b) => (b.r || 0) - (a.r || 0))) {
+      if (it === cur || !far(it.y) || (cur.g && it.g === cur.g)) continue;
+      const k = L.groups && it.g ? it.g : it.n;
+      if (seen.has(k)) continue; seen.add(k);
+      cands.push({ y: it.y, html: row(`data-item="${esc(L.key)}|${esc(it.n)}"`, fmtYear(it.y), L.groups?.[it.g]?.name || it.n, L.groups ? it.n : L.name) });
+    }
+  }
+  if (L.lines && cur.path && L.groups) for (const l of L.lines) if (l !== cur && far(l.y)) cands.push({ y: l.y, w: l.g === cur.g ? 2 : 1, html: row(`data-rail="${esc(l.n)}"`, fmtYear(l.y), l.n, L.groups[l.g].name) });
+  if (L.routes) for (const r of L.routes) if (r !== cur && far(r.y)) cands.push({ y: r.y, w: r.vol || 1, html: row(`data-rt="${esc(L.key)}|${esc(r.n)}"`, r.e ? fmtRange(r.y, r.e) : fmtYear(r.y), r.n, r.there || r.who || '') });
+  const ty = LAYER_TYPE[L.key] && D.types ? D.types.findIndex((t) => t[0] === LAYER_TYPE[L.key]) : -1;
+  if (ty >= 0) for (const e of D.events.filter((o) => o.t === ty && far(o.y0)).sort((a, b) => b.sl - a.sl).slice(0, 12)) cands.push({ y: e.y0, w: 0.5, html: evRow(e) });
+  return spreadPick(cands.sort((a, b) => (b.w || 1) - (a.w || 1)), n, (c) => c.y);
+}
+function relBlock(title, rows, foot) {
+  if (!rows.length) return '';
+  return `<details class="rel"${innerWidth <= 600 ? '' : ' open'}><summary>${esc(title)}</summary><ul class="list">${rows.join('')}</ul>${foot || ''}</details>`;
+}
+// řádky seřazené podle roku i s právě vybranou položkou na svém místě
+function withHere(list, y, label) {
+  const out = list.map((c) => ({ y: c.y, html: c.html }));
+  out.push({ y, html: curRow(fmtYear(y), label) });
+  return out.sort((a, b) => a.y - b.y).map((c) => c.html);
+}
+
+// téma napříč dějinami: kategorie událostí, druh události nebo vrstva
+function themeInfo(th) {
+  if (th.kind === 'cat') return { name: CATS[th.id].name, color: CATS[th.id].color };
+  if (th.kind === 'type') {
+    const e = D.events.find((x) => x.t === th.id);
+    return { name: D.types[th.id][1], color: e ? CATS[e.cat].color : 'var(--accent)' };
+  }
+  const ui = LAYER_UI.find((l) => l.id === th.id);
+  return { name: ui.name, color: ui.color };
+}
+// položky tématu: { y, y1, w (význam), html }
+function themeItems(th) {
+  if (th.kind === 'cat' || th.kind === 'type') {
+    return D.events.filter((e) => (th.kind === 'cat' ? e.cat === th.id : e.t === th.id)).map((e) => ({ y: e.y0, y1: e.y1, w: e.sl, html: evRow(e, th.kind === 'type' ? undefined : false) }));
+  }
+  const L = D.layers[th.id], out = [];
+  if (th.id === POP) {
+    for (const y of [-3000, -2000, -1000, -500, 1, 500, 1000, 1200, 1340, 1400, 1500, 1600, 1700, 1800, 1850, 1900, 1927, 1950, 1960, 1974, 1987, 2000, 2011, 2022, 2024]) {
+      const big = L.cities.map((c) => ({ c, v: popAt(c.p, y, false) })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v)[0];
+      out.push({ y, y1: y, w: 1, html: row(`data-year="${y}"`, fmtYear(y), `Svět: ${fmtPop(popAt(L.world, y))}`, big ? `největší město ${big.c.n}` : '') });
+    }
+    return out;
+  }
+  if (th.id === SPACE) {
+    const site = (id) => L.sites.find((x) => x.id === id);
+    for (const m of L.missions) out.push({ y: m.y, y1: m.e ?? m.y, w: 1, html: row(`data-mis="${esc(m.s)}|${esc(m.n)}"`, fmtYear(m.y), m.n, site(m.s)?.n) });
+    return out;
+  }
+  for (const it of L.items || []) out.push({ y: it.y, y1: it.e ?? it.y, w: it.r || 1, html: row(`data-item="${esc(L.key)}|${esc(it.n)}"`, fmtYear(it.y), it.n, L.groups?.[it.g]?.name || '') });
+  for (const l of L.lines || []) out.push({ y: l.y, y1: l.y, w: 400, html: row(`data-rail="${esc(l.n)}"`, fmtYear(l.y), l.n, L.groups[l.g].name) });
+  for (const r of L.routes || []) out.push({ y: r.y, y1: r.e ?? r.y, w: r.vol || 1, html: row(`data-rt="${esc(L.key)}|${esc(r.n)}"`, r.e ? fmtRange(r.y, r.e) : fmtYear(r.y), r.n, r.there || r.who || '') });
+  return out;
+}
+const themeNow = () => (S.selected?.type === 'theme' ? S.selected : S.themeBack || null);
+function openTheme(kind, id) {
+  if (kind === 'layer' && !S.layers.has(id)) { S.layers.add(id); S.seenLayers.add(id); computeEvents(); renderSide(); }
+  if (kind === 'cat' && !S.cats.has(id)) { S.cats.add(id); computeEvents(); renderSide(); }
+  S.themeBack = null;
+  S.selected = { type: 'theme', kind, id: kind === 'type' ? +id : id };
+  renderPanel(); openPanel(); dirty = true;
+  if (innerWidth <= 860) { $('#sideWrap').classList.remove('open'); $('#btnLayers').setAttribute('aria-expanded', 'false'); }
+}
+function themePanel(th) {
+  const info = themeInfo(th), items = themeItems(th);
+  const isEv = th.kind !== 'layer';
+  let h = `${backBtn()}<h2>Napříč dějinami: ${esc(info.name)}</h2>`;
+  h += `<span class="chip" style="background:${info.color}">${isEv ? (th.kind === 'cat' ? 'Kategorie událostí' : 'Druh události') : 'Vrstva'}</span>`;
+  if (items.length) {
+    const ys = items.map((x) => x.y);
+    h += `<p class="lead">${isEv ? `${items.length.toLocaleString('cs-CZ')} událostí` : th.id === POP ? 'Milníky lidstva' : `${items.length} položek`} od ${esc(fmtYear(Math.min(...ys)))} do ${esc(fmtYear(Math.max(...ys)))}. Klepnutím se glóbus přesune do dané doby.</p>`;
+    if (th.id !== POP) h += `<p class="desc">Sloupce nad časovou osou ukazují, kdy ${isEv ? 'se takové události odehrávaly nejčastěji' : 'přibývalo nejvíc položek'}.</p>`;
+    else h += `<p class="desc">Křivka nad časovou osou ukazuje růst počtu lidí na světě.</p>`;
+  }
+  if (th.kind === 'cat' && D.types) {
+    const cnt = new Map();
+    for (const e of D.events) if (e.cat === th.id && e.t >= 0) cnt.set(e.t, (cnt.get(e.t) || 0) + 1);
+    const ts = [...cnt].filter(([, c]) => c >= 3).sort((a, b) => b[1] - a[1]);
+    if (ts.length > 1) h += `<div class="types">${ts.map(([t, c]) => `<button data-theme="type|${t}">${esc(D.types[t][1])} <span>${c}</span></button>`).join('')}</div>`;
+  }
+  for (const [a, b, name] of EPOCHS) {
+    const list = items.filter((x) => x.y >= a && x.y < b);
+    if (!list.length) continue;
+    const pick = th.id === POP ? list : list.slice().sort((p, q) => q.w - p.w).slice(0, isEv ? 6 : 8).sort((p, q) => p.y - q.y);
+    h += `<h3>${esc(name)} <span class="cnt">${th.id === POP ? '' : list.length}</span></h3><ul class="list">${pick.map((x) => x.html).join('')}</ul>`;
+  }
+  return h;
+}
 function renderPanel() {
   const sel = S.selected;
   const [w0, w1] = win();
@@ -999,8 +1156,10 @@ function renderPanel() {
     const pn = popNow();
     if (pn) {
       h += `<h3>Počet obyvatel v roce ${esc(fmtYear(pn.y))}</h3><p class="lead">Na světě žilo asi <b>${esc(fmtPop(pn.world))}</b> lidí.</p>`;
-      const top = pn.regions.slice().sort((a, b) => b.v - a.v).slice(0, 5);
-      h += `<ul class="list">${top.map(({ r, v }) => `<li><button data-pop="r|${esc(r.n)}"><span class="y">${esc(fmtPop(v))}</span><span class="nm">${esc(r.n)}</span><span class="rg">${Math.round((v / pn.world) * 100)} % lidstva</span></button></li>`).join('')}</ul>`;
+      if (PD) {
+        const top = curBorders.map((b) => ({ b, p: polityPop(b) })).filter((x) => x.p).sort((a, b) => b.p.mil - a.p.mil).slice(0, 5);
+        h += `<h3>Nejlidnatější státy (odhad)</h3><ul class="list">${top.map(({ b, p }) => `<li><button data-pol="${curBorders.indexOf(b)}"><span class="y">${esc(fmtPop(p.mil))}</span><span class="nm">${esc(b.cs)}</span><span class="rg">${fmtDens(p.dens)} ob./km²</span></button></li>`).join('')}</ul>`;
+      }
       const tc = pn.cities.slice().sort((a, b) => b.v - a.v).slice(0, 5);
       if (tc.length) h += `<h3>Největší města</h3><ul class="list">${tc.map(({ c, v }) => `<li><button data-pop="c|${esc(c.n)}"><span class="y">${esc(fmtPop(v))}</span><span class="nm">${esc(c.n)}</span></button></li>`).join('')}</ul>`;
     }
@@ -1026,10 +1185,12 @@ function renderPanel() {
     const routes = routesNow();
     if (routes.length) h += `<h3>Cesty a plavby</h3><ul class="list">${routes.map((r, i) => `<li><button data-route="${i}"><span class="y">${esc(fmtYear(r.y))}</span><span class="nm">${esc(r.n)}</span><span class="rg">${esc(r.there || r.who || '')}</span></button></li>`).join('')}</ul>`;
     if (!any) h += `<p class="lead">Pro toto období zatím nemáme žádné události. Zkuste delší období nebo jiné filtry.</p>`;
+  } else if (sel.type === 'theme') {
+    h += themePanel(sel);
   } else if (sel.type === 'event') {
     const e = sel.e, c = CATS[e.cat];
     const ex = D.extracts[e.id];
-    h += `<button class="back" data-back>‹ Zpět na přehled</button>`;
+    h += `${backBtn()}`;
     h += `<h2>${esc(e.name)}</h2><div class="when">${esc(fmtRange(e.y0, e.y1))}${e.fz ? ` <span style="font-weight:400;color:var(--mute)">(datace přibližná, ±${e.fz} let)</span>` : ''}</div>`;
     h += `<span class="chip" style="background:${c.color}">${esc(c.name)}</span>`;
     if (e.glob) h += `<span class="chip" style="background:var(--accent)">Celosvětová událost</span>`;
@@ -1044,27 +1205,34 @@ function renderPanel() {
     if (same.length) h += `<h3>Mezitím jinde ve světě</h3><ul class="list">${same.map(evRow).join('')}</ul>`;
     const near = D.events.filter((o) => o !== e && Math.abs(o.y0 - e.y0) <= 30 && geoDistance([o.lon, o.lat], [e.lon, e.lat]) < 0.08).sort((a, b) => b.sl - a.sl).slice(0, 4);
     if (near.length) h += `<h3>Ve stejné oblasti ±30 let</h3><ul class="list">${near.map(evRow).join('')}</ul>`;
+    // souvislosti: stejný druh události v jiných dobách
+    const sim = similarEvents(e);
+    const tname = e.t >= 0 ? D.types[e.t][1] : c.name;
+    h += relBlock(`Podobné v jiných dobách`, withHere(sim.map((o) => ({ y: o.y0, html: evRow(o) })), e.y0, e.name),
+      `<p class="relfoot">${esc(tname)}: <button class="link" data-theme="${e.t >= 0 ? 'type|' + e.t : 'cat|' + e.cat}">napříč dějinami ›</button></p>`);
   } else if (sel.type === 'cluster') {
-    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${sel.items.length} událostí v této oblasti</h2><ul class="list">${sel.items.sort((a, b) => b.sl - a.sl).slice(0, 40).map(evRow).join('')}</ul>`;
+    h += `${backBtn()}<h2>${sel.items.length} událostí v této oblasti</h2><ul class="list">${sel.items.sort((a, b) => b.sl - a.sl).slice(0, 40).map(evRow).join('')}</ul>`;
   } else if (sel.type === 'route') {
     const r = sel.r;
-    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(r.n)}</h2><div class="when">${esc(r.e ? fmtRange(r.y, r.e) : 'od ' + fmtYear(r.y))}</div>`;
+    h += `${backBtn()}<h2>${esc(r.n)}</h2><div class="when">${esc(r.e ? fmtRange(r.y, r.e) : 'od ' + fmtYear(r.y))}</div>`;
     h += `<span class="chip" style="background:${esc(r.c)}">${esc(r.L.name)}</span>`;
     if (r.who) h += `<p><b>${esc(r.who)}</b></p>`;
     if (r.there) h += `<h3>Směrem šipek putovalo</h3><p>${esc(r.there)}</p>`;
     if (r.back) h += `<h3>Zpět putovalo</h3><p>${esc(r.back)}</p>`;
     if (r.t) h += `<p class="extract">${esc(r.t)}</p>`;
     h += `<p class="desc">Zdroj: ${esc(r.L.source)}</p>`;
+    h += relBlock('V jiných dobách', withHere(similarLayer(r.L, r), r.y, r.n), `<p class="relfoot">${esc(r.L.name)}: <button class="link" data-theme="layer|${esc(r.L.key)}">napříč dějinami ›</button></p>`);
   } else if (sel.type === 'item') {
     const { it, L } = sel, g = L.groups[it.g];
-    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(it.n)}</h2><div class="when">${esc(it.e != null ? fmtRange(it.y, it.e) : 'od ' + fmtYear(it.y))}</div>`;
+    h += `${backBtn()}<h2>${esc(it.n)}</h2><div class="when">${esc(it.e != null ? fmtRange(it.y, it.e) : 'od ' + fmtYear(it.y))}</div>`;
     h += `<span class="chip" style="background:${esc(g.color)}">${esc(L.name)}: ${esc(g.name)}</span>`;
     if (it.t) h += `<p class="extract">${esc(it.t)}</p>`;
     h += `<p class="desc">Barevná skvrna ukazuje přibližnou oblast (poloměr asi ${it.r} km), ne přesnou hranici. Zdroj: ${esc(L.source)}</p>`;
+    h += relBlock('V jiných dobách', withHere(similarLayer(L, it), it.y, g.name), `<p class="relfoot">${esc(L.name)}: <button class="link" data-theme="layer|${esc(L.key)}">napříč dějinami ›</button></p>`);
   } else if (sel.type === 'space') {
     const L = D.layers[SPACE], site = sel.site;
     const all = L.missions.filter((m) => m.s === site.id && m.y <= w1);
-    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(site.n)}</h2>`;
+    h += `${backBtn()}<h2>${esc(site.n)}</h2>`;
     h += `<span class="chip" style="background:${SPACE_COL}">Kosmodrom</span><p class="desc">${esc(site.t)}</p>`;
     h += `<h3>Mise do roku ${esc(fmtYear(w1))}</h3>`;
     if (!all.length) h += `<p class="lead">Z tohoto místa zatím nic neodstartovalo.</p>`;
@@ -1074,33 +1242,68 @@ function renderPanel() {
       return `<li${cur ? ' class="cur"' : ''}><span class="y">${esc(m.e ? fmtRange(m.y, m.e) : fmtYear(m.y))}</span><div><b>${esc(m.n)}</b><p>${esc(m.t)}</p>${link ? `<a href="${link}" target="_blank" rel="noopener">${m.cs ? 'Wikipedie' : 'Wikipedie (anglicky)'}</a>` : ''}</div></li>`;
     }).join('')}</ul>`;
     h += `<p class="desc">Puntík označuje místo startu. Zdroj: ${esc(L.source)}</p>`;
+    const firsts = L.sites.filter((x) => x !== site).map((x) => L.missions.find((m) => m.s === x.id)).filter(Boolean);
+    h += relBlock('První starty z jiných kosmodromů', firsts.map((m) => row(`data-mis="${esc(m.s)}|${esc(m.n)}"`, fmtYear(m.y), m.n, L.sites.find((x) => x.id === m.s).n)),
+      `<p class="relfoot">Kosmonautika: <button class="link" data-theme="layer|space">napříč dějinami ›</button></p>`);
   } else if (sel.type === 'rail') {
     const l = sel.l, L = D.layers.railways, g = L.groups[l.g];
     const km = Math.round((geoLength({ type: 'LineString', coordinates: l.path }) * R_EARTH) / 10) * 10;
-    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(l.n)}</h2><div class="when">otevřeno ${esc(fmtYear(l.y))}</div>`;
+    h += `${backBtn()}<h2>${esc(l.n)}</h2><div class="when">otevřeno ${esc(fmtYear(l.y))}</div>`;
     h += `<span class="chip" style="background:${esc(g.color)}">Železnice: ${esc(g.name)}</span>`;
     if (l.t) h += `<p class="extract">${esc(l.t)}</p>`;
     h += `<p>Délka zakreslené trasy asi <b>${km.toLocaleString('cs-CZ')} km</b>.</p>`;
     h += `<p class="desc">Trasa je zakreslená zjednodušeně přes hlavní města a uzly, rok je otevření celé trati (dílčí úseky často jezdily dřív). Zdroj: ${esc(L.source)}</p>`;
+    h += relBlock('V jiných dobách', withHere(similarLayer(L, l), l.y, l.n), `<p class="relfoot">${esc(L.name)}: <button class="link" data-theme="layer|railways">napříč dějinami ›</button></p>`);
   } else if (sel.type === 'pop') {
     const o = sel.x, L = D.layers[POP], k = sel.city ? 1 / 1000 : 1;
     const v = popAt(o.p, S.year, !sel.city);
-    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(o.n)}</h2>`;
+    h += `${backBtn()}<h2>${esc(o.n)}</h2>`;
     h += `<span class="chip" style="background:${sel.city ? CITY_COL : POP_COL}">${sel.city ? 'Město' : 'Oblast'}: počet obyvatel</span>`;
+    if (sel.city) {
+      const rk = popNow()?.cities.slice().sort((a, b) => b.v - a.v).findIndex((x) => x.c === o);
+      if (rk >= 0 && rk < 20) h += `<p class="desc">${rk === 0 ? '<b>Největší město světa</b>' : `<b>${rk + 1}.</b> největší město světa`} v roce ${esc(fmtYear(S.year))} (mezi sledovanými městy).</p>`;
+    }
     h += v != null && v > 0 ? `<p>V roce ${esc(fmtYear(S.year))} asi <b>${esc(fmtPop(v * k))}</b> obyvatel${sel.city ? '' : ` (${(v / popAt(L.world, S.year) * 100).toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} % světa)`}.</p>` : `<p>V roce ${esc(fmtYear(S.year))} město neexistovalo nebo bylo opuštěné.</p>`;
     if (o.t) h += `<p class="extract">${esc(o.t)}</p>`;
     const mx = Math.max(...o.p.map((q) => q[1]));
     h += `<h3>Vývoj</h3><table class="poptab">${o.p.map(([y, q]) => `<tr${Math.abs(y - S.year) < 1 ? ' class="cur"' : ''}><td>${esc(fmtYear(y))}</td><td><i style="width:${(q / mx) * 100}%;background:${sel.city ? CITY_COL : POP_COL}"></i></td><td>${q > 0 ? esc(fmtPop(q * k)) : '–'}</td></tr>`).join('')}</table>`;
     h += `<p class="desc">Údaje před rokem 1800 jsou hrubé odhady historiků a demografů; mezi uvedenými roky se hodnota dopočítává. ${sel.city ? 'U měst jde o obyvatele celé aglomerace.' : 'Oblasti odpovídají dnešním státům.'} Zdroj: ${esc(L.source)}</p>`;
+    if (sel.city) {
+      const rows = [];
+      for (const y of [-2500, -1500, -500, 1, 500, 900, 1200, 1500, 1700, 1825, 1900, 1950, 2024]) {
+        const big = L.cities.map((c) => ({ c, v: popAt(c.p, y, false) })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v)[0];
+        if (big && !(rows.length && rows[rows.length - 1].c === big.c)) rows.push({ y, c: big.c, v: big.v });
+      }
+      h += relBlock('Největší město světa v jiných dobách', rows.map((r) => row(`data-pop="c|${esc(r.c.n)}|${r.y}"`, fmtYear(r.y), r.c.n, fmtPop(r.v / 1000), r.c === o ? 'mine' : '')),
+        `<p class="relfoot">Počet obyvatel: <button class="link" data-theme="layer|population">napříč dějinami ›</button></p>`);
+    }
   } else if (sel.type === 'polity') {
     const b = sel.b;
-    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(b.cs)}</h2>`;
+    h += `${backBtn()}<h2>${esc(b.cs)}</h2>`;
     if (b.cs !== b.name) h += `<p class="desc">${esc(b.name)}</p>`;
     if (b.rulerCs) h += `<p>Pod nadvládou: <b>${esc(b.rulerCs)}</b></p>`;
     if (typeof curBorderYear === 'string') {
       const yy = +curBorderYear.slice(2);
       h += `<p class="desc">Hranice ${yy >= CS_TO ? 'ke konci roku ' + CS_TO : 'k 1. červenci ' + yy} podle datové sady CShapes 2.0${b.prec < 3 ? ' (hranice tehdy nebyla přesně vymezená)' : ''}.</p>`;
     } else h += `<p class="desc">Hranice podle přibližné mapy pro rok ${esc(fmtYear(curBorderYear))}. Přesnost hranic: ${['', 'přibližná', 'středně přesná', 'přesná (mezinárodně uznaná)'][b.prec] || 'přibližná'}.</p>`;
+    const pp = S.layers.has(POP) && PD ? polityPop(b) : null;
+    if (pp) {
+      const all = curBorders.map((x) => polityPop(x)?.mil || 0).sort((a, c) => c - a);
+      const rank = all.indexOf(pp.mil) + 1;
+      h += `<h3>Obyvatelstvo v roce ${esc(fmtYear(S.year))} (odhad)</h3>`;
+      h += `<p class="popfact"><span><b>${esc(fmtPop(pp.mil))}</b> obyvatel</span><span><i style="background:${densColor(pp.dens)}"></i><b>${fmtDens(pp.dens)}</b> ob./km²</span><span>rozloha ${Math.round(pp.km2 / 1000).toLocaleString('cs-CZ')} tis. km²</span><span><b>${rank}.</b> nejlidnatější na mapě</span></p>`;
+      // vývoj odhadu pro totéž území v době, kdy hranice platily
+      let a0, a1;
+      if (b.pk === 'cshapes') { a0 = Math.max(CS_FROM, Math.floor(b.s)); a1 = Math.min(MAX_Y, Math.ceil(b.e)); }
+      else { const i = D.borderYears.indexOf(curBorderYear); a0 = curBorderYear; a1 = Math.min(D.borderYears[i + 1] ?? MAX_Y, CS_FROM); }
+      if (a1 - a0 >= 4) {
+        const n = Math.min(8, Math.max(3, Math.round((a1 - a0) / 10)));
+        const ys = [...new Set([...Array(n)].map((_, i) => Math.round(a0 + ((a1 - a0) * i) / (n - 1))).concat(S.year >= a0 && S.year <= a1 ? [S.year] : []))].sort((x, z) => x - z);
+        const vs = ys.map((y) => polityPop(Object.assign({}, b, { _py: null }), y).mil), mx = Math.max(...vs);
+        h += `<table class="poptab">${ys.map((y, i) => `<tr${y === S.year ? ' class="cur"' : ''}><td>${esc(fmtYear(y))}</td><td><i style="width:${(vs[i] / mx) * 100}%;background:${POP_COL}"></i></td><td>${esc(fmtPop(vs[i]))}</td></tr>`).join('')}</table>`;
+      }
+      h += `<p class="desc">Odhad: počty obyvatel dnešních zemí (Gapminder) rozpočítané podle plochy na toto historické území${S.year < 1800 ? '; před rokem 1800 dopočteno z regionálních odhadů historiků, takže jde jen o hrubý řád' : ''}. Skutečné rozložení obyvatel uvnitř země se mohlo lišit.</p>`;
+    }
     const inside = D.events.filter((o) => S.cats.has(o.cat) && o.y0 <= w1 && o.y1 >= w0 && geoContains(b.f, [o.lon, o.lat])).sort((a, c) => c.sl - a.sl).slice(0, 8);
     if (inside.length) h += `<h3>Události na tomto území v letech ${esc(fmtRange(w0, w1))}</h3><ul class="list">${inside.map(evRow).join('')}</ul>`;
   }
@@ -1108,12 +1311,74 @@ function renderPanel() {
   // sbalený panel na telefonu ukazuje aspoň nadpis
   $('#panelToggle').dataset.label = panelBody.querySelector('h2')?.textContent || 'Podrobnosti';
   panelBody.scrollTop = 0;
+  drawTimeline();
+}
+/* ---------- nad časovou osou: křivka lidstva nebo četnost tématu ---------- */
+const tlC = $('#tl');
+function drawTimeline() {
+  const w = tlC.clientWidth, h = tlC.clientHeight;
+  if (!w || !D.events) return;
+  if (tlC.width !== Math.round(w * DPR) || tlC.height !== Math.round(h * DPR)) { tlC.width = Math.round(w * DPR); tlC.height = Math.round(h * DPR); }
+  const x = tlC.getContext('2d');
+  x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, w, h);
+  const pad = 9, X = (p) => pad + p * (w - 2 * pad), base = h - 1;
+  const th = themeNow(), dark = isDark();
+  if (th && !(th.kind === 'layer' && th.id === POP)) {
+    const info = themeInfo(th), items = themeItems(th);
+    const nb = Math.max(20, Math.round((w - 2 * pad) / 5)), bins = new Array(nb).fill(0);
+    for (const it of items) bins[Math.min(nb - 1, Math.max(0, Math.floor(yearToPos(Math.max(MIN_Y, Math.min(MAX_Y, it.y))) * nb)))]++;
+    const mx = Math.max(...bins);
+    const col = info.color.startsWith('#') ? info.color : '#3b6fd6';
+    x.fillStyle = hexA(col, dark ? 0.8 : 0.65);
+    bins.forEach((c, i) => { if (!c) return; const bh = Math.max(2, Math.sqrt(c / mx) * (h - 3)); x.fillRect(X(i / nb) + 0.5, base - bh, Math.max(1, (w - 2 * pad) / nb - 1), bh); });
+    tlC.classList.add('on'); tlC.title = '';
+    return;
+  }
+  const L = D.layers[POP];
+  if (!S.layers.has(POP) || !L) { tlC.classList.remove('on'); return; }
+  const mx = 8300, pts = [];
+  for (let px = 0; px <= w - 2 * pad; px += 2) { const p = px / (w - 2 * pad); pts.push([X(p), base - (popAt(L.world, posToYear(p)) / mx) * (h - 4)]); }
+  x.beginPath(); x.moveTo(X(0), base); for (const [a, b] of pts) x.lineTo(a, b); x.lineTo(X(1), base); x.closePath();
+  x.fillStyle = hexA(POP_COL, dark ? 0.32 : 0.2); x.fill();
+  x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b)));
+  x.strokeStyle = POP_COL; x.lineWidth = 1.5; x.stroke();
+  const v = popAt(L.world, S.year), cx = X(yearToPos(S.year)), cy = base - (v / mx) * (h - 4);
+  x.beginPath(); x.arc(cx, cy, 3.5, 0, 2 * Math.PI); x.fillStyle = POP_COL; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 1.5; x.stroke();
+  tlC.classList.add('on');
 }
 const byId = new Map();
-panelBody.addEventListener('click', (ev) => {
+// posune čas, jen když položka leží mimo zobrazené období
+async function jumpTo(y0, y1) {
+  const [w0, w1] = win();
+  if (y1 < w0 || y0 > w1) await setYear(Math.round((y0 + y1) / 2));
+}
+panelBody.addEventListener('click', async (ev) => {
   const b = ev.target.closest('button');
   if (!b) return;
-  if (b.dataset.back != null) { S.selected = null; renderPanel(); dirty = true; return; }
+  if (b.dataset.back != null) {
+    if (S.themeBack && S.selected?.type !== 'theme') S.selected = S.themeBack;
+    else { S.selected = null; S.themeBack = null; }
+    renderPanel(); dirty = true; return;
+  }
+  if (b.dataset.theme) { const [k, id] = b.dataset.theme.split('|'); openTheme(k, id); return; }
+  // z přehledu tématu si pamatujeme cestu zpět
+  if (S.selected?.type === 'theme') S.themeBack = S.selected;
+  if (b.dataset.year) { await setYear(+b.dataset.year); return; }
+  if (b.dataset.mis) {
+    const [sid, n] = b.dataset.mis.split('|'), L = D.layers[SPACE];
+    const m = L.missions.find((x) => x.s === sid && x.n === n), site = L.sites.find((x) => x.id === sid);
+    if (m && site) { S.layers.add(SPACE); S.seenLayers.add(SPACE); await setYear(m.y); S.selected = { type: 'space', site }; renderSide(); renderPanel(); openPanel(); flyTo(site.lon, site.lat, Math.max(S.zoom, 1.8)); dirty = true; }
+    return;
+  }
+  if (b.dataset.rt) {
+    const [lid, n] = b.dataset.rt.split('|'), L = D.layers[lid], r = L?.routes.find((x) => x.n === n);
+    if (r) {
+      S.layers.add(lid); S.seenLayers.add(lid);
+      await jumpTo(r.y, r.e ?? r.y); r.L = L;
+      S.selected = { type: 'route', r }; renderSide(); renderPanel(); const m = r.path[Math.floor(r.path.length / 2)]; flyTo(m[0], m[1], Math.min(S.zoom, 1.6)); dirty = true;
+    }
+    return;
+  }
   if (b.dataset.ev) {
     const e = byId.get(b.dataset.ev);
     if (e) { ensureVisible(e); selectEvent(e, true); }
@@ -1121,7 +1386,11 @@ panelBody.addEventListener('click', (ev) => {
   if (b.dataset.item) {
     const [lid, n] = b.dataset.item.split('|');
     const L = D.layers[lid], it = L?.items.find((x) => x.n === n);
-    if (it) { S.selected = { type: 'item', it, L }; renderPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.8)); }
+    if (it) {
+      if (!S.layers.has(lid)) { S.layers.add(lid); S.seenLayers.add(lid); renderSide(); }
+      await jumpTo(it.y, it.e ?? it.y);
+      S.selected = { type: 'item', it, L }; renderPanel(); openPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.8)); dirty = true;
+    }
   }
   if (b.dataset.space) {
     const site = D.layers[SPACE].sites.find((x) => x.id === b.dataset.space);
@@ -1129,11 +1398,20 @@ panelBody.addEventListener('click', (ev) => {
   }
   if (b.dataset.rail) {
     const l = D.layers.railways.lines.find((x) => x.n === b.dataset.rail);
-    if (l) { S.selected = { type: 'rail', l }; renderPanel(); const m = l.path[Math.floor(l.path.length / 2)]; flyTo(m[0], m[1], Math.max(S.zoom, 1.6)); dirty = true; }
+    if (l) {
+      if (!S.layers.has('railways')) { S.layers.add('railways'); S.seenLayers.add('railways'); renderSide(); }
+      if (l.y > win()[1]) await setYear(l.y);
+      S.selected = { type: 'rail', l }; renderPanel(); openPanel(); const m = l.path[Math.floor(l.path.length / 2)]; flyTo(m[0], m[1], Math.max(S.zoom, 1.6)); dirty = true;
+    }
+  }
+  if (b.dataset.pol) {
+    const pb = curBorders[+b.dataset.pol];
+    if (pb) { S.selected = { type: 'polity', b: pb }; renderPanel(); flyTo(pb.c[0], pb.c[1], Math.max(S.zoom, 1.3)); dirty = true; }
   }
   if (b.dataset.pop) {
-    const [k, n] = b.dataset.pop.split('|');
+    const [k, n, yy] = b.dataset.pop.split('|');
     const L = D.layers[POP], o = (k === 'c' ? L.cities : L.regions).find((x) => x.n === n);
+    if (o && yy) await setYear(+yy);
     if (o) { S.selected = { type: 'pop', x: o, city: k === 'c' }; renderPanel(); flyTo(o.lon, o.lat, Math.max(S.zoom, k === 'c' ? 2.5 : 1.4)); dirty = true; }
   }
   if (b.dataset.route) {
@@ -1188,7 +1466,12 @@ function layerRow(l) {
   let h = `<label class="opt"><input type="checkbox" data-layer="${l.id}" ${S.layers.has(l.id) ? 'checked' : ''}><span class="dot" style="background:${l.color}"></span>${esc(l.name)}${isNew ? '<span class="new">nové</span>' : ''}</label>`;
   if (L && S.layers.has(l.id)) {
     h += `<div class="legend"><p>${esc(L.desc)}</p>`;
-    if (l.id === POP) h += `<span><i style="background:${POP_COL}"></i>Oblasti (plocha kruhu = počet lidí)</span><span><i style="background:${CITY_COL}"></i>Velká města</span>`;
+    if (l.id === POP) {
+      h += `<div class="densbar" role="img" aria-label="Barevná stupnice hustoty zalidnění od 1 do 800 obyvatel na km²"><i style="background:linear-gradient(90deg,${DENS.map(([, c]) => c).join(',')})"></i><span>1</span><span>8</span><span>50</span><span>300+</span></div>`;
+      h += `<span class="dlab">obyvatel na km² (odhad)</span><span><i style="background:${CITY_COL}"></i>Velká města (velikost = počet obyvatel)</span>`;
+      if (!PD) h += `<span class="dlab">Načítám odhady pro státy…</span>`;
+    }
+    if (l.id !== 'borders') h += `<button class="thm-link" data-theme="layer|${l.id}">${esc(l.name)} napříč dějinami ›</button>`;
     if (L.groups) {
       const used = new Set(layerItems(L).map((i) => i.g));
       if (l.id === 'railways') for (const x of railsNow()) used.add(x.g);
@@ -1207,11 +1490,12 @@ function renderSide() {
     let body = '';
     if (g.cats) {
       body = Object.entries(CATS).filter(([k]) => D.events.some((e) => e.cat === k)).map(([k, c]) =>
-        `<label class="opt"><input type="checkbox" data-cat="${k}" ${S.cats.has(k) ? 'checked' : ''}><span class="dot" style="background:${c.color}"></span>${esc(c.name)}<span class="cnt">${cnt[k] || 0}</span></label>`).join('');
+        `<div class="optrow"><label class="opt"><input type="checkbox" data-cat="${k}" ${S.cats.has(k) ? 'checked' : ''}><span class="dot" style="background:${c.color}"></span>${esc(c.name)}<span class="cnt">${cnt[k] || 0}</span></label><button class="thm" data-theme="cat|${k}" title="${esc(c.name)} napříč dějinami" aria-label="${esc(c.name)} napříč dějinami">⇄</button></div>`).join('');
     } else {
       body = g.layers.map((id) => layerRow(LAYER_UI.find((l) => l.id === id))).join('');
     }
     if (!body) continue;
+    if (g.cats) body = `<p class="thmhint">⇄ = vybraná kategorie napříč dějinami</p>` + body;
     h += `<details class="grp" data-grp="${g.id}" ${S.closed.has(g.id) ? '' : 'open'}><summary>${esc(g.name)}</summary>${body}</details>`;
   }
   $('#groups').innerHTML = h;
@@ -1229,6 +1513,12 @@ $('#side').addEventListener('change', (ev) => {
   }
   if (t.dataset.cat) t.checked ? S.cats.add(t.dataset.cat) : S.cats.delete(t.dataset.cat);
   computeEvents(); renderSide(); renderPanel(); dirty = true; save();
+});
+$('#side').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-theme]');
+  if (!b) return;
+  ev.preventDefault();
+  const [k, id] = b.dataset.theme.split('|'); openTheme(k, id);
 });
 $('#btnLayers').addEventListener('click', () => {
   const s = $('#sideWrap'); s.classList.toggle('open');
@@ -1261,7 +1551,8 @@ async function setYear(y, fromSlider) {
     curBorders = feats; curBorderYear = by;
   }
   computeEvents();
-  if (S.selected && S.selected.type !== 'event' && S.selected.type !== 'space') S.selected = null; // u kosmodromu se seznam misí jen aktualizuje
+  if (S.selected && !['event', 'space', 'theme'].includes(S.selected.type)) S.selected = null; // u kosmodromu se seznam misí jen aktualizuje, přehled tématu zůstává
+  if (!S.selected) S.themeBack = null;
   renderSide(); renderPanel();
   dirty = true;
   writeHash();
@@ -1513,9 +1804,10 @@ async function init() {
   D.names = names;
   D.borderYears = manifest.borders;
   const evs = await getJSON('data/events.json', (n) => { pct.textContent = `${(n / 1048576).toFixed(1)} MB`; });
-  D.events = evs.map((a) => ({ id: a[0], cat: a[1], name: a[2], y0: a[3], y1: a[4], fz: a[5], lon: a[6], lat: a[7], spread: a[8], sl: a[9], desc: a[10], cs: a[11], en: a[12], glob: a[13], region: region(a[6], a[7]) }));
+  D.events = evs.map((a) => ({ id: a[0], cat: a[1], name: a[2], y0: a[3], y1: a[4], fz: a[5], lon: a[6], lat: a[7], spread: a[8], sl: a[9], desc: a[10], cs: a[11], en: a[12], glob: a[13], t: a[14] ?? -1, region: region(a[6], a[7]) }));
   for (const e of D.events) byId.set(e.id, e);
-  const ls = await Promise.all(LAYER_FILES.map((f) => getJSON(`data/layers/${f}.json`)));
+  const [ls, types] = await Promise.all([Promise.all(LAYER_FILES.map((f) => getJSON(`data/layers/${f}.json`))), getJSON('data/types.json').catch(() => null)]);
+  D.types = types;
   LAYER_FILES.forEach((f, i) => { D.layers[f] = ls[i]; ls[i].key = f; });
   buildSearch();
   const y0 = readHash();
