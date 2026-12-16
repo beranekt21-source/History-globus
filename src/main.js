@@ -17,7 +17,9 @@ const CATS = {
 const DIFF = ['languages', 'religions', 'writing', 'printing', 'currency', 'crops', 'epidemics', 'railways', 'electricity'];
 const ROUTES = ['trade', 'voyages'];
 const POP = 'population';
-const LAYER_FILES = [...ROUTES, ...DIFF, POP];
+const SPACE = 'space';
+const LAYER_FILES = [...ROUTES, ...DIFF, POP, SPACE];
+const SPACE_COL = '#5b2c83';
 const ERAS = [
   ['Rané civilizace', -2500, 500], ['Doba bronzová', -1500, 500], ['Klasická antika', -300, 250],
   ['Římské císařství', 100, 250], ['Raný středověk', 700, 250], ['Vrcholný středověk', 1150, 250],
@@ -313,6 +315,21 @@ function railsNow() {
   return L.lines.filter((l) => l.y <= w1);
 }
 let railHits = [];
+// kosmonautika: kosmodromy, které už v daném období existují, a mise z období
+function spaceNow() {
+  const L = D.layers[SPACE];
+  if (!L || !S.layers.has(SPACE)) return [];
+  const [w0, w1] = win();
+  const out = [];
+  for (const site of L.sites) {
+    const all = L.missions.filter((m) => m.s === site.id && m.y <= w1);
+    if (!all.length) continue;
+    const cur = all.filter((m) => m.y >= w0 || (m.e != null && m.e >= w0));
+    out.push({ site, all, cur });
+  }
+  return out;
+}
+let spaceHits = [];
 function globalNow() {
   const [w0, w1] = win();
   const out = D.events.filter((e) => e.glob && e.y0 <= w1 && e.y1 >= w0).map((e) => ({ name: e.name, ev: e }));
@@ -714,6 +731,50 @@ function drawOver(t) {
     }
     ctx.globalAlpha = 1;
   }
+  // kosmonautika: puntík na kosmodromu, vedle něj mise nejbližší zvolenému roku
+  // (kreslí se nad bublinami; texty mají přednost před popisky států)
+  spaceHits = [];
+  for (const { site, cur } of spaceNow()) {
+    if (!visible(site.lon, site.lat)) continue;
+    const [x, y] = proj([site.lon, site.lat]);
+    const sel = S.selected?.type === 'space' && S.selected.site === site;
+    const r = cur.length ? 7 : 5;
+    if (cur.length) { ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 2 * Math.PI); ctx.fillStyle = hexA(SPACE_COL, 0.3); ctx.fill(); }
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.fillStyle = SPACE_COL; ctx.fill();
+    ctx.lineWidth = sel ? 3 : 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+    spaceHits.push({ x, y, r: r + 4, site });
+    const near = cur.slice().sort((a, b) => Math.abs(a.y - S.year) - Math.abs(b.y - S.year) || a.y - b.y);
+    const shown = near.slice(0, S.zoom > 1.8 ? 2 : 1);
+    const lines = shown.length ? shown.map((m) => [`${fmtYear(m.y)}  ${m.n}`, true]) : S.zoom > 1.6 ? [[site.n, false]] : [];
+    if (cur.length > shown.length) lines.push([`+ další mise (${cur.length - shown.length})`, false]);
+    ctx.textBaseline = 'middle';
+    const fonts = lines.map(([, main], i) => (main && i === 0 ? '600 12.5px Inter, sans-serif' : '500 11.5px Inter, sans-serif'));
+    // dlouhé názvy zkrátit, ať se vejdou na displej
+    const maxW = Math.min(320, W * 0.62);
+    lines.forEach((ln, i) => {
+      ctx.font = fonts[i];
+      if (ctx.measureText(ln[0]).width > maxW) { let t = ln[0]; while (t.length > 8 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1); ln[0] = t.trimEnd() + '…'; }
+    });
+    const ws = lines.map(([t], i) => { ctx.font = fonts[i]; return ctx.measureText(t).width; });
+    const tw = Math.max(0, ...ws), h = lines.length * 15, top = y - h / 2;
+    // napravo od puntíku, a když se nevejde, nalevo
+    const right = x + r + 6 + tw + 3 <= W - 3;
+    const lx = right ? x + r + 6 : x - r - 6;
+    const box = right ? [lx - 2, top - 2, lx + tw + 3, top + h + 2] : [lx - tw - 3, top - 2, lx + 2, top + h + 2];
+    // překryv jen s jinými popisky z popředí (ne s názvy států v podkladu)
+    if (!lines.length || box[0] < 3 || box[2] > W - 3 || box[1] < (MOB ? MOB.top : 3) || labelBoxes.some((o) => !o.base && box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue;
+    labelBoxes.push(box);
+    ctx.textAlign = right ? 'left' : 'right';
+    lines.forEach(([txt, main], i) => {
+      const ly = top + 7.5 + i * 15;
+      ctx.font = fonts[i];
+      ctx.lineWidth = 3.5; ctx.strokeStyle = dark ? 'rgba(4,7,12,.9)' : 'rgba(255,255,255,.94)'; ctx.strokeText(txt, lx, ly);
+      ctx.fillStyle = main ? (dark ? '#e3d4ff' : SPACE_COL) : dark ? '#ccc' : '#444'; ctx.fillText(txt, lx, ly);
+    });
+    ctx.textAlign = 'left';
+  }
+
   // popisky nejvýznamnějších bublin
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   let shown = 0;
@@ -864,6 +925,7 @@ const clampZoom = (z) => Math.max(0.6, Math.min(40, z));
 
 function pick(x, y) {
   const pad = TOUCH ? 12 : 4;
+  for (const h of spaceHits) if (Math.hypot(h.x - x, h.y - y) <= h.r + (TOUCH ? 8 : 0)) return { kind: 'space', site: h.site };
   let mk = null, md = Infinity;
   for (const m of markers) { const d = Math.hypot(m.x - x, m.y - y) - m.r; if (d <= pad && d < md) { md = d; mk = m; } }
   if (mk) return { kind: 'marker', m: mk };
@@ -903,6 +965,7 @@ function click(x, y) {
     }
   } else if (h.kind === 'route') { S.selected = { type: 'route', r: h.r }; renderPanel(); }
   else if (h.kind === 'item') { S.selected = { type: 'item', it: h.h.it, L: h.h.L }; renderPanel(); }
+  else if (h.kind === 'space') { S.selected = { type: 'space', site: h.site }; renderPanel(); openPanel(); dirty = true; }
   else if (h.kind === 'rail') { S.selected = { type: 'rail', l: h.l }; renderPanel(); dirty = true; }
   else if (h.kind === 'pop') { S.selected = { type: 'pop', x: h.h.o, city: !!h.h.city }; renderPanel(); dirty = true; }
   else if (h.kind === 'polity') { S.selected = { type: 'polity', b: h.b }; renderPanel(); }
@@ -955,9 +1018,10 @@ function renderPanel() {
       for (const it of L.items) if (it.y >= w0 && it.y <= w1) fresh.push({ it, L });
       if (L.lines) for (const it of L.lines) if (it.y >= w0 && it.y <= w1) fresh.push({ it, L, rail: true });
     }
+    for (const { site, cur } of spaceNow()) for (const m of cur) if (m.y >= w0) fresh.push({ it: m, L: D.layers[SPACE], site });
     if (fresh.length) {
       fresh.sort((a, b) => a.it.y - b.it.y);
-      h += `<h3>Nové v tomto období</h3><ul class="list">${fresh.slice(0, 12).map(({ it, L, rail }) => `<li><button ${rail ? `data-rail="${esc(it.n)}"` : `data-item="${esc(L.key)}|${esc(it.n)}"`}><span class="y">${esc(fmtYear(it.y))}</span><span class="nm">${esc(it.n)}</span><span class="rg">${esc(L.name)}</span></button></li>`).join('')}</ul>`;
+      h += `<h3>Nové v tomto období</h3><ul class="list">${fresh.slice(0, 12).map(({ it, L, rail, site }) => `<li><button ${site ? `data-space="${esc(site.id)}"` : rail ? `data-rail="${esc(it.n)}"` : `data-item="${esc(L.key)}|${esc(it.n)}"`}><span class="y">${esc(fmtYear(it.y))}</span><span class="nm">${esc(it.n)}</span><span class="rg">${esc(L.name)}</span></button></li>`).join('')}</ul>`;
     }
     const routes = routesNow();
     if (routes.length) h += `<h3>Cesty a plavby</h3><ul class="list">${routes.map((r, i) => `<li><button data-route="${i}"><span class="y">${esc(fmtYear(r.y))}</span><span class="nm">${esc(r.n)}</span><span class="rg">${esc(r.there || r.who || '')}</span></button></li>`).join('')}</ul>`;
@@ -997,6 +1061,19 @@ function renderPanel() {
     h += `<span class="chip" style="background:${esc(g.color)}">${esc(L.name)}: ${esc(g.name)}</span>`;
     if (it.t) h += `<p class="extract">${esc(it.t)}</p>`;
     h += `<p class="desc">Barevná skvrna ukazuje přibližnou oblast (poloměr asi ${it.r} km), ne přesnou hranici. Zdroj: ${esc(L.source)}</p>`;
+  } else if (sel.type === 'space') {
+    const L = D.layers[SPACE], site = sel.site;
+    const all = L.missions.filter((m) => m.s === site.id && m.y <= w1);
+    h += `<button class="back" data-back>‹ Zpět na přehled</button><h2>${esc(site.n)}</h2>`;
+    h += `<span class="chip" style="background:${SPACE_COL}">Kosmodrom</span><p class="desc">${esc(site.t)}</p>`;
+    h += `<h3>Mise do roku ${esc(fmtYear(w1))}</h3>`;
+    if (!all.length) h += `<p class="lead">Z tohoto místa zatím nic neodstartovalo.</p>`;
+    h += `<ul class="missions">${all.slice().reverse().map((m) => {
+      const cur = m.y >= w0 || (m.e != null && m.e >= w0);
+      const link = m.cs ? `https://cs.wikipedia.org/wiki/${encodeURIComponent(m.cs.replace(/ /g, '_'))}` : m.en ? `https://en.wikipedia.org/wiki/${encodeURIComponent(m.en.replace(/ /g, '_'))}` : '';
+      return `<li${cur ? ' class="cur"' : ''}><span class="y">${esc(m.e ? fmtRange(m.y, m.e) : fmtYear(m.y))}</span><div><b>${esc(m.n)}</b><p>${esc(m.t)}</p>${link ? `<a href="${link}" target="_blank" rel="noopener">${m.cs ? 'Wikipedie' : 'Wikipedie (anglicky)'}</a>` : ''}</div></li>`;
+    }).join('')}</ul>`;
+    h += `<p class="desc">Puntík označuje místo startu. Zdroj: ${esc(L.source)}</p>`;
   } else if (sel.type === 'rail') {
     const l = sel.l, L = D.layers.railways, g = L.groups[l.g];
     const km = Math.round((geoLength({ type: 'LineString', coordinates: l.path }) * R_EARTH) / 10) * 10;
@@ -1046,6 +1123,10 @@ panelBody.addEventListener('click', (ev) => {
     const L = D.layers[lid], it = L?.items.find((x) => x.n === n);
     if (it) { S.selected = { type: 'item', it, L }; renderPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.8)); }
   }
+  if (b.dataset.space) {
+    const site = D.layers[SPACE].sites.find((x) => x.id === b.dataset.space);
+    if (site) { S.selected = { type: 'space', site }; renderPanel(); flyTo(site.lon, site.lat, Math.max(S.zoom, 1.8)); dirty = true; }
+  }
   if (b.dataset.rail) {
     const l = D.layers.railways.lines.find((x) => x.n === b.dataset.rail);
     if (l) { S.selected = { type: 'rail', l }; renderPanel(); const m = l.path[Math.floor(l.path.length / 2)]; flyTo(m[0], m[1], Math.max(S.zoom, 1.6)); dirty = true; }
@@ -1088,13 +1169,14 @@ const LAYER_UI = [
   { id: 'epidemics', name: 'Epidemie', color: '#2b2b2b' },
   { id: 'railways', name: 'Železnice', color: '#0f8b8d' },
   { id: 'electricity', name: 'Elektřina', color: '#f2b705' },
+  { id: 'space', name: 'Kosmonautika', color: '#5b2c83' },
 ];
 const GROUPS = [
   { id: 'map', name: 'Mapa', layers: ['borders', 'events'] },
   { id: 'cats', name: 'Události', cats: true },
   { id: 'culture', name: 'Jazyky, víra, písmo a vzdělanost', layers: ['languages', 'religions', 'writing', 'printing'] },
   { id: 'money', name: 'Obchod a peníze', layers: ['trade', 'currency'] },
-  { id: 'tech', name: 'Objevy a technika', layers: ['voyages', 'railways', 'electricity'] },
+  { id: 'tech', name: 'Objevy a technika', layers: ['voyages', 'railways', 'electricity', 'space'] },
   { id: 'life', name: 'Lidé a příroda', layers: ['population', 'crops', 'epidemics'] },
 ];
 function layerRow(l) {
@@ -1179,7 +1261,7 @@ async function setYear(y, fromSlider) {
     curBorders = feats; curBorderYear = by;
   }
   computeEvents();
-  if (S.selected && S.selected.type !== 'event') S.selected = null;
+  if (S.selected && S.selected.type !== 'event' && S.selected.type !== 'space') S.selected = null; // u kosmodromu se seznam misí jen aktualizuje
   renderSide(); renderPanel();
   dirty = true;
   writeHash();
@@ -1245,6 +1327,9 @@ function buildSearch() {
     for (const it of L.items) searchIndex.push({ kind: 'item', it, L, name: it.n, y0: it.y, y1: it.e ?? it.y, color: L.groups[it.g].color, sub: `${L.name}: ${L.groups[it.g].name}`,
       hay: norm([it.n, it.t, L.name, L.groups[it.g].name].join(' ')), nameN: norm(it.n), score: 40 });
   }
+  { const L = D.layers[SPACE];
+    for (const m of L.missions) searchIndex.push({ kind: 'space', m, site: L.sites.find((x) => x.id === m.s), L, name: m.n, y0: m.y, y1: m.e ?? m.y, color: SPACE_COL, sub: 'Kosmonautika',
+      hay: norm([m.n, m.t, m.cs, m.en, 'vesmír kosmos kosmonautika let do vesmíru'].join(' ')), nameN: norm(m.n), score: 46 }); }
   { const L = D.layers.railways;
     for (const l of L.lines || []) searchIndex.push({ kind: 'rail', l, L, name: l.n, y0: l.y, y1: l.y, color: L.groups[l.g].color, sub: `Železnice: ${L.groups[l.g].name}`,
       hay: norm([l.n, l.t, 'železnice trať dráha vlak', L.groups[l.g].name].join(' ')), nameN: norm(l.n), score: 42 }); }
@@ -1326,6 +1411,11 @@ async function goTo(x) {
     await setYear(x.it.y);
     S.selected = { type: 'item', it: x.it, L: x.L }; renderPanel(); openPanel();
     flyTo(x.it.lon, x.it.lat, x.it.r < 300 ? 4 : x.it.r < 800 ? 2.6 : 1.6);
+  } else if (x.kind === 'space') {
+    S.layers.add(SPACE); S.seenLayers.add(SPACE);
+    await setYear(x.m.y);
+    S.selected = { type: 'space', site: x.site }; renderPanel(); openPanel();
+    flyTo(x.site.lon, x.site.lat, 2.2);
   } else if (x.kind === 'rail') {
     S.layers.add('railways'); S.seenLayers.add('railways');
     if (S.year < x.l.y) await setYear(x.l.y);

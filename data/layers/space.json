@@ -1,0 +1,472 @@
+{
+ "id": "space",
+ "name": "Kosmonautika",
+ "from": 1944,
+ "desc": "Kosmodromy a nejvýznamnější lety do vesmíru. Puntík je místo startu, vedle něj se vypíše mise z daného období; po klepnutí se ukážou všechny mise z kosmodromu.",
+ "source": "Wikipedie a Wikidata: Timeline of spaceflight a články o jednotlivých misích",
+ "sites": [
+  {
+   "id": "baj",
+   "n": "Bajkonur",
+   "lon": 63.31,
+   "lat": 45.92,
+   "t": "Kosmodrom v kazašské stepi, odkud startovaly Sputnik, Gagarin, Remek i posádky na Mir a ISS. Rusko ho dodnes pronajímá od Kazachstánu."
+  },
+  {
+   "id": "ksc",
+   "n": "Mys Canaveral (Florida)",
+   "lon": -80.6,
+   "lat": 28.57,
+   "t": "Hlavní americký kosmodrom s Kennedyho vesmírným střediskem: lety Mercury, Apollo, raketoplány i rakety SpaceX."
+  },
+  {
+   "id": "pee",
+   "n": "Peenemünde",
+   "lon": 13.79,
+   "lat": 54.15,
+   "t": "Nacistické raketové výzkumné středisko na Baltu, kde Wernher von Braun vyvíjel rakety V-2."
+  },
+  {
+   "id": "jiu",
+   "n": "Ťiou-čchüan",
+   "lon": 100.29,
+   "lat": 40.96,
+   "t": "Nejstarší čínský kosmodrom v poušti Gobi, odkud startují čínské lodě s posádkou."
+  },
+  {
+   "id": "xic",
+   "n": "Si-čchang",
+   "lon": 102.03,
+   "lat": 28.25,
+   "t": "Čínský kosmodrom v provincii S’-čchuan, odkud startují lunární sondy Čchang-e."
+  },
+  {
+   "id": "wen",
+   "n": "Wen-čchang",
+   "lon": 110.95,
+   "lat": 19.61,
+   "t": "Nejnovější čínský kosmodrom na ostrově Chaj-nan; odtud se staví stanice Tchien-kung."
+  },
+  {
+   "id": "sri",
+   "n": "Šríharikota",
+   "lon": 80.23,
+   "lat": 13.72,
+   "t": "Indický kosmodrom Satiš Dhavan na pobřeží Bengálského zálivu."
+  },
+  {
+   "id": "kou",
+   "n": "Kourou",
+   "lon": -52.77,
+   "lat": 5.24,
+   "t": "Evropský kosmodrom ve Francouzské Guyaně blízko rovníku, domov raket Ariane."
+  }
+ ],
+ "missions": [
+  {
+   "s": "pee",
+   "n": "MW 18014 – první raketa v kosmu",
+   "y": 1944,
+   "t": "Zkušební start německé rakety V-2, první lidský výtvor, který překročil hranici vesmíru (výška 176 km).",
+   "q": "Q21187528",
+   "en": "MW 18014"
+  },
+  {
+   "s": "baj",
+   "n": "Sputnik 1",
+   "y": 1957,
+   "t": "První umělá družice Země. Její pípání slyšel celý svět – začal kosmický věk a vesmírné závody mezi SSSR a USA.",
+   "q": "Q80811",
+   "cs": "Sputnik 1",
+   "en": "Sputnik 1"
+  },
+  {
+   "s": "baj",
+   "n": "Sputnik 2 a fenka Lajka",
+   "y": 1957,
+   "t": "Lajka byla prvním živým tvorem na oběžné dráze; návrat nebyl možný, uhynula po několika hodinách.",
+   "q": "Q190555",
+   "cs": "Sputnik 2",
+   "en": "Sputnik 2"
+  },
+  {
+   "s": "ksc",
+   "n": "Explorer 1",
+   "y": 1958,
+   "t": "První americká družice; objevila Van Allenovy radiační pásy kolem Země.",
+   "q": "Q49901",
+   "cs": "Explorer 1",
+   "en": "Explorer 1"
+  },
+  {
+   "s": "baj",
+   "n": "Luna 2",
+   "y": 1959,
+   "t": "První sonda, která dosáhla povrchu Měsíce (dopadla na něj).",
+   "q": "Q1159927",
+   "cs": "Luna 2",
+   "en": "Luna 2"
+  },
+  {
+   "s": "baj",
+   "n": "Luna 3",
+   "y": 1959,
+   "t": "Pořídila první snímky odvrácené strany Měsíce.",
+   "q": "Q942814",
+   "cs": "Luna 3",
+   "en": "Luna 3"
+  },
+  {
+   "s": "baj",
+   "n": "Vostok 1 – Gagarin prvním člověkem ve vesmíru",
+   "y": 1961,
+   "t": "Jurij Gagarin 12. dubna 1961 obletěl Zemi za 108 minut.",
+   "q": "Q182524",
+   "cs": "Vostok 1",
+   "en": "Vostok 1"
+  },
+  {
+   "s": "ksc",
+   "n": "Freedom 7 – první Američan ve vesmíru",
+   "y": 1961,
+   "t": "Suborbitální let Alana Sheparda (mise Mercury-Redstone 3).",
+   "q": "Q623903",
+   "cs": "Mercury-Redstone 3",
+   "en": "Mercury-Redstone 3"
+  },
+  {
+   "s": "ksc",
+   "n": "Friendship 7 – John Glenn na oběžné dráze",
+   "y": 1962,
+   "t": "První americký orbitální let (mise Mercury-Atlas 6).",
+   "q": "Q498533",
+   "cs": "Mercury-Atlas 6",
+   "en": "Mercury-Atlas 6"
+  },
+  {
+   "s": "baj",
+   "n": "Vostok 6 – první žena ve vesmíru",
+   "y": 1963,
+   "t": "Valentina Těreškovová strávila na oběžné dráze téměř tři dny.",
+   "q": "Q269668",
+   "cs": "Vostok 6",
+   "en": "Vostok 6"
+  },
+  {
+   "s": "baj",
+   "n": "Voschod 2 – první výstup do volného prostoru",
+   "y": 1965,
+   "t": "Alexej Leonov se jako první člověk vznášel mimo kosmickou loď.",
+   "q": "Q722791",
+   "cs": "Voschod 2",
+   "en": "Voskhod 2"
+  },
+  {
+   "s": "ksc",
+   "n": "Mariner 4 – první snímky Marsu",
+   "y": 1965,
+   "t": "První úspěšný průlet kolem Marsu a první fotografie jiné planety zblízka.",
+   "q": "Q203805",
+   "cs": "Mariner 4",
+   "en": "Mariner 4"
+  },
+  {
+   "s": "baj",
+   "n": "Luna 9 – první měkké přistání na Měsíci",
+   "y": 1966,
+   "t": "Odeslala první snímky z povrchu Měsíce.",
+   "q": "Q1159933",
+   "cs": "Luna 9",
+   "en": "Luna 9"
+  },
+  {
+   "s": "ksc",
+   "n": "Apollo 8 – první lidé u Měsíce",
+   "y": 1968,
+   "t": "První posádka na oběžné dráze Měsíce; slavný snímek Východ Země.",
+   "q": "Q184201",
+   "cs": "Apollo 8",
+   "en": "Apollo 8"
+  },
+  {
+   "s": "ksc",
+   "n": "Apollo 11 – první lidé na Měsíci",
+   "y": 1969,
+   "t": "Neil Armstrong a Buzz Aldrin vystoupili 20. července 1969 na povrch Měsíce: „Malý krok pro člověka, velký skok pro lidstvo.“",
+   "q": "Q43653",
+   "cs": "Apollo 11",
+   "en": "Apollo 11"
+  },
+  {
+   "s": "ksc",
+   "n": "Apollo 13",
+   "y": 1970,
+   "t": "„Houstone, máme problém.“ Po výbuchu kyslíkové nádrže se posádka šťastně vrátila na Zemi.",
+   "q": "Q182252",
+   "cs": "Apollo 13",
+   "en": "Apollo 13"
+  },
+  {
+   "s": "baj",
+   "n": "Veněra 7 – první přistání na Venuši",
+   "y": 1970,
+   "t": "První sonda, která vysílala data z povrchu jiné planety.",
+   "q": "Q152800",
+   "cs": "Veněra 7",
+   "en": "Venera 7"
+  },
+  {
+   "s": "baj",
+   "n": "Luna 17 a Lunochod 1",
+   "y": 1970,
+   "t": "První dálkově řízené vozítko na jiném tělese.",
+   "q": "Q371939",
+   "cs": "Luna 17",
+   "en": "Luna 17"
+  },
+  {
+   "s": "baj",
+   "n": "Saljut 1 – první vesmírná stanice",
+   "y": 1971,
+   "t": "Sovětská orbitální stanice; její první posádka zahynula při návratu.",
+   "q": "Q211761",
+   "cs": "Saljut 1",
+   "en": "Salyut 1"
+  },
+  {
+   "s": "ksc",
+   "n": "Pioneer 10",
+   "y": 1972,
+   "t": "První sonda, která prolétla pásem asteroidů a kolem Jupiteru.",
+   "q": "Q59103",
+   "cs": "Pioneer 10",
+   "en": "Pioneer 10"
+  },
+  {
+   "s": "ksc",
+   "n": "Apollo 17 – zatím poslední lidé na Měsíci",
+   "y": 1972,
+   "t": "Poslední let programu Apollo; dosud poslední pobyt lidí na Měsíci.",
+   "q": "Q180971",
+   "cs": "Apollo 17",
+   "en": "Apollo 17"
+  },
+  {
+   "s": "ksc",
+   "n": "Skylab",
+   "y": 1973,
+   "e": 1979,
+   "t": "První americká vesmírná stanice.",
+   "q": "Q190776",
+   "cs": "Skylab",
+   "en": "Skylab"
+  },
+  {
+   "s": "baj",
+   "n": "Sojuz-Apollo – setkání na oběžné dráze",
+   "y": 1975,
+   "t": "První společný let SSSR a USA, symbol uvolnění studené války.",
+   "q": "Q208759",
+   "cs": "Sojuz-Apollo",
+   "en": "Apollo–Soyuz"
+  },
+  {
+   "s": "ksc",
+   "n": "Viking 1 – první úspěšné přistání na Marsu",
+   "y": 1976,
+   "t": "Americká sonda pátrala po známkách života na Marsu.",
+   "q": "Q210199",
+   "cs": "Viking 1",
+   "en": "Viking 1"
+  },
+  {
+   "s": "ksc",
+   "n": "Voyager 2",
+   "y": 1977,
+   "t": "Jediná sonda, která navštívila Uran a Neptun.",
+   "q": "Q48475",
+   "cs": "Voyager 2",
+   "en": "Voyager 2"
+  },
+  {
+   "s": "ksc",
+   "n": "Voyager 1",
+   "y": 1977,
+   "t": "Nejvzdálenější lidský výtvor; od roku 2012 letí mezihvězdným prostorem.",
+   "q": "Q48469",
+   "cs": "Voyager 1",
+   "en": "Voyager 1"
+  },
+  {
+   "s": "baj",
+   "n": "Sojuz 28 – Vladimír Remek ve vesmíru",
+   "y": 1978,
+   "t": "Vladimír Remek se stal prvním Čechoslovákem a prvním člověkem mimo SSSR a USA ve vesmíru.",
+   "q": "Q617708",
+   "cs": "Sojuz 28",
+   "en": "Soyuz 28"
+  },
+  {
+   "s": "ksc",
+   "n": "STS-1 – první let raketoplánu",
+   "y": 1981,
+   "t": "Raketoplán Columbia zahájil éru opakovaně použitelných kosmických lodí.",
+   "q": "Q217543",
+   "cs": "STS-1",
+   "en": "STS-1"
+  },
+  {
+   "s": "ksc",
+   "n": "Havárie raketoplánu Challenger",
+   "y": 1986,
+   "t": "Raketoplán se 73 sekund po startu rozpadl, zahynulo všech sedm členů posádky.",
+   "q": "Q858145",
+   "en": "Space Shuttle Challenger disaster"
+  },
+  {
+   "s": "baj",
+   "n": "Vesmírná stanice Mir",
+   "y": 1986,
+   "e": 2001,
+   "t": "Sovětská a ruská orbitální stanice, téměř 10 let nepřetržitě obydlená.",
+   "q": "Q48604",
+   "cs": "Mir",
+   "en": "Mir"
+  },
+  {
+   "s": "ksc",
+   "n": "Hubbleův vesmírný dalekohled",
+   "y": 1990,
+   "t": "Dalekohled na oběžné dráze, který změnil náš pohled na vesmír.",
+   "q": "Q2513",
+   "cs": "Hubbleův vesmírný dalekohled",
+   "en": "Hubble Space Telescope"
+  },
+  {
+   "s": "ksc",
+   "n": "Mars Pathfinder",
+   "y": 1997,
+   "t": "Přistávací modul s prvním vozítkem na Marsu (Sojourner).",
+   "q": "Q201771",
+   "cs": "Mars Pathfinder",
+   "en": "Mars Pathfinder"
+  },
+  {
+   "s": "baj",
+   "n": "Mezinárodní vesmírná stanice (ISS)",
+   "y": 1998,
+   "e": 2026,
+   "t": "Společná stanice 15 zemí, trvale obydlená od roku 2000.",
+   "q": "Q25271",
+   "cs": "Mezinárodní vesmírná stanice",
+   "en": "International Space Station"
+  },
+  {
+   "s": "ksc",
+   "n": "Havárie raketoplánu Columbia",
+   "y": 2003,
+   "t": "Raketoplán se rozpadl při návratu do atmosféry, zahynulo sedm astronautů.",
+   "q": "Q580867",
+   "cs": "Havárie raketoplánu Columbia",
+   "en": "Space Shuttle Columbia disaster"
+  },
+  {
+   "s": "jiu",
+   "n": "Šen-čou 5 – první čínský kosmonaut",
+   "y": 2003,
+   "t": "Čína se stala třetí zemí, která sama vyslala člověka do vesmíru (Jang Li-wej).",
+   "q": "Q378417",
+   "cs": "Šen-čou 5",
+   "en": "Shenzhou 5"
+  },
+  {
+   "s": "ksc",
+   "n": "Vozítko Curiosity na Marsu",
+   "y": 2012,
+   "t": "Jaderně napájená laboratoř zkoumá kráter Gale a hledá stopy dávné obyvatelnosti Marsu.",
+   "q": "Q48485",
+   "en": "Curiosity (rover)"
+  },
+  {
+   "s": "kou",
+   "n": "Rosetta a přistání na kometě",
+   "y": 2014,
+   "t": "Modul Philae jako první přistál na jádru komety.",
+   "q": "Q48572",
+   "cs": "Rosetta (sonda)",
+   "en": "Rosetta (spacecraft)"
+  },
+  {
+   "s": "ksc",
+   "n": "New Horizons u Pluta",
+   "y": 2015,
+   "t": "První průlet kolem trpasličí planety Pluto.",
+   "q": "Q48461",
+   "cs": "New Horizons",
+   "en": "New Horizons"
+  },
+  {
+   "s": "ksc",
+   "n": "První přistání rakety Falcon 9",
+   "y": 2015,
+   "t": "První stupeň orbitální rakety poprvé přistál – začala éra opakovaně použitelných raket.",
+   "q": "Q21738197",
+   "en": "Falcon 9 flight 20"
+  },
+  {
+   "s": "xic",
+   "n": "Čchang-e 4 – přistání na odvrácené straně Měsíce",
+   "y": 2019,
+   "t": "První měkké přistání na odvrácené straně Měsíce.",
+   "q": "Q723045",
+   "cs": "Čchang-e 4",
+   "en": "Chang'e 4"
+  },
+  {
+   "s": "ksc",
+   "n": "Crew Dragon Demo 2",
+   "y": 2020,
+   "t": "První let soukromé kosmické lodi s posádkou k ISS.",
+   "q": "Q47246047",
+   "cs": "Crew Dragon Demo 2",
+   "en": "Crew Dragon Demo-2"
+  },
+  {
+   "s": "wen",
+   "n": "Vesmírná stanice Tchien-kung",
+   "y": 2021,
+   "e": 2026,
+   "t": "Čínská vesmírná stanice, obydlená od roku 2021.",
+   "q": "Q5100935",
+   "cs": "Vesmírná stanice Tchien-kung",
+   "en": "Tiangong space station"
+  },
+  {
+   "s": "kou",
+   "n": "Vesmírný dalekohled Jamese Webba",
+   "y": 2021,
+   "t": "Největší vesmírný dalekohled; v infračerveném světle pozoruje nejvzdálenější galaxie.",
+   "q": "Q186447",
+   "cs": "Vesmírný dalekohled Jamese Webba",
+   "en": "James Webb Space Telescope"
+  },
+  {
+   "s": "ksc",
+   "n": "Artemis I – návrat k Měsíci",
+   "y": 2022,
+   "t": "Bezpilotní zkušební let lodi Orion kolem Měsíce, první krok k návratu lidí na Měsíc.",
+   "q": "Q3389152",
+   "cs": "Artemis I",
+   "en": "Artemis I"
+  },
+  {
+   "s": "sri",
+   "n": "Čandraján-3 – Indie u jižního pólu Měsíce",
+   "y": 2023,
+   "t": "Indie jako čtvrtá země přistála na Měsíci, poprvé poblíž jeho jižního pólu.",
+   "q": "Q65049774",
+   "cs": "Čandraján-3",
+   "en": "Chandrayaan-3"
+  }
+ ]
+}
