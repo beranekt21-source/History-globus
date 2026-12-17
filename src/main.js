@@ -170,7 +170,38 @@ function resize() {
   }
   dirty = true;
 }
-let TIME_H = 0;
+let TIME_H = 0, VIEW_ANG = Math.PI / 2, VIEW_CTR = [0, 0];
+// je území (bod c s úhlovým poloměrem cap) aspoň zčásti v záběru?
+const inView = (c, cap) => geoDistance(c, VIEW_CTR) < VIEW_ANG + cap;
+// pevnina rozdělená na jednotlivé ostrovy/kontinenty, ať se kreslí jen to, co je v záběru
+function landParts(fc) {
+  if (fc._parts) return fc._parts;
+  const out = [];
+  for (const f of fc.features) {
+    const g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+    for (const p of polys) {
+      const pf = { type: 'Feature', geometry: { type: 'Polygon', coordinates: p } };
+      const c = geoCentroid(pf); let cap = 0;
+      for (const pt of p[0]) { const dd = geoDistance(c, pt); if (dd > cap) cap = dd; }
+      out.push({ f: pf, c, cap: cap + 0.01 });
+    }
+  }
+  return (fc._parts = out);
+}
+function landPath(fc) {
+  if (VIEW_ANG > 1.45 && !interacting) { pathB(fc); return; }
+  const lv = simpLevel();
+  for (const p of landParts(fc)) {
+    if (!inView(p.c, p.cap)) continue;
+    if (!interacting) { pathB(p.f); continue; }
+    p.lo ||= [];
+    if (p.lo[lv] === undefined) {
+      const r = p.f.geometry.coordinates.map((ring) => simplifyRing(ring, simpTol(lv))).filter(Boolean);
+      p.lo[lv] = r.length && r[0] === p.f.geometry.coordinates[0].length ? p.f : r.length ? { type: 'Feature', geometry: { type: 'Polygon', coordinates: r } } : null;
+    }
+    if (p.lo[lv]) pathB(p.lo[lv]);
+  }
+}
 function updateProj() {
   const timeH = TIME_H;
   let cy = (H - timeH) / 2 + 10;
@@ -181,7 +212,12 @@ function updateProj() {
     if (!MOB.anim) MOB.cur = target;
     cy = MOB.cur;
   }
-  proj.rotate([S.rot[0], S.rot[1], 0]).scale(R0 * S.zoom).translate([W / 2, cy]).precision(interacting ? 2.5 : 0.7);
+  proj.rotate([S.rot[0], S.rot[1], 0]).scale(R0 * S.zoom).translate([W / 2, cy]).precision(interacting ? 2.5 : 0.7)
+    .clipExtent([[-20, -20], [W + 20, H + 20]]); // co je mimo obrazovku, se ořízne už v projekci
+  // úhlový poloměr viditelné části koule (při přiblížení je vidět jen malý výsek)
+  const r = R0 * S.zoom, dx = W / 2 + 20, dy = Math.max(cy, H - cy) + 20, d = Math.hypot(dx, dy);
+  VIEW_ANG = d >= r ? Math.PI / 2 : Math.asin(d / r);
+  VIEW_CTR = [-S.rot[0], -S.rot[1]];
 }
 const center = () => [-S.rot[0], -S.rot[1]];
 const visible = (lon, lat) => geoDistance([lon, lat], center()) < Math.PI / 2 - 0.02;
@@ -278,9 +314,12 @@ function simplifyRing(r, tol) {
   const out = r.filter((_, i) => keep[i]);
   return out.length >= 4 ? out : null;
 }
+// úroveň zjednodušení podle přiblížení: tolerance asi 1,5 pixelu
+const simpLevel = () => Math.max(0, Math.min(6, Math.round(Math.log2(S.zoom) * 2)));
+const simpTol = (lv) => (1.5 * 180) / Math.PI / (R0 * 2 ** (lv / 2));
 function lowFeature(b) {
-  const lv = S.zoom < 1.6 ? 0 : 1, tol = lv ? 0.1 : 0.3;
-  b.fls ||= [undefined, undefined];
+  const lv = simpLevel(), tol = simpTol(lv);
+  b.fls ||= [];
   if (b.fls[lv] !== undefined) return b.fls[lv] || b.f;
   const g = b.f.geometry;
   const poly = (p) => { const rs = p.map((r) => simplifyRing(r, tol)); return rs[0] ? rs.filter(Boolean) : null; };
@@ -402,7 +441,7 @@ function drawMergedBlobs(ctx) {
       const rr = Math.max(9, kmToPx(it.r * (id === 'railways' ? 0.8 : 1)));
       const deg = rr * k;
       // vynechat skvrny celé za obzorem
-      if (geoDistance([it.lon, it.lat], center) > Math.PI / 2 + (deg * Math.PI) / 180) continue;
+      if (!inView([it.lon, it.lat], (deg * Math.PI) / 180)) continue;
       const ending = it.e != null && it.e <= w1; // končící (vytlačené) jsou bledší
       const key = it.g + (ending ? '|e' : '');
       if (!by.has(key)) by.set(key, { col: L.groups[it.g]?.color || '#888', a: (id === 'epidemics' ? 0.78 : id === 'railways' ? 0.32 : 0.58) * (ending ? 0.5 : 1), list: [] });
@@ -502,8 +541,8 @@ function drawBase() {
 
   t0 = mark('sky', t0);
   // pevnina
-  const land = interacting && S.zoom < 3 ? D.land110 : D.land50;
-  ctx.beginPath(); pathB(land);
+  const land = interacting && S.zoom < 2.2 ? D.land110 : D.land50;
+  ctx.beginPath(); landPath(land);
   ctx.fillStyle = dark ? '#7c735d' : '#e3d6b4'; ctx.fill();
   ctx.strokeStyle = dark ? '#4d4738' : '#b9a983'; ctx.lineWidth = 0.6; ctx.stroke();
 
@@ -514,12 +553,11 @@ function drawBase() {
   if (S.layers.has('borders') || dens || eco) {
     // výplň i hranice ořízneme podle pevniny, aby pobřeží bylo hladké
     ctx.save();
-    ctx.beginPath(); pathB(land); ctx.clip();
+    if (!interacting) { ctx.beginPath(); landPath(land); ctx.clip(); } // při otáčení bez ořezu podle pobřeží (rychlejší)
     // výplně stejné barvy kreslíme jednou cestou; při otáčení zjednodušené tvary
-    const lo = interacting && S.zoom < 3, geo = (b) => (lo ? lowFeature(b) : b.f);
-    const rot = proj.rotate(), ctr = [-rot[0], -rot[1]];
+    const lo = interacting, geo = (b) => (lo ? lowFeature(b) : b.f);
     const minA = lo ? 3 / proj.scale() ** 2 : 1e-7; // při otáčení vynechat území menší než pár pixelů
-    const shown = curBorders.filter((b) => b.area >= minA && geoDistance(b.c, ctr) < Math.PI / 2 + capOf(b));
+    const shown = curBorders.filter((b) => b.area >= minA && inView(b.c, capOf(b)));
     const byCol = new Map();
     for (const b of shown) {
       const pp = dens ? polityPop(b) : null, ee = eco ? polityEco(b) : null;
@@ -554,7 +592,7 @@ function drawBase() {
     }
     ctx.restore();
     // pobřeží znovu navrch
-    ctx.beginPath(); pathB(land);
+    ctx.beginPath(); landPath(land);
     ctx.strokeStyle = dark ? '#4d4738' : '#9c8c66'; ctx.lineWidth = 0.6; ctx.stroke();
   }
 
