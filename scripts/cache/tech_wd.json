@@ -1,0 +1,686 @@
+{
+"Wheel": {
+"q": "Q446",
+"n": 182,
+"cs": "Kolo",
+"en": "Wheel"
+},
+"Ferrous metallurgy": {
+"q": "Q2285982",
+"n": 41,
+"cs": null,
+"en": "Ferrous metallurgy"
+},
+"Archimedes' screw": {
+"q": "Q189155",
+"n": 67,
+"cs": "Archimédův šroub",
+"en": "Archimedes' screw"
+},
+"Antikythera mechanism": {
+"q": "Q182324",
+"n": 71,
+"cs": "Mechanismus z Antikythéry",
+"en": "Antikythera mechanism"
+},
+"Aeolipile": {
+"q": "Q338613",
+"n": 38,
+"cs": null,
+"en": "Aeolipile"
+},
+"Paper": {
+"q": "Q11472",
+"n": 198,
+"cs": "Papír",
+"en": "Paper"
+},
+"Gunpowder": {
+"q": "Q12861",
+"n": 121,
+"cs": "Střelný prach",
+"en": "Gunpowder"
+},
+"Compass": {
+"q": "Q34735",
+"n": 136,
+"cs": "Kompas",
+"en": "Compass"
+},
+"Glasses": {
+"q": "Q37501",
+"n": 146,
+"cs": "Brýle",
+"en": "Glasses"
+},
+"Prague astronomical clock": {
+"q": "Q729370",
+"n": 47,
+"cs": "Staroměstský orloj",
+"en": "Prague astronomical clock"
+},
+"Printing press": {
+"q": "Q144334",
+"n": 80,
+"cs": "Tiskařský lis",
+"en": "Printing press"
+},
+"Microscope": {
+"q": "Q196538",
+"n": 141,
+"cs": "Mikroskop",
+"en": "Microscope"
+},
+"Telescope": {
+"q": "Q4213",
+"n": 149,
+"cs": "Dalekohled",
+"en": "Telescope"
+},
+"Pascal's calculator": {
+"q": "Q873501",
+"n": 42,
+"cs": "Pascalina",
+"en": "Pascaline"
+},
+"Pendulum clock": {
+"q": "Q41751",
+"n": 37,
+"cs": "Kyvadlové hodiny",
+"en": "Pendulum clock"
+},
+"Newcomen atmospheric engine": {
+"q": "Q2224989",
+"n": 26,
+"cs": "Atmosférický parní stroj",
+"en": "Newcomen atmospheric engine"
+},
+"Lightning rod": {
+"q": "Q7973",
+"n": 73,
+"cs": "Hromosvod",
+"en": "Lightning rod"
+},
+"Spinning jenny": {
+"q": "Q49015",
+"n": 25,
+"cs": "Spinning jenny",
+"en": "Spinning jenny"
+},
+"Watt steam engine": {
+"q": "Q3099902",
+"n": 14,
+"cs": null,
+"en": "Watt steam engine"
+},
+"Montgolfier brothers": {
+"q": "Q193751",
+"n": 57,
+"cs": "Bratři Montgolfierové",
+"en": "Montgolfier brothers"
+},
+"Semaphore line": {
+"q": "Q378499",
+"n": 35,
+"cs": null,
+"en": "Optical telegraph"
+},
+"Voltaic pile": {
+"q": "Q663273",
+"n": 46,
+"cs": "Voltův sloup",
+"en": "Voltaic pile"
+},
+"Jacquard machine": {
+"q": "Q1369967",
+"n": 33,
+"cs": null,
+"en": "Jacquard machine"
+},
+"North River Steamboat": {
+"q": "Q1785439",
+"n": 14,
+"cs": null,
+"en": "North River Steamboat"
+},
+"Electric motor": {
+"q": "Q72313",
+"n": 101,
+"cs": "Elektromotor",
+"en": "Electric motor"
+},
+"View from the Window at Le Gras": {
+"q": "Q616159",
+"n": 35,
+"cs": "Pohled z okna v Le Gras",
+"en": "View from the Window at Le Gras"
+},
+"Josef Ressel": {
+"q": "Q78558",
+"n": 27,
+"cs": "Josef Ressel",
+"en": "Josef Ressel"
+},
+"Stephenson's Rocket": {
+"q": "Q777026",
+"n": 30,
+"cs": "Rocket (lokomotiva)",
+"en": "Stephenson's Rocket"
+},
+"Electromagnetic induction": {
+"q": "Q988780",
+"n": 83,
+"cs": "Elektromagnetická indukce",
+"en": "Electromagnetic induction"
+},
+"Analytical engine": {
+"q": "Q485257",
+"n": 37,
+"cs": "Analytický stroj",
+"en": "Analytical engine"
+},
+"Daguerreotype": {
+"q": "Q179744",
+"n": 65,
+"cs": "Daguerrotypie",
+"en": "Daguerreotype"
+},
+"Electrical telegraph": {
+"q": "Q6501061",
+"n": 30,
+"cs": null,
+"en": "Electrical telegraph"
+},
+"Elisha Otis": {
+"q": "Q171413",
+"n": 35,
+"cs": "Elisha Otis",
+"en": "Elisha Otis"
+},
+"Bessemer process": {
+"q": "Q334055",
+"n": 44,
+"cs": "Bessemerův konvertor",
+"en": "Bessemer process"
+},
+"Transatlantic telegraph cable": {
+"q": "Q2395922",
+"n": 29,
+"cs": null,
+"en": "Transatlantic telegraph cable"
+},
+"Dynamite": {
+"q": "Q80728",
+"n": 103,
+"cs": "Dynamit",
+"en": "Dynamite"
+},
+"Sholes and Glidden typewriter": {
+"q": "Q2064618",
+"n": 12,
+"cs": null,
+"en": "Sholes and Glidden typewriter"
+},
+"Invention of the telephone": {
+"q": "Q13443401",
+"n": 9,
+"cs": null,
+"en": "Invention of the telephone"
+},
+"Otto engine": {
+"q": "Q3507866",
+"n": 16,
+"cs": "Ottův motor",
+"en": "Otto engine"
+},
+"Phonograph": {
+"q": "Q116434",
+"n": 77,
+"cs": "Fonograf",
+"en": "Phonograph"
+},
+"Incandescent light bulb": {
+"q": "Q47616",
+"n": 105,
+"cs": "Žárovka",
+"en": "Incandescent light bulb"
+},
+"František Křižík": {
+"q": "Q526022",
+"n": 18,
+"cs": "František Křižík",
+"en": "František Křižík"
+},
+"Pearl Street Station": {
+"q": "Q3373852",
+"n": 9,
+"cs": null,
+"en": "Pearl Street Station"
+},
+"Benz Patent-Motorwagen": {
+"q": "Q326248",
+"n": 43,
+"cs": "Benz Patent Motorwagen číslo 1",
+"en": "Benz Patent-Motorwagen"
+},
+"Induction motor": {
+"q": "Q207450",
+"n": 50,
+"cs": "Asynchronní motor",
+"en": "Induction motor"
+},
+"Diesel engine": {
+"q": "Q174174",
+"n": 78,
+"cs": "Vznětový motor",
+"en": "Diesel engine"
+},
+"Cinématographe": {
+"q": "Q46872",
+"n": 35,
+"cs": "Kinematograf",
+"en": "Cinematograph"
+},
+"X-ray": {
+"q": "Q34777",
+"n": 130,
+"cs": "Rentgenové záření",
+"en": "X-ray"
+},
+"Invention of radio": {
+"q": "Q1516738",
+"n": 8,
+"cs": null,
+"en": "Invention of radio"
+},
+"Zeppelin LZ 1": {
+"q": "Q1146890",
+"n": 18,
+"cs": "LZ 1",
+"en": "Zeppelin LZ 1"
+},
+"Wright Flyer": {
+"q": "Q688605",
+"n": 44,
+"cs": "Wright Flyer",
+"en": "Wright Flyer"
+},
+"Bakelite": {
+"q": "Q146578",
+"n": 51,
+"cs": "Bakelit",
+"en": "Bakelite"
+},
+"Assembly line": {
+"q": "Q455037",
+"n": 37,
+"cs": "Montážní linka",
+"en": "Assembly line"
+},
+"Haber process": {
+"q": "Q213669",
+"n": 60,
+"cs": "Haberův–Boschův proces",
+"en": "Haber–Bosch process"
+},
+"R.U.R.": {
+"q": "Q1164094",
+"n": 38,
+"cs": "R.U.R.",
+"en": "R.U.R."
+},
+"KDKA (AM)": {
+"q": "Q1718482",
+"n": 8,
+"cs": null,
+"en": "KDKA (AM)"
+},
+"Mechanical television": {
+"q": "Q1638417",
+"n": 14,
+"cs": null,
+"en": "Mechanical television"
+},
+"Turing machine": {
+"q": "Q163310",
+"n": 75,
+"cs": "Turingův stroj",
+"en": "Turing machine"
+},
+"BBC Television Service": {
+"q": "Q261492",
+"n": 13,
+"cs": null,
+"en": "BBC Television"
+},
+"Radar": {
+"q": "Q47528",
+"n": 111,
+"cs": "Radar",
+"en": "Radar"
+},
+"Heinkel He 178": {
+"q": "Q161540",
+"n": 39,
+"cs": "Heinkel He 178",
+"en": "Heinkel He 178"
+},
+"Vought-Sikorsky VS-300": {
+"q": "Q976840",
+"n": 24,
+"cs": "Vought-Sikorsky VS-300",
+"en": "Vought-Sikorsky VS-300"
+},
+"Z3 (computer)": {
+"q": "Q222419",
+"n": 35,
+"cs": "Z3",
+"en": "Z3 (computer)"
+},
+"Chicago Pile-1": {
+"q": "Q284681",
+"n": 28,
+"cs": "Chicago Pile-1",
+"en": "Chicago Pile-1"
+},
+"Colossus computer": {
+"q": "Q770597",
+"n": 36,
+"cs": "Colossus (počítač)",
+"en": "Colossus computer"
+},
+"Trinity (nuclear test)": {
+"q": "Q207342",
+"n": 54,
+"cs": "Trinity (jaderný test)",
+"en": "Trinity (nuclear test)"
+},
+"ENIAC": {
+"q": "Q169399",
+"n": 75,
+"cs": "ENIAC",
+"en": "ENIAC"
+},
+"Transistor": {
+"q": "Q5339",
+"n": 139,
+"cs": "Tranzistor",
+"en": "Transistor"
+},
+"Computing Machinery and Intelligence": {
+"q": "Q772056",
+"n": 19,
+"cs": null,
+"en": "Computing Machinery and Intelligence"
+},
+"de Havilland Comet": {
+"q": "Q26159",
+"n": 42,
+"cs": "De Havilland Comet",
+"en": "De Havilland Comet"
+},
+"Color television": {
+"q": "Q849194",
+"n": 36,
+"cs": "Barevná televize",
+"en": "Color television"
+},
+"Solar cell": {
+"q": "Q58803",
+"n": 79,
+"cs": "Fotovoltaický článek",
+"en": "Solar cell"
+},
+"Obninsk Nuclear Power Plant": {
+"q": "Q1739453",
+"n": 26,
+"cs": "Jaderná elektrárna Obninsk",
+"en": "Obninsk Nuclear Power Plant"
+},
+"Dartmouth workshop": {
+"q": "Q2453355",
+"n": 21,
+"cs": null,
+"en": "Dartmouth workshop"
+},
+"Containerization": {
+"q": "Q428072",
+"n": 26,
+"cs": "Kontejnerizace",
+"en": "Containerization"
+},
+"Integrated circuit": {
+"q": "Q80831",
+"n": 99,
+"cs": "Integrovaný obvod",
+"en": "Integrated circuit"
+},
+"Laser": {
+"q": "Q38867",
+"n": 119,
+"cs": "Laser",
+"en": "Laser"
+},
+"Otto Wichterle": {
+"q": "Q730128",
+"n": 24,
+"cs": "Otto Wichterle",
+"en": "Otto Wichterle"
+},
+"Telstar 1": {
+"q": "Q751132",
+"n": 34,
+"cs": null,
+"en": "Telstar 1"
+},
+"Shinkansen": {
+"q": "Q164338",
+"n": 77,
+"cs": "Šinkansen",
+"en": "Shinkansen"
+},
+"Our World (1967 TV program)": {
+"q": "Q2041743",
+"n": 8,
+"cs": null,
+"en": "Our World (1967 TV program)"
+},
+"Automated teller machine": {
+"q": "Q81235",
+"n": 93,
+"cs": "Bankomat",
+"en": "ATM"
+},
+"The Mother of All Demos": {
+"q": "Q3521932",
+"n": 18,
+"cs": null,
+"en": "The Mother of All Demos"
+},
+"ARPANET": {
+"q": "Q177524",
+"n": 67,
+"cs": "ARPANET",
+"en": "ARPANET"
+},
+"Concorde": {
+"q": "Q6505",
+"n": 87,
+"cs": "Concorde",
+"en": "Concorde"
+},
+"Email": {
+"q": "Q9158",
+"n": 175,
+"cs": "E-mail",
+"en": "Email"
+},
+"Intel 4004": {
+"q": "Q205509",
+"n": 49,
+"cs": "Intel 4004",
+"en": "Intel 4004"
+},
+"Pong": {
+"q": "Q216293",
+"n": 60,
+"cs": "Pong",
+"en": "Pong"
+},
+"Motorola DynaTAC": {
+"q": "Q1264871",
+"n": 24,
+"cs": null,
+"en": "DynaTAC"
+},
+"Digital camera": {
+"q": "Q62927",
+"n": 73,
+"cs": "Digitální fotoaparát",
+"en": "Digital camera"
+},
+"Global Positioning System": {
+"q": "Q18822",
+"n": 123,
+"cs": "GPS",
+"en": "Global Positioning System"
+},
+"1G": {
+"q": "Q1046079",
+"n": 44,
+"cs": "1G",
+"en": "1G"
+},
+"IBM Personal Computer": {
+"q": "Q202712",
+"n": 54,
+"cs": "IBM Personal Computer",
+"en": "IBM Personal Computer"
+},
+"Compact disc": {
+"q": "Q34467",
+"n": 112,
+"cs": "Kompaktní disk",
+"en": "Compact disc"
+},
+"Internet protocol suite": {
+"q": "Q81414",
+"n": 87,
+"cs": "TCP/IP",
+"en": "Internet protocol suite"
+},
+"TAT-8": {
+"q": "Q4050570",
+"n": 5,
+"cs": null,
+"en": "TAT-8"
+},
+"World Wide Web": {
+"q": "Q466",
+"n": 159,
+"cs": "World Wide Web",
+"en": "World Wide Web"
+},
+"GSM": {
+"q": "Q46904",
+"n": 82,
+"cs": "GSM",
+"en": "GSM"
+},
+"Linux": {
+"q": "Q388",
+"n": 202,
+"cs": "Linux",
+"en": "Linux"
+},
+"Internet in the Czech Republic": {
+"q": "Q6055973",
+"n": 3,
+"cs": "Internet v Česku",
+"en": "Internet in the Czech Republic"
+},
+"SMS": {
+"q": "Q43024",
+"n": 89,
+"cs": "SMS",
+"en": "SMS"
+},
+"Mosaic (web browser)": {
+"q": "Q381047",
+"n": 41,
+"cs": "Mosaic (prohlížeč)",
+"en": "NCSA Mosaic"
+},
+"MP3": {
+"q": "Q42591",
+"n": 80,
+"cs": "MP3",
+"en": "MP3"
+},
+"Plasma display": {
+"q": "Q185146",
+"n": 51,
+"cs": "Plazmová obrazovka",
+"en": "Plasma display"
+},
+"Deep Blue versus Garry Kasparov": {
+"q": "Q3235334",
+"n": 12,
+"cs": null,
+"en": "Deep Blue versus Garry Kasparov"
+},
+"Google Search": {
+"q": "Q9366",
+"n": 129,
+"cs": "Vyhledávání Google",
+"en": "Google Search"
+},
+"Wikipedia": {
+"q": "Q52",
+"n": 381,
+"cs": "Wikipedie",
+"en": "Wikipedia"
+},
+"Facebook": {
+"q": "Q355",
+"n": 264,
+"cs": "Facebook",
+"en": "Facebook"
+},
+"YouTube": {
+"q": "Q866",
+"n": 246,
+"cs": "YouTube",
+"en": "YouTube"
+},
+"IPhone (1st generation)": {
+"q": "Q621427",
+"n": 54,
+"cs": "IPhone (1. generace)",
+"en": "IPhone (1st generation)"
+},
+"Tesla Roadster (first generation)": {
+"q": "Q210893",
+"n": 43,
+"cs": null,
+"en": "Tesla Roadster (first generation)"
+},
+"AlexNet": {
+"q": "Q28325009",
+"n": 17,
+"cs": null,
+"en": "AlexNet"
+},
+"AlphaGo versus Lee Sedol": {
+"q": "Q23016184",
+"n": 16,
+"cs": null,
+"en": "AlphaGo versus Lee Sedol"
+},
+"ChatGPT": {
+"q": "Q115564437",
+"n": 144,
+"cs": "ChatGPT",
+"en": "ChatGPT"
+}
+}

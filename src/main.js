@@ -13,6 +13,7 @@ const CATS = {
   disaster: { name: 'Katastrofy a epidemie', color: '#e08e0b' },
   explore: { name: 'Objevy a výpravy', color: '#17a37a' },
   culture: { name: 'Kultura a stavby', color: '#c2549d' },
+  tech: { name: 'Technika a vynálezy', color: '#0e9fb3' },
 };
 const DIFF = ['languages', 'religions', 'writing', 'printing', 'currency', 'crops', 'epidemics', 'railways', 'electricity'];
 const ROUTES = ['trade', 'voyages'];
@@ -43,7 +44,7 @@ const S = {
   playing: false,
   seenLayers: new Set(),
   closed: new Set(),
-  sideHid: false, panelHid: false,
+  sideHid: false, panelHid: false, legendHid: innerWidth <= 860,
 };
 
 /* ---------- data ---------- */
@@ -937,6 +938,11 @@ function drawOver(t) {
       ctx.beginPath(); ctx.arc(m.x, m.y, rad + 6 + 3 * Math.sin(t / 300), 0, 2 * Math.PI);
       ctx.fillStyle = 'rgba(255,90,60,.16)'; ctx.fill();
     }
+    // průlomový vynález: zlatý prstenec kolem bubliny
+    if (top.big) {
+      ctx.beginPath(); ctx.arc(m.x, m.y, rad + 3.5, 0, 2 * Math.PI);
+      ctx.lineWidth = 3; ctx.strokeStyle = '#f2b705'; ctx.stroke();
+    }
     ctx.beginPath(); ctx.arc(m.x, m.y, rad, 0, 2 * Math.PI);
     ctx.fillStyle = CATS[top.cat].color; ctx.fill();
     ctx.lineWidth = m.items.some((i) => i.e.id === selId) ? 3.5 : 1.6;
@@ -1221,7 +1227,7 @@ function selectEvent(e, fly, zoom) {
 const panelBody = $('#panelBody');
 function evRow(e, showCat) {
   const sub = showCat === true ? CATS[e.cat].name : e.region;
-  return `<li><button data-ev="${esc(e.id)}"><span class="y">${esc(fmtRange(e.y0, e.y1).replace(' – ', '–'))}</span><span class="nm">${esc(e.name)}</span><span class="rg">${esc(sub)}</span></button></li>`;
+  return `<li><button data-ev="${esc(e.id)}"><span class="y">${esc(fmtRange(e.y0, e.y1).replace(' – ', '–'))}</span><span class="nm">${e.big ? '<b class="star" title="Průlomový vynález">★</b> ' : ''}${esc(e.name)}</span><span class="rg">${esc(sub)}</span></button></li>`;
 }
 const evRowCat = (e) => evRow(e, true);
 const backBtn = () => `<button class="back" data-back>‹ ${S.themeBack && S.selected?.type !== 'theme' ? 'Zpět: ' + esc(themeInfo(S.themeBack).name) : 'Zpět na přehled'}</button>`;
@@ -1410,6 +1416,7 @@ function renderPanel() {
     h += `<h2>${esc(e.name)}</h2><div class="when">${esc(fmtRange(e.y0, e.y1))}${e.fz ? ` <span style="font-weight:400;color:var(--mute)">(datace přibližná, ±${e.fz} let)</span>` : ''}</div>`;
     h += `<span class="chip" style="background:${c.color}">${esc(c.name)}</span>`;
     if (e.glob) h += `<span class="chip" style="background:var(--accent)">Celosvětová událost</span>`;
+    if (e.big) h += `<span class="chip" style="background:#f2b705;color:#3a2b00">★ Průlomový vynález</span>`;
     if (e.desc) h += `<p class="desc">${esc(e.desc)}</p>`;
     if (ex && e.cs) h += `<p class="extract">${esc(ex)}</p>`;
     else if (ex && /[áčďéěíňóřšťúůýž]/i.test(ex)) h += `<p class="extract">${esc(ex)}</p><p class="extract-note after">Přeloženo z anglické Wikipedie (česká Wikipedie článek zatím nemá).</p>`;
@@ -1761,30 +1768,58 @@ function layerRow(l) {
   const isNew = from > MIN_Y && !later && !S.seenLayers.has(l.id);
   // na počítači se po najetí myší ukáže, od kdy se vrstva zobrazuje
   const fromTxt = from > MIN_Y ? `<span class="from">od ${esc(fmtYear(from))}</span>` : '';
-  let h = `<label class="opt${later ? ' later' : ''}"><input type="checkbox" data-layer="${l.id}" ${S.layers.has(l.id) ? 'checked' : ''}><span class="dot" style="background:${l.color}"></span>${esc(l.name)}${isNew ? '<span class="new">nové</span>' : ''}${fromTxt}</label>`;
-  if (L && S.layers.has(l.id) && !later) {
-    h += `<div class="legend"><p>${esc(L.desc)}</p>`;
+  const thm = l.id !== 'borders' && l.id !== 'events' ? `<button class="thm" data-theme="layer|${l.id}" title="${esc(l.name)} napříč dějinami" aria-label="${esc(l.name)} napříč dějinami">⇄</button>` : '';
+  return `<div class="optrow"><label class="opt${later ? ' later' : ''}"><input type="checkbox" data-layer="${l.id}" ${S.layers.has(l.id) ? 'checked' : ''}><span class="dot" style="background:${l.color}"></span>${esc(l.name)}${isNew ? '<span class="new">nové</span>' : ''}${fromTxt}</label>${thm}</div>`;
+}
+/* ---------- legenda: jen to, co je zaškrtnuté ve filtrech a zároveň právě vidět na mapě ---------- */
+function legendItems() {
+  const out = [];
+  const sw = (color, name, ring) => `<span><i style="background:${color}${ring ? ';box-shadow:0 0 0 2px #fff,0 0 0 4px #f2b705' : ''}"></i>${esc(name)}</span>`;
+  if (S.layers.has('events') && curEvents.length) {
+    const cats = new Set(curEvents.map((c) => c.e.cat));
+    let h = Object.entries(CATS).filter(([k]) => cats.has(k)).map(([, c]) => sw(c.color, c.name)).join('');
+    if (curEvents.some((c) => c.e.big)) h += sw(CATS.tech.color, 'Průlomový vynález (zlatý kroužek)', true);
+    out.push({ name: 'Události', html: h });
+  }
+  for (const l of LAYER_UI) {
+    if (l.id === 'events' || l.id === 'borders' || !S.layers.has(l.id)) continue;
+    const L = D.layers[l.id];
+    if (!L) continue;
+    let h = '';
     if (l.id === ECO) {
       const used = new Set();
       if (PD) for (const b of curBorders) { const e = polityEco(b); if (e) used.add(e.s); }
-      h += Object.entries(L.sectors).filter(([k]) => !PD || used.has(k)).map(([, g]) => `<span><i style="background:${g.color};border-radius:2px"></i>${esc(g.name)}</span>`).join('');
-      if (S.layers.has(POP)) h += `<span class="dlab">Hustota zalidnění je skrytá – obě vrstvy barví státy.</span>`;
-    }
-    if (l.id === POP) {
-      h += `<div class="densbar" role="img" aria-label="Barevná stupnice hustoty zalidnění od 1 do 800 obyvatel na km²"><i style="background:linear-gradient(90deg,${DENS.map(([, c]) => c).join(',')})"></i><span>1</span><span>8</span><span>50</span><span>300+</span></div>`;
-      h += `<span class="dlab">obyvatel na km² (odhad)</span><span><i style="background:${CITY_COL}"></i>Velká města (velikost = počet obyvatel)</span>`;
+      if (!used.size) continue;
+      h = Object.entries(L.sectors).filter(([k]) => used.has(k)).map(([, g]) => `<span><i style="background:${g.color};border-radius:2px"></i>${esc(g.name)}</span>`).join('');
+    } else if (l.id === POP) {
+      h = `<div class="densbar" role="img" aria-label="Barevná stupnice hustoty zalidnění od 1 do 800 obyvatel na km²"><i style="background:linear-gradient(90deg,${DENS.map(([, c]) => c).join(',')})"></i><span>1</span><span>8</span><span>50</span><span>300+</span></div>`;
+      h += `<span class="dlab">obyvatel na km² (odhad)</span>${sw(CITY_COL, 'Velká města (velikost = počet obyvatel)')}`;
       if (!PD) h += `<span class="dlab">Načítám odhady pro státy…</span>`;
-    }
-    if (l.id !== 'borders') h += `<button class="thm-link" data-theme="layer|${l.id}">${esc(l.name)} napříč dějinami ›</button>`;
-    if (L.groups) {
+    } else if (ROUTES.includes(l.id)) {
+      if (!routesNow().some((r) => r.L === L)) continue;
+    } else if (l.id === SPACE) {
+      if (!spaceNow().length) continue;
+      h = sw(SPACE_COL, 'Kosmodrom; vedle něj mise z daného období');
+    } else {
       const used = new Set(layerItems(L).map((i) => i.g));
       if (l.id === 'railways') for (const x of railsNow()) used.add(x.g);
-      h += Object.entries(L.groups).filter(([k]) => used.has(k)).map(([, g]) => `<span><i style="background:${g.color}"></i>${esc(g.name)}</span>`).join('');
+      if (!used.size) continue;
+      if (L.groups) h = Object.entries(L.groups).filter(([k]) => used.has(k)).map(([, g]) => sw(g.color, g.name)).join('');
     }
-    h += `</div>`;
+    out.push({ name: l.name, color: l.color, desc: L.desc, html: h });
   }
-  return h;
+  return out;
 }
+function renderLegend() {
+  const el = $('#legend'), items = legendItems();
+  el.hidden = !items.length;
+  if (!items.length) return;
+  $('#legendBody').innerHTML = items.map((g) =>
+    `<div class="lgrp"><div class="lhd"${g.desc ? ` title="${esc(g.desc)}"` : ''}>${g.color ? `<span class="dot" style="background:${g.color}"></span>` : ''}${esc(g.name)}</div>${g.html ? `<div class="legend">${g.html}</div>` : ''}</div>`).join('');
+  el.classList.toggle('min', S.legendHid);
+  $('#legendHead').setAttribute('aria-expanded', String(!S.legendHid));
+}
+$('#legendHead').addEventListener('click', () => { S.legendHid = !S.legendHid; renderLegend(); save(); });
 function renderSide() {
   const [w0, w1] = win();
   const cnt = {};
@@ -1803,6 +1838,7 @@ function renderSide() {
     h += `<details class="grp" data-grp="${g.id}" ${S.closed.has(g.id) ? '' : 'open'}><summary>${esc(g.name)}</summary>${body}</details>`;
   }
   $('#groups').innerHTML = h;
+  renderLegend();
 }
 $('#groups').addEventListener('toggle', (ev) => {
   const d = ev.target.closest('details'); if (!d) return;
@@ -2060,7 +2096,7 @@ function readHash() {
   return m ? (m[1] ? -m[2] : +m[2]) : null;
 }
 function save() {
-  try { localStorage.setItem('globus', JSON.stringify({ span: S.span, layers: [...S.layers], cats: [...S.cats], seen: [...S.seenLayers], closed: [...S.closed], sideHid: S.sideHid, panelHid: S.panelHid })); } catch (e) { /* bez úložiště */ }
+  try { localStorage.setItem('globus', JSON.stringify({ span: S.span, layers: [...S.layers], cats: [...S.cats], allCats: Object.keys(CATS), seen: [...S.seenLayers], closed: [...S.closed], sideHid: S.sideHid, panelHid: S.panelHid, legendHid: S.legendHid })); } catch (e) { /* bez úložiště */ }
 }
 function restore() {
   try {
@@ -2069,9 +2105,12 @@ function restore() {
     S.span = s.span || S.span;
     S.layers = new Set(s.layers || S.layers);
     S.cats = new Set(s.cats || S.cats);
+    // nově přidané kategorie (které uložený stav ještě nezná) zapnout
+    if (s.cats) for (const k of Object.keys(CATS)) if (!(s.allCats || ['war', 'politics', 'state', 'disaster', 'explore', 'culture']).includes(k)) S.cats.add(k);
     S.seenLayers = new Set(s.seen || []);
     S.closed = new Set(s.closed || []);
     S.sideHid = !!s.sideHid; S.panelHid = !!s.panelHid;
+    if (s.legendHid != null && innerWidth > 860) S.legendHid = !!s.legendHid; // na mobilu začíná legenda sbalená
   } catch (e) { /* bez úložiště */ }
 }
 addEventListener('hashchange', () => { const y = readHash(); if (y != null && y !== S.year) setYear(y); });
@@ -2111,7 +2150,7 @@ async function init() {
   D.names = names;
   D.borderYears = manifest.borders;
   const evs = await getJSON('data/events.json', (n) => { pct.textContent = `${(n / 1048576).toFixed(1)} MB`; });
-  D.events = evs.map((a) => ({ id: a[0], cat: a[1], name: a[2], y0: a[3], y1: a[4], fz: a[5], lon: a[6], lat: a[7], spread: a[8], sl: a[9], desc: a[10], cs: a[11], en: a[12], glob: a[13], t: a[14] ?? -1, region: region(a[6], a[7]) }));
+  D.events = evs.map((a) => ({ id: a[0], cat: a[1], name: a[2], y0: a[3], y1: a[4], fz: a[5], lon: a[6], lat: a[7], spread: a[8], sl: a[9], desc: a[10], cs: a[11], en: a[12], glob: a[13], t: a[14] ?? -1, big: a[15] || 0, region: region(a[6], a[7]) }));
   for (const e of D.events) byId.set(e.id, e);
   const [ls, types] = await Promise.all([Promise.all(LAYER_FILES.map((f) => getJSON(`data/layers/${f}.json`))), getJSON('data/types.json').catch(() => null)]);
   D.types = types;
