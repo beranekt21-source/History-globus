@@ -553,7 +553,7 @@ function drawBase() {
   if (S.layers.has('borders') || dens || eco) {
     // výplň i hranice ořízneme podle pevniny, aby pobřeží bylo hladké
     ctx.save();
-    if (!interacting) { ctx.beginPath(); landPath(land); ctx.clip(); } // při otáčení bez ořezu podle pobřeží (rychlejší)
+    ctx.beginPath(); landPath(land); ctx.clip(); // výplně jen na pevnině (hranice států zasahují i do moře)
     // výplně stejné barvy kreslíme jednou cestou; při otáčení zjednodušené tvary
     const lo = interacting, geo = (b) => (lo ? lowFeature(b) : b.f);
     const minA = lo ? 3 / proj.scale() ** 2 : 1e-7; // při otáčení vynechat území menší než pár pixelů
