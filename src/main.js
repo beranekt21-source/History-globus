@@ -130,7 +130,7 @@ function startFade(ms) {
   fadeC.style.transition = 'none';
   fctx.setTransform(1, 0, 0, 1, 0, 0);
   fctx.clearRect(0, 0, fadeC.width, fadeC.height);
-  fctx.drawImage(base, 0, 0); fctx.drawImage(over, 0, 0);
+  fctx.drawImage(base, 0, 0, fadeC.width, fadeC.height); fctx.drawImage(over, 0, 0);
   fadeC.style.opacity = '1';
 }
 // rozplynout až po vykreslení nového stavu (o dva snímky později)
@@ -152,9 +152,9 @@ function stopFade() {
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = innerWidth; H = innerHeight;
-  for (const c of [base, over, fadeC]) { c.width = W * DPR; c.height = H * DPR; }
+  for (const c of [base, over, fadeC]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
   requestAnimationFrame(() => drawTimeline());
-  const timeH = $('#time').offsetHeight;
+  const timeH = (TIME_H = $('#time').offsetHeight);
   document.documentElement.style.setProperty('--timeH', timeH + 'px');
   if (W <= 860) {
     // telefon: glóbus co největší do volného místa mezi hlavičkou a dolními panely
@@ -170,8 +170,9 @@ function resize() {
   }
   dirty = true;
 }
+let TIME_H = 0;
 function updateProj() {
-  const timeH = $('#time').offsetHeight;
+  const timeH = TIME_H;
   let cy = (H - timeH) / 2 + 10;
   if (MOB) {
     const target = W <= 600 && !$('#panel').classList.contains('min') ? MOB.cyOpen : MOB.cy;
@@ -180,7 +181,7 @@ function updateProj() {
     if (!MOB.anim) MOB.cur = target;
     cy = MOB.cur;
   }
-  proj.rotate([S.rot[0], S.rot[1], 0]).scale(R0 * S.zoom).translate([W / 2, cy]);
+  proj.rotate([S.rot[0], S.rot[1], 0]).scale(R0 * S.zoom).translate([W / 2, cy]).precision(interacting ? 2.5 : 0.7);
 }
 const center = () => [-S.rot[0], -S.rot[1]];
 const visible = (lon, lat) => geoDistance([lon, lat], center()) < Math.PI / 2 - 0.02;
@@ -257,6 +258,47 @@ async function loadBorders(by) {
   }
   D.borders.set(by, feats);
   return feats;
+}
+// zjednodušená hranice pro otáčení (Douglas–Peucker ve stupních); když by se tvar pokazil, zůstane původní
+function simplifyRing(r, tol) {
+  if (r.length < 8) return r;
+  const keep = new Uint8Array(r.length); keep[0] = keep[r.length - 1] = 1;
+  const st = [[0, r.length - 1]];
+  while (st.length) {
+    const [a, b] = st.pop();
+    let md = 0, mi = -1;
+    const [ax, ay] = r[a], [bx, by] = r[b], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-12;
+    for (let i = a + 1; i < b; i++) {
+      const t = Math.max(0, Math.min(1, ((r[i][0] - ax) * dx + (r[i][1] - ay) * dy) / l2));
+      const ex = ax + t * dx - r[i][0], ey = ay + t * dy - r[i][1], d = ex * ex + ey * ey;
+      if (d > md) { md = d; mi = i; }
+    }
+    if (md > tol * tol) { keep[mi] = 1; st.push([a, mi], [mi, b]); }
+  }
+  const out = r.filter((_, i) => keep[i]);
+  return out.length >= 4 ? out : null;
+}
+function lowFeature(b) {
+  const lv = S.zoom < 1.6 ? 0 : 1, tol = lv ? 0.1 : 0.3;
+  b.fls ||= [undefined, undefined];
+  if (b.fls[lv] !== undefined) return b.fls[lv] || b.f;
+  const g = b.f.geometry;
+  const poly = (p) => { const rs = p.map((r) => simplifyRing(r, tol)); return rs[0] ? rs.filter(Boolean) : null; };
+  let ng = null;
+  if (g.type === 'Polygon') { const p = poly(g.coordinates); if (p) ng = { type: 'Polygon', coordinates: p }; }
+  else if (g.type === 'MultiPolygon') { const ps = g.coordinates.map(poly).filter(Boolean); if (ps.length) ng = { type: 'MultiPolygon', coordinates: ps }; }
+  const f = ng && { type: 'Feature', geometry: ng, properties: {} };
+  const a = f ? geoArea(f) : 0;
+  b.fls[lv] = f && a < 2 * Math.PI && Math.abs(a - b.area) <= Math.max(b.area * 0.3, 2e-5) ? f : null;
+  return b.fls[lv] || b.f;
+}
+// úhlový poloměr území kolem bodu popisku (pro vynechání území na odvrácené straně)
+function capOf(b) {
+  if (b.cap != null) return b.cap;
+  let m = 0;
+  const g = b.f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+  for (const p of polys) for (const pt of p[0] || []) { const d = geoDistance(b.c, pt); if (d > m) m = d; }
+  return (b.cap = polys.length ? m + 0.01 : Math.PI);
 }
 function rewind(g) {
   const rev = (ring) => ring.slice().reverse();
@@ -371,28 +413,66 @@ function drawMergedBlobs(ctx) {
   if (!buckets.length) return;
   const pw = Math.round(W * DPR), ph = Math.round(H * DPR);
   if (tcan.width !== pw || tcan.height !== ph) { tcan.width = pw; tcan.height = ph; }
+  const lo = interacting; // při otáčení hrubší kružnice a bez obrysu
   for (const bk of buckets) {
-    tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.clearRect(0, 0, pw, ph);
+    // jen obdélník, který skupina skutečně zabírá (místo celé plochy)
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const o of bk.list) {
+      if (!visible(o.c[0], o.c[1])) { x0 = 0; y0 = 0; x1 = W; y1 = H; break; }
+      const [x, y] = proj(o.c);
+      x0 = Math.min(x0, x - o.rr); y0 = Math.min(y0, y - o.rr); x1 = Math.max(x1, x + o.rr); y1 = Math.max(y1, y + o.rr);
+    }
+    const bx = Math.max(0, Math.floor((x0 - 4) * DPR)), by = Math.max(0, Math.floor((y0 - 4) * DPR));
+    const bw = Math.min(pw, Math.ceil((x1 + 4) * DPR)) - bx, bh = Math.min(ph, Math.ceil((y1 + 4) * DPR)) - by;
+    if (bw <= 0 || bh <= 0) continue;
+    if (lo) {
+      // při otáčení přímo jednou výplní (nenulové vinutí: překryvy se nesčítají)
+      ctx.beginPath(); for (const o of bk.list) pathB(circleGeo(o.c, o.deg, true));
+      ctx.globalAlpha = bk.a * 0.9; ctx.fillStyle = bk.col; ctx.fill(); ctx.globalAlpha = 1;
+      continue;
+    }
+    tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.clearRect(bx, by, bw, bh);
     tctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     // 1) celé území tmavší barvou (z něj zbude obrys), 2) vnitřek o kousek menší
     tctx.beginPath();
-    for (const o of bk.list) pathT(geoCircle().center(o.c).radius(o.deg).precision(o.deg > 6 ? 4 : 8)());
-    tctx.fillStyle = shade(bk.col, 0.62); tctx.fill();
-    tctx.beginPath();
-    for (const o of bk.list) pathT(geoCircle().center(o.c).radius(Math.max(0.01, o.deg - 1.8 * k)).precision(o.deg > 6 ? 4 : 8)());
-    tctx.fillStyle = bk.col; tctx.fill();
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = bk.a; ctx.drawImage(tcan, 0, 0); ctx.restore();
+    for (const o of bk.list) pathT(circleGeo(o.c, o.deg, lo));
+    tctx.fillStyle = lo ? bk.col : shade(bk.col, 0.62); tctx.fill();
+    if (!lo) {
+      tctx.beginPath();
+      for (const o of bk.list) pathT(circleGeo(o.c, Math.max(0.01, o.deg - 1.8 * k), false));
+      tctx.fillStyle = bk.col; tctx.fill();
+    }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = bk.a; ctx.drawImage(tcan, bx, by, bw, bh, bx, by, bw, bh); ctx.restore();
   }
+}
+// kružnice na kouli se při otáčení nemění – ukládáme je (klíč: střed a poloměr)
+const circleCache = new Map();
+function circleGeo(c, deg, lo) {
+  const prec = lo ? (deg > 6 ? 8 : 15) : deg > 6 ? 4 : 8;
+  const key = `${c[0]},${c[1]},${deg.toFixed(3)},${prec}`;
+  let g = circleCache.get(key);
+  if (!g) {
+    if (circleCache.size > 6000) circleCache.clear();
+    g = geoCircle().center(c).radius(deg).precision(prec)();
+    circleCache.set(key, g);
+  }
+  return g;
 }
 
 /* ---------- kreslení: podklad ---------- */
 let dirty = true, interacting = false, curBorders = [], curBorderYear = null;
 
+const PT = {};
+const mark = (k, t0) => { if (PERF) PT[k] = (PT[k] || 0) + performance.now() - t0; return performance.now(); };
 function drawBase() {
+  let t0 = performance.now();
   updateProj();
   const dark = isDark();
   const ctx = bctx;
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // při otáčení kreslíme podklad v nižším rozlišení (4× méně pixelů na displeji s vysokou hustotou)
+  const bd = interacting && DPR > 1.25 ? 1 : DPR;
+  if (base.width !== Math.round(W * bd)) { base.width = Math.round(W * bd); base.height = Math.round(H * bd); }
+  ctx.setTransform(bd, 0, 0, bd, 0, 0);
   ctx.clearRect(0, 0, W, H);
   const [cx, cy] = proj.translate(), r = proj.scale();
 
@@ -404,20 +484,11 @@ function drawBase() {
       ctx.fillRect(x, y, i % 7 === 0 ? 1.6 : 1, i % 7 === 0 ? 1.6 : 1);
     }
   }
-  const glob = globalNow();
-  const pulse = glob.length && !reduced ? 0.5 + 0.5 * Math.sin(performance.now() / 600) : 0;
   const atm = ctx.createRadialGradient(cx, cy, r * 0.95, cx, cy, r * 1.12);
   atm.addColorStop(0, dark ? 'rgba(90,160,255,.35)' : 'rgba(80,140,200,.35)');
   atm.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = atm;
   ctx.beginPath(); ctx.arc(cx, cy, r * 1.3, 0, 2 * Math.PI); ctx.fill();
-  if (glob.length) {
-    // celosvětová událost: jen tenký pulzující prstenec kolem glóbu
-    ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, 2 * Math.PI);
-    ctx.strokeStyle = `rgba(255,90,60,${(0.45 + 0.3 * pulse).toFixed(3)})`; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, cy, r + 9, 0, 2 * Math.PI);
-    ctx.strokeStyle = `rgba(255,90,60,${(0.12 + 0.1 * pulse).toFixed(3)})`; ctx.lineWidth = 5; ctx.stroke();
-  }
 
   // oceán se stínováním
   const oc = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
@@ -429,12 +500,14 @@ function drawBase() {
   ctx.beginPath(); pathB(geoGraticule10());
   ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 0.6; ctx.stroke();
 
+  t0 = mark('sky', t0);
   // pevnina
   const land = interacting && S.zoom < 3 ? D.land110 : D.land50;
   ctx.beginPath(); pathB(land);
   ctx.fillStyle = dark ? '#7c735d' : '#e3d6b4'; ctx.fill();
   ctx.strokeStyle = dark ? '#4d4738' : '#b9a983'; ctx.lineWidth = 0.6; ctx.stroke();
 
+  t0 = mark('land', t0);
   // říše (při vrstvě obyvatel obarvené podle hustoty zalidnění)
   const eco = ecoOn(), dens = !eco && popDensOn();
   const SEC = eco ? D.layers[ECO].sectors : null;
@@ -442,26 +515,40 @@ function drawBase() {
     // výplň i hranice ořízneme podle pevniny, aby pobřeží bylo hladké
     ctx.save();
     ctx.beginPath(); pathB(land); ctx.clip();
-    for (const b of curBorders) {
-      if (b.area < 1e-7) continue;
+    // výplně stejné barvy kreslíme jednou cestou; při otáčení zjednodušené tvary
+    const lo = interacting && S.zoom < 3, geo = (b) => (lo ? lowFeature(b) : b.f);
+    const rot = proj.rotate(), ctr = [-rot[0], -rot[1]];
+    const minA = lo ? 3 / proj.scale() ** 2 : 1e-7; // při otáčení vynechat území menší než pár pixelů
+    const shown = curBorders.filter((b) => b.area >= minA && geoDistance(b.c, ctr) < Math.PI / 2 + capOf(b));
+    const byCol = new Map();
+    for (const b of shown) {
       const pp = dens ? polityPop(b) : null, ee = eco ? polityEco(b) : null;
       if ((dens && !pp) || (eco && !ee)) continue;
-      ctx.beginPath(); pathB(b.f);
-      ctx.fillStyle = eco ? SEC[ee.s].color : dens ? densColor(pp.dens) : polityColor(b.colorKey, dark);
-      ctx.globalAlpha = eco ? (dark ? 0.72 : 0.78) : dens ? (dark ? 0.78 : 0.86) : thematicOn() ? 0.38 : 0.62; ctx.fill(); ctx.globalAlpha = 1;
+      const col = eco ? SEC[ee.s].color : dens ? densColor(pp.dens) : polityColor(b.colorKey, dark);
+      if (!byCol.has(col)) byCol.set(col, []);
+      byCol.get(col).push(b);
     }
+    ctx.globalAlpha = eco ? (dark ? 0.72 : 0.78) : dens ? (dark ? 0.78 : 0.86) : thematicOn() ? 0.38 : 0.62;
+    for (const [col, list] of byCol) { ctx.beginPath(); for (const b of list) pathB(geo(b)); ctx.fillStyle = col; ctx.fill(); }
+    ctx.globalAlpha = 1;
     if ((dens || eco) && S.selected?.type === 'polity' && curBorders.includes(S.selected.b)) {
       ctx.beginPath(); pathB(S.selected.b.f); ctx.strokeStyle = dark ? '#fff' : '#2a1a10'; ctx.lineWidth = 2.2; ctx.stroke();
     }
-    if (!S.layers.has('borders')) for (const b of curBorders) {
-      ctx.beginPath(); pathB(b.f); ctx.strokeStyle = dark ? 'rgba(0,0,0,.35)' : 'rgba(70,40,20,.28)'; ctx.lineWidth = 0.6; ctx.stroke();
-    }
-    else for (const b of curBorders) {
-      ctx.beginPath(); pathB(b.f);
-      if (b.prec >= 3) { ctx.strokeStyle = dark ? 'rgba(0,0,0,.55)' : 'rgba(60,45,30,.6)'; ctx.lineWidth = 0.9; ctx.stroke(); }
-      else {
-        // nejistá hranice = rozmazaná čára
-        ctx.strokeStyle = dark ? 'rgba(0,0,0,.18)' : 'rgba(60,45,30,.16)'; ctx.lineWidth = b.prec === 2 ? 3 : 5; ctx.stroke();
+    if (!S.layers.has('borders')) {
+      ctx.beginPath(); for (const b of shown) pathB(geo(b)); ctx.strokeStyle = dark ? 'rgba(0,0,0,.35)' : 'rgba(70,40,20,.28)'; ctx.lineWidth = 0.6; ctx.stroke();
+    } else if (lo) {
+      // při otáčení všechny hranice jednou tenkou čarou
+      ctx.beginPath(); for (const b of shown) pathB(geo(b)); ctx.strokeStyle = dark ? 'rgba(0,0,0,.45)' : 'rgba(60,45,30,.5)'; ctx.lineWidth = 0.8; ctx.stroke();
+    } else {
+      // hranice po skupinách přesnosti, každá skupina jednou cestou
+      const path = (list) => { ctx.beginPath(); for (const b of list) pathB(b.f); };
+      const sure = shown.filter((b) => b.prec >= 3), p2 = shown.filter((b) => b.prec === 2), p1 = shown.filter((b) => b.prec < 2);
+      if (sure.length) { path(sure); ctx.strokeStyle = dark ? 'rgba(0,0,0,.55)' : 'rgba(60,45,30,.6)'; ctx.lineWidth = 0.9; ctx.stroke(); }
+      // nejistá hranice = rozmazaná čára
+      for (const [list, w] of [[p2, 3], [p1, 5]]) {
+        if (!list.length) continue;
+        path(list);
+        ctx.strokeStyle = dark ? 'rgba(0,0,0,.18)' : 'rgba(60,45,30,.16)'; ctx.lineWidth = w; ctx.stroke();
         ctx.strokeStyle = dark ? 'rgba(0,0,0,.3)' : 'rgba(60,45,30,.3)'; ctx.lineWidth = 0.7; ctx.stroke();
       }
     }
@@ -473,7 +560,9 @@ function drawBase() {
 
   // tematické vrstvy (skvrny): skvrny jedné skupiny se slijí do jednoho území
   // se společným obrysem – překryvy netmavnou a obrysy se nekříží
+  t0 = mark('borders', t0);
   drawMergedBlobs(ctx);
+  t0 = mark('blobs', t0);
 
   // počet obyvatel: velká města (státy jsou obarvené výše)
   const pn = popNow();
@@ -504,6 +593,7 @@ function drawBase() {
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI); ctx.fill();
   }
 
+  t0 = mark('popev', t0);
   // stín na odvrácené straně
   const sh = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.5, cx, cy, r);
   sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, dark ? 'rgba(0,0,0,.45)' : 'rgba(0,20,40,.25)');
@@ -511,6 +601,7 @@ function drawBase() {
 
   // popisky říší
   if (S.layers.has('borders') && !interacting) drawPolityLabels(ctx, dark);
+  mark('rest', t0);
 }
 const thematicOn = () => DIFF.some((id) => S.layers.has(id));
 function hexA(hex, a) {
@@ -704,6 +795,14 @@ function drawOver(t) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, W, H);
   labelBoxes = labelBoxes.filter((b) => b.base);
+  // celosvětová událost: tenký pulzující prstenec kolem glóbu (v popředí, aby se podklad nemusel stále překreslovat)
+  if (globalNow().length) {
+    const [cx, cy] = proj.translate(), r = proj.scale(), pulse = reduced ? 0 : 0.5 + 0.5 * Math.sin(t / 600);
+    ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, 2 * Math.PI);
+    ctx.strokeStyle = `rgba(255,90,60,${(0.45 + 0.3 * pulse).toFixed(3)})`; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r + 9, 0, 2 * Math.PI);
+    ctx.strokeStyle = `rgba(255,90,60,${(0.12 + 0.1 * pulse).toFixed(3)})`; ctx.lineWidth = 5; ctx.stroke();
+  }
 
   // obchodní cesty
   routeHits = [];
@@ -897,18 +996,22 @@ function arrow(ctx, a, b, s) {
 }
 
 /* ---------- hlavní smyčka ---------- */
+const PERF = /[?&]perf/.test(location.search) ? (window.__perf = []) : null;
 function frame(t) {
   const animating = ROUTES.some((id) => S.layers.has(id)) || globalNow().length || flight;
   if (flight) stepFlight(t);
   if (dirty) {
+    const p0 = performance.now();
     labelBoxes = [];
     drawBase();
+    const p1 = performance.now();
     labelBoxes.forEach((b) => (b.base = true));
     layoutMarkers();
+    const p2 = performance.now();
     dirty = !!MOB?.anim; // glóbus na telefonu ještě dojíždí nad/pod panel
     drawOver(t);
+    if (PERF) { PERF.push([p1 - p0, p2 - p1, performance.now() - p2, interacting, { ...PT }]); for (const k in PT) PT[k] = 0; }
   } else if (animating && !reduced) {
-    if (globalNow().length) { labelBoxes = []; drawBase(); labelBoxes.forEach((b) => (b.base = true)); }
     drawOver(t);
   }
   requestAnimationFrame(frame);
@@ -1882,7 +1985,7 @@ async function init() {
   else { setHidden($('#sideWrap'), $('#sideTab'), S.sideHid); setHidden($('#panel'), $('#panelTab'), S.panelHid); }
   $('#span').value = String(S.span);
   renderEras();
-  const ro = new ResizeObserver(resize); ro.observe(document.body);
+  const ro = new ResizeObserver(resize); ro.observe(document.body); ro.observe($('#time'));
   resize();
   const pct = $('#loadPct');
   const [manifest, l110, l50, names] = await Promise.all([
