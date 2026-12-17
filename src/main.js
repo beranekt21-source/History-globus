@@ -1087,13 +1087,20 @@ function stepFlight(t) {
 
 /* ---------- ovládání myší a dotykem ---------- */
 const ptrs = new Map();
-let drag = null, moved = 0, pinch0 = null;
+let drag = null, moved = 0, pinch0 = null, tapZoom = null, lastTap = null, lastTouchZoom = -1e9;
 over.addEventListener('pointerdown', (ev) => {
   if ($('#sideWrap').classList.contains('open')) { $('#sideWrap').classList.remove('open'); $('#btnLayers').setAttribute('aria-expanded', 'false'); }
   over.setPointerCapture(ev.pointerId);
   ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
   flight = null;
-  if (ptrs.size === 1) { drag = { x: ev.clientX, y: ev.clientY }; moved = 0; }
+  if (ptrs.size === 1) {
+    drag = { x: ev.clientX, y: ev.clientY }; moved = 0; tapZoom = null;
+    // druhé klepnutí hned po prvním: tažením nahoru se přibližuje, dolů oddaluje
+    if (ev.pointerType !== 'mouse' && lastTap && ev.timeStamp - lastTap.t < 320 && Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) < 40) {
+      tapZoom = { y: ev.clientY, z: S.zoom, x: ev.clientX }; drag = null;
+    }
+  }
+  if (ptrs.size === 2) tapZoom = null;
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: S.zoom }; }
 });
 over.addEventListener('pointermove', (ev) => {
@@ -1103,6 +1110,13 @@ over.addEventListener('pointermove', (ev) => {
     const [a, b] = [...ptrs.values()];
     S.zoom = clampZoom(pinch0.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch0.d);
     interacting = true; dirty = true; moved = 99; stopFade(); return;
+  }
+  if (tapZoom && ptrs.size === 1) {
+    const dy = ev.clientY - tapZoom.y;
+    moved = Math.max(moved, Math.abs(dy));
+    if (moved < 4) return;
+    S.zoom = clampZoom(tapZoom.z * Math.exp(-dy * 0.009));
+    interacting = true; dirty = true; stopFade(); return;
   }
   if (!drag) return;
   const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
@@ -1119,8 +1133,15 @@ function endPtr(ev) {
   if (ptrs.size < 2) pinch0 = null;
   if (ptrs.size === 0) {
     over.classList.remove('drag');
-    if (moved < 4 && drag) click(ev.clientX, ev.clientY);
-    drag = null;
+    if (tapZoom) {
+      // dvojklepnutí bez tažení = přiblížit na místo
+      if (moved < 4) { const p = proj.invert([tapZoom.x, tapZoom.y]); if (p) flyTo(p[0], p[1], clampZoom(S.zoom * 2)); }
+      lastTap = null; lastTouchZoom = ev.timeStamp;
+    } else if (moved < 4 && drag) {
+      click(ev.clientX, ev.clientY);
+      lastTap = ev.pointerType !== 'mouse' ? { t: ev.timeStamp, x: ev.clientX, y: ev.clientY } : null;
+    } else lastTap = null;
+    drag = null; tapZoom = null;
     if (interacting) { interacting = false; dirty = true; }
   }
 }
@@ -1134,6 +1155,7 @@ over.addEventListener('wheel', (ev) => {
 }, { passive: false });
 let wheelT;
 over.addEventListener('dblclick', (ev) => {
+  if (ev.timeStamp - lastTouchZoom < 600) return; // dotykové dvojklepnutí už obslouženo výše
   const p = proj.invert([ev.clientX, ev.clientY]);
   if (p) flyTo(p[0], p[1], clampZoom(S.zoom * 2));
 });
@@ -1655,7 +1677,54 @@ function openPanel() {
   $('#panel').classList.remove('min'); dirty = true;
   if (S.panelHid) { S.panelHid = false; setHidden($('#panel'), $('#panelTab'), false); }
 }
-$('#panelToggle').addEventListener('click', () => { $('#panel').classList.toggle('min'); dirty = true; });
+let gripDragged = 0;
+$('#panelToggle').addEventListener('click', () => {
+  if (performance.now() - gripDragged < 400) return; // po stažení prstem už neklikat
+  $('#panel').classList.toggle('min'); dirty = true;
+});
+/* mobil: panel podrobností jde stáhnout dolů / vytáhnout nahoru prstem (za úchyt, nebo za obsah, když je odscrollovaný nahoru) */
+(() => {
+  const panel = $('#panel'), body = $('#panelBody'), grip = $('#panelToggle');
+  let sw = null;
+  const start = (y, fromBody) => {
+    if (innerWidth > 860) return;
+    const open = !panel.classList.contains('min');
+    if (fromBody && (!open || body.scrollTop > 0)) return;
+    body.style.transition = 'none';
+    if (!open) { panel.classList.remove('min'); body.style.maxHeight = '0px'; body.style.overflow = 'hidden'; }
+    const full = body.scrollHeight, h = Math.min(full, open ? body.offsetHeight : innerHeight * 0.46 - grip.offsetHeight);
+    sw = { y, open, h, cur: open ? h : 0, last: y, t: performance.now(), v: 0, act: !fromBody, moved: 0 };
+  };
+  const move = (y, ev) => {
+    if (!sw) return;
+    const dy = y - sw.y;
+    if (!sw.act) { if (dy > 8) { sw.act = true; sw.y = y; } else if (dy < -4) { cancel(); return; } else return; }
+    ev?.cancelable && ev.preventDefault();
+    const now = performance.now();
+    sw.v = (y - sw.last) / Math.max(1, now - sw.t); sw.last = y; sw.t = now;
+    sw.moved = Math.max(sw.moved, Math.abs(dy));
+    sw.cur = Math.max(0, Math.min(sw.h, (sw.open ? sw.h : 0) - (y - sw.y)));
+    body.style.maxHeight = sw.cur + 'px'; body.style.overflow = 'hidden';
+  };
+  const cancel = () => { if (!sw) return; const o = sw.open; sw = null; body.style.cssText = ''; panel.classList.toggle('min', !o); };
+  const end = () => {
+    if (!sw) return;
+    const s = sw; sw = null;
+    if (s.moved < 6) { body.style.cssText = ''; panel.classList.toggle('min', !s.open); return; }
+    gripDragged = performance.now();
+    // rozhodne směr tahu (rychlé švihnutí) nebo to, jestli je panel víc než z poloviny venku
+    const open = Math.abs(s.v) > 0.3 ? s.v < 0 : s.cur > s.h / 2;
+    body.style.transition = 'max-height .2s ease-out';
+    body.style.maxHeight = (open ? s.h : 0) + 'px';
+    setTimeout(() => { body.style.cssText = ''; panel.classList.toggle('min', !open); dirty = true; }, 210);
+  };
+  grip.addEventListener('touchstart', (e) => start(e.touches[0].clientY, false), { passive: true });
+  body.addEventListener('touchstart', (e) => start(e.touches[0].clientY, true), { passive: true });
+  for (const el of [grip, body]) {
+    el.addEventListener('touchmove', (e) => move(e.touches[0].clientY, e), { passive: false });
+    el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+  }
+})();
 
 /* ---------- levý panel: vrstvy a kategorie ---------- */
 const LAYER_UI = [
