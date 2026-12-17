@@ -183,7 +183,7 @@ function landParts(fc) {
       const pf = { type: 'Feature', geometry: { type: 'Polygon', coordinates: p } };
       const c = geoCentroid(pf); let cap = 0;
       for (const pt of p[0]) { const dd = geoDistance(c, pt); if (dd > cap) cap = dd; }
-      out.push({ f: pf, c, cap: cap + 0.01 });
+      out.push({ f: pf, c, cap: cap + 0.01, a: geoArea(pf) });
     }
   }
   return (fc._parts = out);
@@ -196,8 +196,15 @@ function landPath(fc) {
     if (!interacting) { pathB(p.f); continue; }
     p.lo ||= [];
     if (p.lo[lv] === undefined) {
-      const r = p.f.geometry.coordinates.map((ring) => simplifyRing(ring, simpTol(lv))).filter(Boolean);
-      p.lo[lv] = r.length && r[0] === p.f.geometry.coordinates[0].length ? p.f : r.length ? { type: 'Feature', geometry: { type: 'Polygon', coordinates: r } } : null;
+      // vnější obrys musí zůstat; zjednodušený tvar se použije, jen když má zhruba stejnou plochu
+      // (jinak by se mohl „obrátit“ a pokrýt celý glóbus – moře by zhnědlo)
+      const rs = p.f.geometry.coordinates.map((ring) => simplifyRing(ring, simpTol(lv)));
+      if (!rs[0]) p.lo[lv] = null;
+      else {
+        const f = { type: 'Feature', geometry: { type: 'Polygon', coordinates: rs.filter(Boolean) } };
+        const a = geoArea(f);
+        p.lo[lv] = a < 2 * Math.PI && Math.abs(a - p.a) <= Math.max(p.a * 0.3, 2e-5) ? f : p.f;
+      }
     }
     if (p.lo[lv]) pathB(p.lo[lv]);
   }
