@@ -213,7 +213,7 @@ function updateProj() {
   const timeH = TIME_H;
   let cy = (H - timeH) / 2 + 10;
   if (MOB) {
-    const target = W <= 600 && !$('#panel').classList.contains('min') ? MOB.cyOpen : MOB.cy;
+    const target = MOB.cy; // glóbus zůstává na místě i při otevření panelu
     MOB.cur = MOB.cur == null ? target : MOB.cur + (target - MOB.cur) * 0.22;
     MOB.anim = Math.abs(target - MOB.cur) > 0.5;
     if (!MOB.anim) MOB.cur = target;
@@ -1095,7 +1095,7 @@ over.addEventListener('pointerdown', (ev) => {
   flight = null;
   if (ptrs.size === 1) {
     drag = { x: ev.clientX, y: ev.clientY }; moved = 0; tapZoom = null;
-    // druhé klepnutí hned po prvním: tažením nahoru se přibližuje, dolů oddaluje
+    // druhé klepnutí hned po prvním: tažením dolů se přibližuje, nahoru oddaluje
     if (ev.pointerType !== 'mouse' && lastTap && ev.timeStamp - lastTap.t < 320 && Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) < 40) {
       tapZoom = { y: ev.clientY, z: S.zoom, x: ev.clientX }; drag = null;
     }
@@ -1115,7 +1115,7 @@ over.addEventListener('pointermove', (ev) => {
     const dy = ev.clientY - tapZoom.y;
     moved = Math.max(moved, Math.abs(dy));
     if (moved < 4) return;
-    S.zoom = clampZoom(tapZoom.z * Math.exp(-dy * 0.009));
+    S.zoom = clampZoom(tapZoom.z * Math.exp(dy * 0.009));
     interacting = true; dirty = true; stopFade(); return;
   }
   if (!drag) return;
