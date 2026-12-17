@@ -1757,10 +1757,12 @@ function layerRow(l) {
   const L = D.layers[l.id];
   const from = l.from ?? L?.from ?? MIN_Y;
   const [, w1] = win();
-  if (w1 < from) return ''; // vrstva se objeví až s příslušnou dobou
-  const isNew = from > MIN_Y && !S.seenLayers.has(l.id);
-  let h = `<label class="opt"><input type="checkbox" data-layer="${l.id}" ${S.layers.has(l.id) ? 'checked' : ''}><span class="dot" style="background:${l.color}"></span>${esc(l.name)}${isNew ? '<span class="new">nové</span>' : ''}</label>`;
-  if (L && S.layers.has(l.id)) {
+  const later = w1 < from; // vrstva zatím nemá co ukázat – v nabídce zůstává, jen ztlumená
+  const isNew = from > MIN_Y && !later && !S.seenLayers.has(l.id);
+  // na počítači se po najetí myší ukáže, od kdy se vrstva zobrazuje
+  const fromTxt = from > MIN_Y ? `<span class="from">od ${esc(fmtYear(from))}</span>` : '';
+  let h = `<label class="opt${later ? ' later' : ''}"><input type="checkbox" data-layer="${l.id}" ${S.layers.has(l.id) ? 'checked' : ''}><span class="dot" style="background:${l.color}"></span>${esc(l.name)}${isNew ? '<span class="new">nové</span>' : ''}${fromTxt}</label>`;
+  if (L && S.layers.has(l.id) && !later) {
     h += `<div class="legend"><p>${esc(L.desc)}</p>`;
     if (l.id === ECO) {
       const used = new Set();

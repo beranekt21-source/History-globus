@@ -63,6 +63,11 @@ details.grp:not([open]) summary::after{content:"▸"}
 .opt .dot{width:9px;height:9px;border-radius:50%;flex:none}
 .opt .cnt{margin-left:auto;color:var(--mute);font-size:11px}
 .opt .new{margin-left:auto;background:var(--accent);color:#fff;border-radius:999px;font-size:10px;padding:0 6px;font-weight:600;animation:pop 1.2s ease 3}
+.opt .from{display:none;margin-left:auto;color:var(--mute);font-size:11px;white-space:nowrap}
+.opt .new+.from{margin-left:6px}
+.opt.later{color:var(--mute)}
+.opt.later .dot{opacity:.5}
+@media (hover:hover) and (min-width:861px){.opt:hover .from{display:inline}}
 .legend{margin:0 0 4px 23px;font-size:11.5px;line-height:1.3;color:var(--mute);display:grid;gap:1px}
 .legend span{display:flex;gap:6px;align-items:center}
 .legend i{width:9px;height:9px;border-radius:50%;flex:none}
