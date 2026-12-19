@@ -1638,6 +1638,11 @@ async function panelAction(b) {
     const e = byId.get(b.dataset.ev);
     if (e) { ensureVisible(e); selectEvent(e, true); }
   }
+  if (b.dataset.lang) {
+    const L = D.layers.languages, it = L?.items.find((x) => x.n === b.dataset.lang);
+    if (it) { S.selected = { type: 'item', it, L }; renderPanel(); openPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.6)); dirty = true; }
+    return;
+  }
   if (b.dataset.item) {
     const [lid, n] = b.dataset.item.split('|');
     const L = D.layers[lid], it = L?.items.find((x) => x.n === n);
@@ -1683,6 +1688,9 @@ const RANKS = {
     { id: 'dens', name: 'Hustota', note: 'Nejhustěji zalidněné státy (obyvatel na km², odhad).' },
     { id: 'area', name: 'Rozloha', note: 'Největší státy a říše podle rozlohy.' },
   ],
+  languages: [
+    { id: 'speakers', name: 'Mluvčí', note: 'Jazyky podle odhadovaného počtu rodilých mluvčích. Hrubý odhad (podíl mluvčích v zemích × počet obyvatel), před rokem 1800 velmi nejistý.' },
+  ],
   [ECO]: [
     { id: 'sectors', name: 'Odvětví', note: 'Kolik lidí na světě žilo v zemích, kde dané odvětví převažovalo (zjednodušeně).' },
   ],
@@ -1707,6 +1715,14 @@ function rankRows(tab) {
   if (tab === 'cities') {
     const pn = popNow(); if (!pn) return [];
     return pn.cities.slice().sort((a, b) => b.v - a.v).map(({ c, v }) => ({ attr: `data-pop="c|${esc(c.n)}"`, name: c.n, val: fmtPop(v), w: v }));
+  }
+  if (tab === 'speakers') {
+    const sp = D.layers.languages?.speakers; if (!sp) return [];
+    const Y = sp.years, y = S.year;
+    let i = Y.findIndex((v) => v > y); if (i < 0) i = Y.length; // první rok za zvoleným
+    const at = (s) => i === 0 ? s[0] : i === Y.length ? s[Y.length - 1] : s[i - 1] + (s[i] - s[i - 1]) * (y - Y[i - 1]) / (Y[i] - Y[i - 1]);
+    return sp.langs.map((l) => ({ l, v: at(l.s) })).filter((x) => x.v >= 0.01).sort((a, b) => b.v - a.v)
+      .map(({ l, v }) => ({ attr: l.it ? `data-lang="${esc(l.it)}"` : 'data-none', name: l.n, val: fmtPop(v), w: v }));
   }
   if (!PD) { needPD(); return null; }
   if (tab === 'states') return rankStates().sort((a, b) => b.mil - a.mil).map((o) => ({ attr: pol(o), name: o.name, val: fmtPop(o.mil), sub: `${fmtDens(o.dens)} ob./km²`, w: o.mil }));
@@ -1754,6 +1770,7 @@ $('#rank').addEventListener('click', (ev) => {
   if (b.dataset.rkclose != null) { RK.open = false; renderRank(); return; }
   if (b.dataset.rktab) { RK.tab = b.dataset.rktab; RK.n = 10; renderRank(); return; }
   if (b.dataset.rkmore != null) { RK.n += 10; renderRank(); return; }
+  if (b.dataset.none != null) return; // jazyk bez bodu na mapě
   if (innerWidth <= 860) { RK.open = false; renderRank(); } // na mobilu uvolnit místo pro podrobnosti
   panelAction(b); openPanel();
 });

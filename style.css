@@ -305,3 +305,4 @@ h3 .cnt{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
 @media (max-width:600px){
   #rank{left:8px;right:8px;top:calc(92px + env(safe-area-inset-top));max-height:calc(100dvh - 92px - var(--timeH,170px) - 64px)}
 }
+.rklist button[data-none]{cursor:default}.rklist button[data-none]:hover{background:none}
