@@ -269,3 +269,39 @@ h3 .cnt{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
   #legend{left:6px;bottom:calc(var(--timeH,170px) + 56px)}
   #sideWrap.hid~#legend{left:8px}
 }
+/* ---------- žebříček ---------- */
+#rank{position:absolute;right:352px;top:104px;width:300px;max-height:calc(100% - 104px - var(--timeH,170px) - 26px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 22px rgba(0,0,0,.12);z-index:3;transition:right .3s ease}
+#panel.hid~#rank{right:16px}
+#rank[hidden]{display:none}
+#rankBody{overflow:auto;padding:10px 12px 12px;font-size:13px}
+.rkhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.rkhead h2{margin:0;font:700 19px/1.2 Spectral,Georgia,serif}
+.rkhead h2 span{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:2px}
+.rkx{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mute);padding:0 2px}
+.rktabs{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}
+.rktabs button{border:1px solid var(--line);background:none;border-radius:999px;padding:3px 10px;font:500 12px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.rktabs button[aria-selected=true]{background:var(--ink);color:var(--bg2,#fff);border-color:var(--ink)}
+.rknote{color:var(--mute);font-size:11.5px;margin:6px 0}
+.rklist{list-style:none;margin:4px 0 0;padding:0}
+.rklist button{position:relative;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:4px;width:100%;border:0;background:none;text-align:left;padding:5px 4px 7px;border-radius:5px;cursor:pointer;font:inherit;color:inherit}
+.rklist button:hover{background:var(--line)}
+.rkn{color:var(--mute);font-variant-numeric:tabular-nums}
+.rknm{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rknm small{display:block;color:var(--mute);font-size:11px}
+.rkv{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rklist i{position:absolute;left:32px;bottom:2px;height:3px;border-radius:2px;background:var(--accent);opacity:.55;max-width:calc(100% - 36px)}
+.rkmore{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:none;border-radius:6px;padding:7px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--accent)}
+.rkmore:hover{background:var(--line)}
+.rk-link{border:0;background:none;padding:2px 0 0;color:var(--accent);font:600 11.5px Inter,sans-serif;cursor:pointer;text-align:left}
+.rk-inline{font:500 12px Inter,sans-serif;margin-left:6px}
+@media (max-width:860px){
+  #rank{left:12px;right:12px;width:auto;top:128px;max-height:calc(100dvh - 128px - var(--timeH,170px) - 70px);z-index:6}
+  #panel.hid~#rank{right:12px}
+  body.rk-open #legend{display:none}
+  #rankBody{font-size:15px}
+  .rklist button{padding:8px 4px 10px}
+  .rktabs button{padding:6px 12px;font-size:14px}
+}
+@media (max-width:600px){
+  #rank{left:8px;right:8px;top:calc(92px + env(safe-area-inset-top));max-height:calc(100dvh - 92px - var(--timeH,170px) - 64px)}
+}

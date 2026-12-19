@@ -1372,11 +1372,11 @@ function renderPanel() {
     if (pn) {
       h += `<h3>Počet obyvatel v roce ${esc(fmtYear(pn.y))}</h3><p class="lead">Na světě žilo asi <b>${esc(fmtPop(pn.world))}</b> lidí.</p>`;
       if (PD) {
-        const top = curBorders.map((b) => ({ b, p: polityPop(b) })).filter((x) => x.p).sort((a, b) => b.p.mil - a.p.mil).slice(0, 5);
-        h += `<h3>Nejlidnatější státy (odhad)</h3><ul class="list">${top.map(({ b, p }) => `<li><button data-pol="${curBorders.indexOf(b)}"><span class="y">${esc(fmtPop(p.mil))}</span><span class="nm">${esc(b.cs)}</span><span class="rg">${fmtDens(p.dens)} ob./km²</span></button></li>`).join('')}</ul>`;
+        const top = rankStates().sort((a, b) => b.mil - a.mil).slice(0, 5);
+        if (top.length) h += `<h3>Nejlidnatější státy (odhad) <button class="link rk-inline" data-rkopen="states">celý žebříček ›</button></h3><ul class="list">${top.map((o) => `<li><button data-pol="${curBorders.indexOf(o.b)}"><span class="y">${esc(fmtPop(o.mil))}</span><span class="nm">${esc(o.name)}</span><span class="rg">${fmtDens(o.dens)} ob./km²</span></button></li>`).join('')}</ul>`;
       }
       const tc = pn.cities.slice().sort((a, b) => b.v - a.v).slice(0, 5);
-      if (tc.length) h += `<h3>Největší města</h3><ul class="list">${tc.map(({ c, v }) => `<li><button data-pop="c|${esc(c.n)}"><span class="y">${esc(fmtPop(v))}</span><span class="nm">${esc(c.n)}</span></button></li>`).join('')}</ul>`;
+      if (tc.length) h += `<h3>Největší města <button class="link rk-inline" data-rkopen="cities">celý žebříček ›</button></h3><ul class="list">${tc.map(({ c, v }) => `<li><button data-pop="c|${esc(c.n)}"><span class="y">${esc(fmtPop(v))}</span><span class="nm">${esc(c.n)}</span></button></li>`).join('')}</ul>`;
     }
     if (ecoOn() && PD) {
       const L = D.layers[ECO], by = {};
@@ -1597,9 +1597,9 @@ async function jumpTo(y0, y1) {
   const [w0, w1] = win();
   if (y1 < w0 || y0 > w1) await setYear(Math.round((y0 + y1) / 2));
 }
-panelBody.addEventListener('click', async (ev) => {
-  const b = ev.target.closest('button');
-  if (!b) return;
+panelBody.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) panelAction(b); });
+async function panelAction(b) {
+  if (b.dataset.rkopen) { openRank(b.dataset.rkopen); return; }
   if (b.dataset.back != null) {
     if (S.themeBack && S.selected?.type !== 'theme') S.selected = S.themeBack;
     else { S.selected = null; S.themeBack = null; }
@@ -1673,6 +1673,89 @@ panelBody.addEventListener('click', async (ev) => {
     const r = routesNow()[+b.dataset.route];
     if (r) { S.selected = { type: 'route', r }; renderPanel(); const m = r.path[Math.floor(r.path.length / 2)]; flyTo(m[0], m[1], Math.min(S.zoom, 1.6)); }
   }
+}
+
+/* ---------- žebříčky: samostatné okno s pořadím (města, státy, odvětví) ---------- */
+const RANKS = {
+  [POP]: [
+    { id: 'cities', name: 'Města', note: 'Největší města podle odhadovaného počtu obyvatel.' },
+    { id: 'states', name: 'Státy', note: 'Nejlidnatější státy a říše (odhad podle dnešních zemí; území kmenů a národů bez státu nejsou započtena).' },
+    { id: 'dens', name: 'Hustota', note: 'Nejhustěji zalidněné státy (obyvatel na km², odhad).' },
+    { id: 'area', name: 'Rozloha', note: 'Největší státy a říše podle rozlohy.' },
+  ],
+  [ECO]: [
+    { id: 'sectors', name: 'Odvětví', note: 'Kolik lidí na světě žilo v zemích, kde dané odvětví převažovalo (zjednodušeně).' },
+  ],
+};
+const RK = { open: false, tab: null, n: 10, autoOpened: new Set() };
+const rankTabs = () => Object.entries(RANKS).filter(([id]) => S.layers.has(id) && D.layers[id]).flatMap(([, t]) => t);
+// státy: části téhož státu sečíst, odkaz vede na největší část
+const RX_NONSTATE = /peoples|tribes|hunter|gatherer|nomad|cultures?\b|clans|forag|herders|fishers|fichers|farmers|chiefdoms|settlements|groups|pastoralists|(?:ans|ians|ese)$|^(?:Khoisan|Ainu|Saami|Samis|Guanches|Berbers|Magyars|Alans|Boii|Chuds|Kurs|Taino|Arawaks|Thule|Dorset|Innu|Athabaskan|Blemmyes|Sinic|Chinchoros|Peshemegs|Guanahatabeyes|Boethuk)$|^Paleo-|^Proto-/i;
+function rankStates() {
+  const m = new Map();
+  for (const b of curBorders) {
+    if (RX_NONSTATE.test(b.name || '')) continue; // oblasti kmenů a kultur nejsou státy
+    const p = polityPop(b); if (!p) continue;
+    const k = b.cs || b.name, o = m.get(k);
+    if (!o) m.set(k, { name: k, b, mil: p.mil, km2: p.km2, big: p.km2 });
+    else { o.mil += p.mil; o.km2 += p.km2; if (p.km2 > o.big) { o.big = p.km2; o.b = b; } }
+  }
+  return [...m.values()].map((o) => ({ ...o, dens: (o.mil * 1e6) / o.km2 }));
+}
+function rankRows(tab) {
+  const pol = (o) => `data-pol="${curBorders.indexOf(o.b)}"`;
+  if (tab === 'cities') {
+    const pn = popNow(); if (!pn) return [];
+    return pn.cities.slice().sort((a, b) => b.v - a.v).map(({ c, v }) => ({ attr: `data-pop="c|${esc(c.n)}"`, name: c.n, val: fmtPop(v), w: v }));
+  }
+  if (!PD) { needPD(); return null; }
+  if (tab === 'states') return rankStates().sort((a, b) => b.mil - a.mil).map((o) => ({ attr: pol(o), name: o.name, val: fmtPop(o.mil), sub: `${fmtDens(o.dens)} ob./km²`, w: o.mil }));
+  if (tab === 'dens') return rankStates().filter((o) => o.km2 >= 2000).sort((a, b) => b.dens - a.dens).map((o) => ({ attr: pol(o), name: o.name, val: `${fmtDens(o.dens)} /km²`, sub: fmtPop(o.mil), w: o.dens }));
+  if (tab === 'area') return rankStates().sort((a, b) => b.km2 - a.km2).map((o) => ({ attr: pol(o), name: o.name, val: `${fmtArea(o.km2)}`, sub: fmtPop(o.mil), w: o.km2 }));
+  if (tab === 'sectors') {
+    const L = D.layers[ECO], by = {}; let tot = 0;
+    for (const b of curBorders) { const e = polityEco(b), p = polityPop(b); if (e && p) { by[e.s] = (by[e.s] || 0) + p.mil; tot += p.mil; } }
+    return Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ attr: `data-theme="layer|${ECO}"`, name: L.sectors[k].name, val: `${Math.round((v / tot) * 100)} %`, sub: fmtPop(v), w: v, color: L.sectors[k].color }));
+  }
+  return [];
+}
+function fmtArea(km2) {
+  if (km2 >= 1e6) return `${(km2 / 1e6).toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} mil. km²`;
+  return `${Math.round(km2 / 1000).toLocaleString('cs-CZ')} tis. km²`;
+}
+function renderRank() {
+  const el = $('#rank'), tabs = rankTabs();
+  document.body.classList.toggle('rk-open', RK.open && tabs.length > 0);
+  if (!RK.open || !tabs.length) { el.hidden = true; return; }
+  if (!tabs.some((t) => t.id === RK.tab)) { RK.tab = tabs[0].id; RK.n = 10; }
+  const t = tabs.find((x) => x.id === RK.tab), rows = rankRows(t.id);
+  let h = `<div class="rkhead"><h2>Žebříček <span>v roce ${esc(fmtYear(S.year))}</span></h2><button class="rkx" data-rkclose aria-label="Zavřít žebříček">×</button></div>`;
+  if (tabs.length > 1) h += `<div class="rktabs" role="tablist">${tabs.map((x) => `<button role="tab" aria-selected="${x.id === t.id}" data-rktab="${x.id}">${esc(x.name)}</button>`).join('')}</div>`;
+  h += `<p class="rknote">${esc(t.note)}</p>`;
+  if (rows === null) h += `<p class="rknote">Načítám odhady…</p>`;
+  else if (!rows.length) h += `<p class="rknote">Pro tento rok nejsou k dispozici žádné údaje.</p>`;
+  else {
+    const max = rows[0].w || 1;
+    h += `<ol class="rklist">${rows.slice(0, RK.n).map((r, i) => `<li><button ${r.attr}><span class="rkn">${i + 1}.</span><span class="rknm">${esc(r.name)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span><span class="rkv">${esc(r.val)}</span><i style="width:${Math.max(2, (r.w / max) * 100)}%${r.color ? `;background:${r.color}` : ''}"></i></button></li>`).join('')}</ol>`;
+    const rest = rows.length - RK.n;
+    if (rest > 0) h += `<button class="rkmore" data-rkmore>Načíst další (${Math.min(10, rest)} z ${rest})</button>`;
+    else if (rows.length > 10) h += `<p class="rknote">Zobrazeno všech ${rows.length}.</p>`;
+  }
+  $('#rankBody').innerHTML = h;
+  el.hidden = false;
+}
+function openRank(tab) {
+  RK.open = true; if (tab) { RK.tab = tab; RK.n = 10; }
+  if (innerWidth <= 860) { $('#sideWrap').classList.remove('open'); $('#btnLayers').setAttribute('aria-expanded', 'false'); }
+  renderRank();
+}
+$('#rank').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.rkclose != null) { RK.open = false; renderRank(); return; }
+  if (b.dataset.rktab) { RK.tab = b.dataset.rktab; RK.n = 10; renderRank(); return; }
+  if (b.dataset.rkmore != null) { RK.n += 10; renderRank(); return; }
+  if (innerWidth <= 860) { RK.open = false; renderRank(); } // na mobilu uvolnit místo pro podrobnosti
+  panelAction(b); openPanel();
 });
 function ensureVisible(e) {
   // když uživatel klikne na událost mimo aktuální období, posuneme čas
@@ -1806,6 +1889,7 @@ function legendItems() {
       if (!used.size) continue;
       if (L.groups) h = Object.entries(L.groups).filter(([k]) => used.has(k)).map(([, g]) => sw(g.color, g.name)).join('');
     }
+    if (RANKS[l.id]) h += `<button class="rk-link" data-rkopen="${RANKS[l.id][0].id}">Žebříček ›</button>`;
     out.push({ name: l.name, color: l.color, desc: L.desc, html: h });
   }
   return out;
@@ -1820,6 +1904,7 @@ function renderLegend() {
   $('#legendHead').setAttribute('aria-expanded', String(!S.legendHid));
 }
 $('#legendHead').addEventListener('click', () => { S.legendHid = !S.legendHid; renderLegend(); save(); });
+$('#legendBody').addEventListener('click', (ev) => { const b = ev.target.closest('[data-rkopen]'); if (b) openRank(b.dataset.rkopen); });
 function renderSide() {
   const [w0, w1] = win();
   const cnt = {};
@@ -1838,7 +1923,7 @@ function renderSide() {
     h += `<details class="grp" data-grp="${g.id}" ${S.closed.has(g.id) ? '' : 'open'}><summary>${esc(g.name)}</summary>${body}</details>`;
   }
   $('#groups').innerHTML = h;
-  renderLegend();
+  renderLegend(); renderRank();
 }
 $('#groups').addEventListener('toggle', (ev) => {
   const d = ev.target.closest('details'); if (!d) return;
@@ -1852,6 +1937,8 @@ $('#side').addEventListener('change', (ev) => {
     // ekonomika a hustota zalidnění barví státy – zapnutá může být jen jedna
     if (t.checked && t.dataset.layer === ECO) S.layers.delete(POP);
     if (t.checked && t.dataset.layer === POP) S.layers.delete(ECO);
+    // žebříček se na počítači otevře sám při zapnutí vrstvy, která má pořadí
+    if (t.checked && RANKS[t.dataset.layer] && innerWidth > 860) { RK.open = true; RK.tab = RANKS[t.dataset.layer][0].id; RK.n = 10; }
     S.seenLayers.add(t.dataset.layer);
   }
   if (t.dataset.cat) t.checked ? S.cats.add(t.dataset.cat) : S.cats.delete(t.dataset.cat);
