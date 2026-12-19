@@ -289,7 +289,7 @@ h3 .cnt{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
 .rknm{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rknm small{display:block;color:var(--mute);font-size:11px}
 .rkv{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rklist i{position:absolute;left:32px;bottom:2px;height:3px;border-radius:2px;background:var(--accent);opacity:.55;max-width:calc(100% - 36px)}
+.rklist button>i{position:absolute;left:32px;bottom:2px;height:3px;border-radius:2px;background:var(--accent);opacity:.55;max-width:calc(100% - 36px)}
 .rkmore{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:none;border-radius:6px;padding:7px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--accent)}
 .rkmore:hover{background:var(--line)}
 .rk-link{border:0;background:none;padding:2px 0 0;color:var(--accent);font:600 11.5px Inter,sans-serif;cursor:pointer;text-align:left}
@@ -306,3 +306,12 @@ h3 .cnt{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
   #rank{left:8px;right:8px;top:calc(92px + env(safe-area-inset-top));max-height:calc(100dvh - 92px - var(--timeH,170px) - 64px)}
 }
 .rklist button[data-none]{cursor:default}.rklist button[data-none]:hover{background:none}
+/* olympijské hry: medaile */
+.med{display:inline-flex;gap:3px;font-variant-numeric:tabular-nums}
+.med i{font-style:normal;font-weight:600;font-size:11.5px;min-width:22px;text-align:center;padding:1px 3px;border-radius:9px;color:#2a2200}
+.med i.g{background:#f3cf4c}.med i.s{background:#d3d8de;color:#22272d}.med i.b{background:#d99a62;color:#2d1806}
+.medlist{list-style:none;margin:4px 0 6px;padding:0}
+.medlist button{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:4px;width:100%;border:0;background:none;text-align:left;padding:4px;border-radius:5px;cursor:pointer;font:inherit;color:inherit}
+.medlist button:hover{background:var(--line)}.medlist button[data-none]{cursor:default}
+.rklist li.cz .rknm{font-weight:700}
+.desc .med{vertical-align:middle;margin-left:4px}

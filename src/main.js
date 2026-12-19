@@ -21,7 +21,8 @@ const POP = 'population';
 const SPACE = 'space';
 const ECO = 'economy';
 const AUTO = 'automotive';
-const LAYER_FILES = [...ROUTES, ...DIFF, POP, SPACE, ECO, AUTO];
+const OLY = 'olympics', OLY_COL = '#0a7cc4';
+const LAYER_FILES = [...ROUTES, ...DIFF, POP, SPACE, ECO, AUTO, OLY];
 // vrstvy, které barví státy – zapnutá může být vždy jen jedna
 const COLOR_LAYERS = [POP, ECO, AUTO];
 const SPACE_COL = '#5b2c83';
@@ -33,8 +34,8 @@ const ERAS = [
   ['2. světová válka', 1942, 10], ['Studená válka', 1970, 25], ['Současnost', 2015, 10],
 ];
 // nelineární posuvník: novější dějiny dostanou víc místa
-const KNOTS = [[-3000, 0], [-500, 0.17], [500, 0.33], [1500, 0.6], [1800, 0.78], [1900, 0.88], [2025, 1]];
-const MIN_Y = -3000, MAX_Y = 2025;
+const KNOTS = [[-3000, 0], [-500, 0.17], [500, 0.33], [1500, 0.6], [1800, 0.78], [1900, 0.88], [2026, 1]];
+const MIN_Y = -3000, MAX_Y = 2026;
 const R_EARTH = 6371;
 
 /* ---------- stav ---------- */
@@ -424,12 +425,63 @@ function spaceNow() {
   return out;
 }
 let spaceHits = [];
+// olympijské hry: pořadatelská města; „právě probíhající“ jsou hry z období
+// nebo poslední hry dané sezóny, od kterých ještě neuplynuly čtyři roky
+const olySeason = (s) => (s === 'L' ? 'letní' : 'zimní');
+const olyTitle = (g) => `${g.s === 'L' ? 'Letní' : 'Zimní'} olympijské hry ${g.y}`;
+function olyLast(s, y = S.year) { const G = D.layers[OLY]?.games || []; let r = null; for (const g of G) if (g.s === s && !g.x && g.y <= y) r = g; return r; }
+function olyNow() {
+  const L = D.layers[OLY];
+  if (!L || !S.layers.has(OLY)) return [];
+  const [w0, w1] = win(), by = new Map();
+  // poslední hry každé sezóny ke zvolenému roku (i zrušené), pokud od nich neuplynuly 4 roky
+  const last = {}; for (const g of L.games) if (g.y <= S.year) last[g.s] = g;
+  for (const g of L.games) {
+    if (g.y > w1) continue;
+    let o = by.get(g.c); if (!o) by.set(g.c, (o = { id: g.c, city: L.cities[g.c], all: [], cur: [], win: false }));
+    o.all.push(g);
+    if (last[g.s] === g && S.year - g.y < 4) o.cur.push(g);
+    if (g.y >= w0) o.win = true;
+  }
+  return [...by.values()].filter((o) => o.all.some((g) => !g.x) || o.cur.length);
+}
+let olyHits = [];
 function globalNow() {
   const [w0, w1] = win();
   const out = D.events.filter((e) => e.glob && e.y0 <= w1 && e.y1 >= w0).map((e) => ({ name: e.name, ev: e }));
   const epi = D.layers.epidemics;
   if (epi) for (const g of epi.global) if (g.y <= w1 && g.e >= w0 && !out.some((o) => o.name.includes('covid') && g.n.includes('covid'))) out.push({ name: g.n, item: g, layer: epi });
   return out;
+}
+
+// popisek vedle puntíku (kosmodromy, olympiády): napravo, a když se nevejde, nalevo
+function pointLabel(ctx, x, y, r, lines, mainCol) {
+  const dark = isDark();
+  ctx.textBaseline = 'middle';
+  const fonts = lines.map(([, main], i) => (main && i === 0 ? '600 12.5px Inter, sans-serif' : '500 11.5px Inter, sans-serif'));
+  // dlouhé názvy zkrátit, ať se vejdou na displej
+  const maxW = Math.min(320, W * 0.62);
+  lines.forEach((ln, i) => {
+    ctx.font = fonts[i];
+    if (ctx.measureText(ln[0]).width > maxW) { let t = ln[0]; while (t.length > 8 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1); ln[0] = t.trimEnd() + '…'; }
+  });
+  const ws = lines.map(([t], i) => { ctx.font = fonts[i]; return ctx.measureText(t).width; });
+  const tw = Math.max(0, ...ws), h = lines.length * 15, top = y - h / 2;
+  // napravo od puntíku, a když se nevejde, nalevo
+  const right = x + r + 6 + tw + 3 <= W - 3;
+  const lx = right ? x + r + 6 : x - r - 6;
+  const box = right ? [lx - 2, top - 2, lx + tw + 3, top + h + 2] : [lx - tw - 3, top - 2, lx + 2, top + h + 2];
+  // překryv jen s jinými popisky z popředí (ne s názvy států v podkladu)
+  if (!lines.length || box[0] < 3 || box[2] > W - 3 || box[1] < (MOB ? MOB.top : 3) || labelBoxes.some((o) => !o.base && box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) return;
+  labelBoxes.push(box);
+  ctx.textAlign = right ? 'left' : 'right';
+  lines.forEach(([txt, main], i) => {
+    const ly = top + 7.5 + i * 15;
+    ctx.font = fonts[i];
+    ctx.lineWidth = 3.5; ctx.strokeStyle = dark ? 'rgba(4,7,12,.9)' : 'rgba(255,255,255,.94)'; ctx.strokeText(txt, lx, ly);
+    ctx.fillStyle = main ? mainCol : dark ? '#ccc' : '#444'; ctx.fillText(txt, lx, ly);
+  });
+  ctx.textAlign = 'left';
 }
 
 /* ---------- slité skvrny tematických vrstev ---------- */
@@ -662,7 +714,7 @@ function hexA(hex, a) {
 function popAt(p, y, clamp = true) {
   if (y < p[0][0]) return clamp ? p[0][1] : null;
   const last = p[p.length - 1];
-  if (y > last[0]) return clamp || last[0] >= MAX_Y - 1 ? last[1] : null;
+  if (y > last[0]) return clamp || last[0] >= MAX_Y - 2 ? last[1] : null;
   for (let i = 1; i < p.length; i++) {
     const [y0, v0] = p[i - 1], [y1, v1] = p[i];
     if (y <= y1) {
@@ -1018,31 +1070,28 @@ function drawOver(t) {
     const shown = near.slice(0, S.zoom > 1.8 ? 2 : 1);
     const lines = shown.length ? shown.map((m) => [`${fmtYear(m.y)}  ${m.n}`, true]) : S.zoom > 1.6 ? [[site.n, false]] : [];
     if (cur.length > shown.length) lines.push([`+ další mise (${cur.length - shown.length})`, false]);
-    ctx.textBaseline = 'middle';
-    const fonts = lines.map(([, main], i) => (main && i === 0 ? '600 12.5px Inter, sans-serif' : '500 11.5px Inter, sans-serif'));
-    // dlouhé názvy zkrátit, ať se vejdou na displej
-    const maxW = Math.min(320, W * 0.62);
-    lines.forEach((ln, i) => {
-      ctx.font = fonts[i];
-      if (ctx.measureText(ln[0]).width > maxW) { let t = ln[0]; while (t.length > 8 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1); ln[0] = t.trimEnd() + '…'; }
-    });
-    const ws = lines.map(([t], i) => { ctx.font = fonts[i]; return ctx.measureText(t).width; });
-    const tw = Math.max(0, ...ws), h = lines.length * 15, top = y - h / 2;
-    // napravo od puntíku, a když se nevejde, nalevo
-    const right = x + r + 6 + tw + 3 <= W - 3;
-    const lx = right ? x + r + 6 : x - r - 6;
-    const box = right ? [lx - 2, top - 2, lx + tw + 3, top + h + 2] : [lx - tw - 3, top - 2, lx + 2, top + h + 2];
-    // překryv jen s jinými popisky z popředí (ne s názvy států v podkladu)
-    if (!lines.length || box[0] < 3 || box[2] > W - 3 || box[1] < (MOB ? MOB.top : 3) || labelBoxes.some((o) => !o.base && box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue;
-    labelBoxes.push(box);
-    ctx.textAlign = right ? 'left' : 'right';
-    lines.forEach(([txt, main], i) => {
-      const ly = top + 7.5 + i * 15;
-      ctx.font = fonts[i];
-      ctx.lineWidth = 3.5; ctx.strokeStyle = dark ? 'rgba(4,7,12,.9)' : 'rgba(255,255,255,.94)'; ctx.strokeText(txt, lx, ly);
-      ctx.fillStyle = main ? (dark ? '#e3d4ff' : SPACE_COL) : dark ? '#ccc' : '#444'; ctx.fillText(txt, lx, ly);
-    });
+    pointLabel(ctx, x, y, r, lines, dark ? '#e3d4ff' : SPACE_COL);
     ctx.textAlign = 'left';
+  }
+
+  // olympijské hry: puntík v pořadatelském městě, u probíhajících her popisek
+  olyHits = [];
+  for (const o of olyNow()) {
+    const c = o.city;
+    if (!visible(c.lon, c.lat)) continue;
+    const [x, y] = proj([c.lon, c.lat]);
+    const sel = S.selected?.type === 'oly' && S.selected.cid === o.id;
+    const live = o.cur.filter((g) => !g.x), r = o.cur.length ? 7 : o.win ? 5 : 4;
+    ctx.globalAlpha = o.cur.length || o.win ? 1 : 0.6;
+    if (live.length) { ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 2 * Math.PI); ctx.fillStyle = hexA(OLY_COL, 0.28); ctx.fill(); }
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.fillStyle = o.cur.length && !live.length ? '#8a8f96' : OLY_COL; ctx.fill();
+    ctx.lineWidth = sel ? 3 : 1.8; ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.globalAlpha = 1;
+    olyHits.push({ x, y, r: r + 4, id: o.id });
+    const cur = o.cur;
+    const lines = cur.length ? cur.map((g) => [`${g.y} ${c.n}: ${g.x ? 'hry zrušeny' : olySeason(g.s) + ' OH'}`, !g.x]) : S.zoom > 2.2 ? [[`${c.n} (${o.all.filter((g) => !g.x).map((g) => g.y).join(', ')})`, false]] : [];
+    pointLabel(ctx, x, y, r, lines, dark ? '#9fd3ff' : OLY_COL);
   }
 
   // popisky nejvýznamnějších bublin
@@ -1218,6 +1267,7 @@ const clampZoom = (z) => Math.max(0.6, Math.min(40, z));
 function pick(x, y) {
   const pad = TOUCH ? 12 : 4;
   for (const h of spaceHits) if (Math.hypot(h.x - x, h.y - y) <= h.r + (TOUCH ? 8 : 0)) return { kind: 'space', site: h.site };
+  for (const h of olyHits) if (Math.hypot(h.x - x, h.y - y) <= h.r + (TOUCH ? 8 : 0)) return { kind: 'oly', id: h.id };
   let mk = null, md = Infinity;
   for (const m of markers) { const d = Math.hypot(m.x - x, m.y - y) - m.r; if (d <= pad && d < md) { md = d; mk = m; } }
   if (mk) return { kind: 'marker', m: mk };
@@ -1258,6 +1308,7 @@ function click(x, y) {
   } else if (h.kind === 'route') { S.selected = { type: 'route', r: h.r }; renderPanel(); }
   else if (h.kind === 'item') { S.selected = { type: 'item', it: h.h.it, L: h.h.L }; renderPanel(); }
   else if (h.kind === 'space') { S.selected = { type: 'space', site: h.site }; renderPanel(); openPanel(); dirty = true; }
+  else if (h.kind === 'oly') { S.selected = { type: 'oly', cid: h.id }; renderPanel(); openPanel(); dirty = true; }
   else if (h.kind === 'rail') { S.selected = { type: 'rail', l: h.l }; renderPanel(); dirty = true; }
   else if (h.kind === 'pop') { S.selected = { type: 'pop', x: h.h.o, city: !!h.h.city }; renderPanel(); dirty = true; }
   else if (h.kind === 'polity') { S.selected = { type: 'polity', b: h.b }; renderPanel(); }
@@ -1362,6 +1413,10 @@ function themeItems(th) {
     for (const [c, seq] of Object.entries(L.countries)) for (const e of seq) if (e[2] && e[0] > MIN_Y) out.push({ y: e[0], y1: e[0], w: (PD ? pdCountry(PD.codes.indexOf(c), e[0]) : 1) * (e[1] === 'agri' ? 0.3 : 1), html: row(`data-eco="${esc(c)}|${e[0]}"`, fmtYear(e[0]), `${L.names[c][0]}: ${L.sectors[e[1]].name.toLowerCase()}`, e[2]) });
     return out;
   }
+  if (th.id === OLY) {
+    for (const g of L.games) out.push({ y: g.y, y1: g.y, w: g.x ? 0.3 : 1, html: row(`data-olyg="${g.y}|${g.s}"`, String(g.y), `${L.cities[g.c].n}: ${g.x ? 'zrušené hry' : olySeason(g.s) + ' hry'}`, g.m ? `vyhrálo ${L.nocs[g.m[0][0]][0]}` : '') });
+    return out;
+  }
   if (th.id === SPACE) {
     const site = (id) => L.sites.find((x) => x.id === id);
     for (const m of L.missions) out.push({ y: m.y, y1: m.e ?? m.y, w: 1, html: row(`data-mis="${esc(m.s)}|${esc(m.n)}"`, fmtYear(m.y), m.n, site(m.s)?.n) });
@@ -1432,6 +1487,13 @@ function renderPanel() {
       const world = Object.values(L.countries).reduce((a, sr) => a + seriesAt(sr, S.year), 0);
       if (world > 0) h += `<h3>Automobilový průmysl v roce ${esc(fmtYear(S.year))}</h3><p class="lead">Na světě se vyrobilo asi <b>${esc(fmtUnits(world))}</b> motorových vozidel.</p>`;
       if (top.length) h += `<h3>Největší automobilky <button class="link rk-inline" data-rkopen="makers">celý žebříček ›</button></h3><ul class="list">${top.map(({ m, v }) => `<li><button data-fly="${m.lon},${m.lat}"><span class="y">${esc(fmtUnits(v))}</span><span class="nm">${esc(m.n)}</span><span class="rg">${esc(N[m.c]?.[0] || '')}</span></button></li>`).join('')}</ul>`;
+    }
+    if (S.layers.has(OLY) && D.layers[OLY]) {
+      const L = D.layers[OLY];
+      for (const se of ['L', 'Z']) {
+        const g = olyLast(se); if (!g || S.year - g.y > 8) continue;
+        h += `<h3>${esc(olyTitle(g))}: ${esc(L.cities[g.c].n)} <button class="link rk-inline" data-rkopen="${se === 'L' ? 'olyS' : 'olyW'}">celé pořadí ›</button></h3><ol class="medlist">${g.m.slice(0, 3).map((r, i) => `<li><button data-olyg="${g.y}|${g.s}"><span class="rkn">${i + 1}.</span><span class="nm">${esc(L.nocs[r[0]][0])}</span>${medals(r[1], r[2], r[3])}</button></li>`).join('')}</ol>`;
+      }
     }
     if (ecoOn() && PD) {
       const L = D.layers[ECO], by = {};
@@ -1523,6 +1585,24 @@ function renderPanel() {
     const firsts = L.sites.filter((x) => x !== site).map((x) => L.missions.find((m) => m.s === x.id)).filter(Boolean);
     h += relBlock('První starty z jiných kosmodromů', firsts.map((m) => row(`data-mis="${esc(m.s)}|${esc(m.n)}"`, fmtYear(m.y), m.n, L.sites.find((x) => x.id === m.s).n)),
       `<p class="relfoot">Kosmonautika: <button class="link" data-theme="layer|space">napříč dějinami ›</button></p>`);
+  } else if (sel.type === 'oly') {
+    const L = D.layers[OLY], c = L.cities[sel.cid];
+    const all = L.games.filter((g) => g.c === sel.cid && g.y <= w1).reverse();
+    h += `${backBtn()}<h2>${esc(c.n)}</h2><span class="chip" style="background:${OLY_COL}">Pořadatel olympijských her</span>`;
+    if (!all.length) h += `<p class="lead">Do roku ${esc(fmtYear(w1))} se tu žádné hry nekonaly.</p>`;
+    for (const g of all) {
+      h += `<h3>${esc(olyTitle(g))}${g.x ? ' – zrušeno' : ''}</h3><p class="extract">${esc(g.t)}</p>`;
+      if (g.m) {
+        const cz = g.m.findIndex((r) => CZ_NOC.includes(r[0]));
+        h += `<ol class="medlist">${g.m.slice(0, 5).map((r, i) => `<li><button ${L.nocs[r[0]][1] != null ? `data-fly="${L.nocs[r[0]][1]},${L.nocs[r[0]][2]}"` : 'data-none'}><span class="rkn">${i + 1}.</span><span class="nm">${esc(L.nocs[r[0]][0])}</span>${medals(r[1], r[2], r[3])}</button></li>`).join('')}</ol>`;
+        if (cz >= 5) { const r = g.m[cz]; h += `<p class="desc">${esc(L.nocs[r[0]][0])}: ${cz + 1}. místo ${medals(r[1], r[2], r[3])}</p>`; }
+        h += `<p class="relfoot"><button class="link" data-olyrk="${g.y}|${g.s}">Celé medailové pořadí (${g.m.length} zemí) ›</button> · <a href="https://cs.wikipedia.org/wiki/${encodeURIComponent(olyTitle(g).replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedie</a></p>`;
+      }
+    }
+    h += `<p class="desc">Pořadí podle počtu zlatých, pak stříbrných a bronzových medailí. Zdroj: ${esc(L.source)}</p>`;
+    const other = L.games.filter((g) => g.c !== sel.cid && !g.x && g.y <= w1).slice(-8).reverse();
+    h += relBlock('Další olympijské hry', other.map((g) => row(`data-olyg="${g.y}|${g.s}"`, String(g.y), `${L.cities[g.c].n}: ${olySeason(g.s)} hry`, `vyhrálo ${L.nocs[g.m[0][0]][0]}`)),
+      `<p class="relfoot">Olympijské hry: <button class="link" data-theme="layer|${OLY}">napříč dějinami ›</button></p>`);
   } else if (sel.type === 'rail') {
     const l = sel.l, L = D.layers.railways, g = L.groups[l.g];
     const km = Math.round((geoLength({ type: 'LineString', coordinates: l.path }) * R_EARTH) / 10) * 10;
@@ -1723,6 +1803,16 @@ async function panelAction(b) {
       S.selected = { type: 'item', it, L }; renderPanel(); openPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.8)); dirty = true;
     }
   }
+  if (b.dataset.olyg || b.dataset.olyrk) {
+    const [y, se] = (b.dataset.olyg || b.dataset.olyrk).split('|'), g = D.layers[OLY]?.games.find((x) => x.y === +y && x.s === se);
+    if (!g) return;
+    S.layers.add(OLY); S.seenLayers.add(OLY);
+    await setYear(g.y);
+    const c = D.layers[OLY].cities[g.c];
+    S.selected = { type: 'oly', cid: g.c }; renderSide(); renderPanel(); openPanel(); flyTo(c.lon, c.lat, Math.max(S.zoom, 1.8)); dirty = true;
+    if (b.dataset.olyrk) openRank(se === 'L' ? 'olyS' : 'olyW');
+    return;
+  }
   if (b.dataset.space) {
     const site = D.layers[SPACE].sites.find((x) => x.id === b.dataset.space);
     if (site) { S.selected = { type: 'space', site }; renderPanel(); flyTo(site.lon, site.lat, Math.max(S.zoom, 1.8)); dirty = true; }
@@ -1751,6 +1841,8 @@ async function panelAction(b) {
   }
 }
 
+const medals = (g, sv, b) => `<span class="med"><i class="g">${g}</i><i class="s">${sv}</i><i class="b">${b}</i></span>`;
+const CZ_NOC = ['CZE', 'TCH', 'BOH'];
 /* ---------- žebříčky: samostatné okno s pořadím (města, státy, odvětví) ---------- */
 const RANKS = {
   [POP]: [
@@ -1768,6 +1860,11 @@ const RANKS = {
   [AUTO]: [
     { id: 'makers', name: 'Výrobci', note: 'Největší automobilky a koncerny podle počtu vyrobených (od 2018 prodaných) vozidel. Před rokem 2001 přibližně.' },
     { id: 'acountries', name: 'Země', note: 'Státy podle počtu vyrobených motorových vozidel (historickému státu se připíše výroba dnešních zemí, jejichž většinu zabíral).' },
+  ],
+  [OLY]: [
+    { id: 'olyS', name: () => `Letní ${olyLast('L')?.y || ''}`, note: () => { const g = olyLast('L'); return g ? `Medailové pořadí letních her ${g.y} (${D.layers[OLY].cities[g.c].n}): podle zlatých, pak stříbrných a bronzových medailí.` : 'Zatím se nekonaly žádné letní hry.'; } },
+    { id: 'olyW', name: () => `Zimní ${olyLast('Z')?.y || ''}`, note: () => { const g = olyLast('Z'); return g ? `Medailové pořadí zimních her ${g.y} (${D.layers[OLY].cities[g.c].n}).` : 'Zimní hry se konají od roku 1924.'; } },
+    { id: 'olyAll', name: 'Celkem', note: () => `Součet medailí ze všech letních i zimních her do roku ${fmtYear(S.year)}. Zaniklé státy (SSSR, NDR, Československo…) se počítají zvlášť.` },
   ],
   [ECO]: [
     { id: 'sectors', name: 'Odvětví', note: 'Kolik lidí na světě žilo v zemích, kde dané odvětví převažovalo (zjednodušeně).' },
@@ -1803,6 +1900,15 @@ function rankRows(tab) {
     const at = (s) => i === 0 ? s[0] : i === Y.length ? s[Y.length - 1] : s[i - 1] + (s[i] - s[i - 1]) * (y - Y[i - 1]) / (Y[i] - Y[i - 1]);
     return (sp.langs || sp.rels).map((l) => ({ l, v: at(l.s) })).filter((x) => x.v >= 0.01).sort((a, b) => b.v - a.v)
       .map(({ l, v }) => ({ attr: l.it ? `data-li="${lid}|${esc(l.it)}"` : 'data-none', name: l.n, val: fmtPop(v), w: v }));
+  }
+  if (tab === 'olyS' || tab === 'olyW' || tab === 'olyAll') {
+    const L = D.layers[OLY]; let rows;
+    if (tab === 'olyAll') {
+      const m = new Map();
+      for (const g of L.games) if (g.m && g.y <= S.year) for (const [k, a, b, c] of g.m) { const o = m.get(k) || [k, 0, 0, 0]; o[1] += a; o[2] += b; o[3] += c; m.set(k, o); }
+      rows = [...m.values()].sort((a, b) => b[1] - a[1] || b[2] - a[2] || b[3] - a[3]);
+    } else rows = olyLast(tab === 'olyS' ? 'L' : 'Z')?.m || [];
+    return rows.map(([k, a, b, c]) => { const n = L.nocs[k]; return { attr: n[1] != null ? `data-fly="${n[1]},${n[2]}"` : 'data-none', name: n[0], vh: medals(a, b, c), sub: `celkem ${a + b + c}`, w: a + b + c, cls: CZ_NOC.includes(k) ? 'cz' : '' }; });
   }
   if (tab === 'makers') {
     const L = D.layers[AUTO], N = D.layers[ECO]?.names || {};
@@ -1840,13 +1946,14 @@ function renderRank() {
   if (!tabs.some((t) => t.id === RK.tab)) { RK.tab = tabs[0].id; RK.n = 10; }
   const t = tabs.find((x) => x.id === RK.tab), rows = rankRows(t.id);
   let h = `<div class="rkhead"><h2>Žebříček <span>v roce ${esc(fmtYear(S.year))}</span></h2><button class="rkx" data-rkclose aria-label="Zavřít žebříček">×</button></div>`;
-  if (tabs.length > 1) h += `<div class="rktabs" role="tablist">${tabs.map((x) => `<button role="tab" aria-selected="${x.id === t.id}" data-rktab="${x.id}">${esc(x.name)}</button>`).join('')}</div>`;
-  h += `<p class="rknote">${esc(t.note)}</p>`;
+  const val = (v) => (typeof v === 'function' ? v() : v);
+  if (tabs.length > 1) h += `<div class="rktabs" role="tablist">${tabs.map((x) => `<button role="tab" aria-selected="${x.id === t.id}" data-rktab="${x.id}">${esc(val(x.name))}</button>`).join('')}</div>`;
+  h += `<p class="rknote">${esc(val(t.note))}</p>`;
   if (rows === null) h += `<p class="rknote">Načítám odhady…</p>`;
   else if (!rows.length) h += `<p class="rknote">Pro tento rok nejsou k dispozici žádné údaje.</p>`;
   else {
-    const max = rows[0].w || 1;
-    h += `<ol class="rklist">${rows.slice(0, RK.n).map((r, i) => `<li><button ${r.attr}><span class="rkn">${i + 1}.</span><span class="rknm">${esc(r.name)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span><span class="rkv">${esc(r.val)}</span><i style="width:${Math.max(2, (r.w / max) * 100)}%${r.color ? `;background:${r.color}` : ''}"></i></button></li>`).join('')}</ol>`;
+    const max = Math.max(...rows.map((r) => r.w)) || 1;
+    h += `<ol class="rklist">${rows.slice(0, RK.n).map((r, i) => `<li${r.cls ? ` class="${r.cls}"` : ''}><button ${r.attr}><span class="rkn">${i + 1}.</span><span class="rknm">${esc(r.name)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span><span class="rkv">${r.vh || esc(r.val)}</span><i style="width:${Math.max(2, (r.w / max) * 100)}%${r.color ? `;background:${r.color}` : ''}"></i></button></li>`).join('')}</ol>`;
     const rest = rows.length - RK.n;
     if (rest > 0) h += `<button class="rkmore" data-rkmore>Načíst další (${Math.min(10, rest)} z ${rest})</button>`;
     else if (rows.length > 10) h += `<p class="rknote">Zobrazeno všech ${rows.length}.</p>`;
@@ -1947,6 +2054,7 @@ const LAYER_UI = [
   { id: 'electricity', name: 'Elektřina', color: '#f2b705' },
   { id: 'space', name: 'Kosmonautika', color: '#5b2c83' },
   { id: 'economy', name: 'Ekonomika (hlavní odvětví)', color: '#e07b28' },
+  { id: 'olympics', name: 'Olympijské hry', color: OLY_COL },
 ];
 const GROUPS = [
   { id: 'map', name: 'Mapa', layers: ['borders', 'events'] },
@@ -1955,6 +2063,7 @@ const GROUPS = [
   { id: 'money', name: 'Obchod, peníze a ekonomika', layers: ['economy', 'automotive', 'trade', 'currency'] },
   { id: 'tech', name: 'Objevy a technika', layers: ['voyages', 'railways', 'electricity', 'space'] },
   { id: 'life', name: 'Lidé a příroda', layers: ['population', 'crops', 'epidemics'] },
+  { id: 'sport', name: 'Sport', layers: ['olympics'] },
 ];
 function layerRow(l) {
   const L = D.layers[l.id];
@@ -1996,6 +2105,10 @@ function legendItems() {
       if (!PD) h += `<span class="dlab">Načítám odhady pro státy…</span>`;
     } else if (ROUTES.includes(l.id)) {
       if (!routesNow().some((r) => r.L === L)) continue;
+    } else if (l.id === OLY) {
+      const on = olyNow(); if (!on.length) continue;
+      h = sw(OLY_COL, 'Pořadatelské město; s popiskem poslední letní a zimní hry ke zvolenému roku');
+      if (on.some((o) => o.cur.length && o.cur.every((g) => g.x))) h += sw('#8a8f96', 'Hry zrušené kvůli válce');
     } else if (l.id === SPACE) {
       if (!spaceNow().length) continue;
       h = sw(SPACE_COL, 'Kosmodrom; vedle něj mise z daného období');
@@ -2096,7 +2209,7 @@ async function setYear(y, fromSlider) {
     curBorders = feats; curBorderYear = by;
   }
   computeEvents();
-  if (S.selected && !['event', 'space', 'theme'].includes(S.selected.type)) S.selected = null; // u kosmodromu se seznam misí jen aktualizuje, přehled tématu zůstává
+  if (S.selected && !['event', 'space', 'oly', 'theme'].includes(S.selected.type)) S.selected = null; // u kosmodromu se seznam misí jen aktualizuje, přehled tématu zůstává
   if (!S.selected) S.themeBack = null;
   renderSide(); renderPanel();
   dirty = true;
@@ -2166,6 +2279,9 @@ function buildSearch() {
   { const L = D.layers[SPACE];
     for (const m of L.missions) searchIndex.push({ kind: 'space', m, site: L.sites.find((x) => x.id === m.s), L, name: m.n, y0: m.y, y1: m.e ?? m.y, color: SPACE_COL, sub: 'Kosmonautika',
       hay: norm([m.n, m.t, m.cs, m.en, 'vesmír kosmos kosmonautika let do vesmíru'].join(' ')), nameN: norm(m.n), score: 46 }); }
+  { const L = D.layers[OLY];
+    if (L) for (const g of L.games) searchIndex.push({ kind: 'oly', g, name: `${olyTitle(g)} (${L.cities[g.c].n})`, y0: g.y, y1: g.y, color: OLY_COL, sub: 'Olympijské hry',
+      hay: norm([olyTitle(g), L.cities[g.c].n, g.t, 'olympiáda olympijské hry oh sport medaile', g.s === 'L' ? 'loh' : 'zoh'].join(' ')), nameN: norm(olyTitle(g) + ' ' + L.cities[g.c].n), score: 44 }); }
   { const L = D.layers.railways;
     for (const l of L.lines || []) searchIndex.push({ kind: 'rail', l, L, name: l.n, y0: l.y, y1: l.y, color: L.groups[l.g].color, sub: `Železnice: ${L.groups[l.g].name}`,
       hay: norm([l.n, l.t, 'železnice trať dráha vlak', L.groups[l.g].name].join(' ')), nameN: norm(l.n), score: 42 }); }
@@ -2247,6 +2363,12 @@ async function goTo(x) {
     await setYear(x.it.y);
     S.selected = { type: 'item', it: x.it, L: x.L }; renderPanel(); openPanel();
     flyTo(x.it.lon, x.it.lat, x.it.r < 300 ? 4 : x.it.r < 800 ? 2.6 : 1.6);
+  } else if (x.kind === 'oly') {
+    S.layers.add(OLY); S.seenLayers.add(OLY);
+    await setYear(x.g.y);
+    const c = D.layers[OLY].cities[x.g.c];
+    S.selected = { type: 'oly', cid: x.g.c }; renderPanel(); openPanel();
+    flyTo(c.lon, c.lat, 2.2);
   } else if (x.kind === 'space') {
     S.layers.add(SPACE); S.seenLayers.add(SPACE);
     await setYear(x.m.y);

@@ -1,0 +1,2603 @@
+{
+"ALG": [
+{
+"c": "http://www.wikidata.org/entity/Q262",
+"en": "Algeria",
+"cs": "Alžírsko",
+"coord": "Point(3.058611111 36.776388888)",
+"ioc": "ALG",
+"ccoord": "Point(1.0 28.0)"
+}
+],
+"CAN": [
+{
+"c": "http://www.wikidata.org/entity/Q16",
+"en": "Canada",
+"cs": "Kanada",
+"coord": "Point(-75.695 45.424722222)",
+"ioc": "CAN",
+"ccoord": "Point(-109.0 56.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q461503",
+"en": "Canada men's national ice hockey team",
+"ioc": "CAN",
+"cs": "Kanadská hokejová reprezentace"
+}
+],
+"POL": [
+{
+"c": "http://www.wikidata.org/entity/Q36",
+"en": "Poland",
+"cs": "Polsko",
+"coord": "Point(21.011111111 52.23)",
+"ioc": "POL",
+"ccoord": "Point(19.0 52.0)"
+}
+],
+"RSA": [
+{
+"c": "http://www.wikidata.org/entity/Q258",
+"en": "South Africa",
+"cs": "Jihoafrická republika",
+"coord": "Point(28.188055555 -25.746388888)",
+"ioc": "RSA",
+"ccoord": "Point(24.0 -29.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q258",
+"en": "South Africa",
+"cs": "Jihoafrická republika",
+"coord": "Point(18.423888888 -33.925277777)",
+"ioc": "RSA",
+"ccoord": "Point(24.0 -29.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q258",
+"en": "South Africa",
+"cs": "Jihoafrická republika",
+"coord": "Point(26.216666666 -29.1)",
+"ioc": "RSA",
+"ccoord": "Point(24.0 -29.0)"
+}
+],
+"UZB": [
+{
+"c": "http://www.wikidata.org/entity/Q265",
+"en": "Uzbekistan",
+"cs": "Uzbekistán",
+"coord": "Point(69.279722222 41.311111111)",
+"ioc": "UZB",
+"ccoord": "Point(66.0 41.0)"
+}
+],
+"JPN": [
+{
+"c": "http://www.wikidata.org/entity/Q17",
+"en": "Japan",
+"cs": "Japonsko",
+"coord": "Point(139.691666666 35.689444444)",
+"ioc": "JPN",
+"ccoord": "Point(136.0 35.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q6157922",
+"en": "Japan at the 1964 Summer Paralympics",
+"ioc": "JPN"
+}
+],
+"CHI": [
+{
+"c": "http://www.wikidata.org/entity/Q298",
+"en": "Chile",
+"cs": "Chile",
+"coord": "Point(-70.65 -33.4375)",
+"ioc": "CHI",
+"ccoord": "Point(-71.0 -33.0)"
+}
+],
+"LTU": [
+{
+"c": "http://www.wikidata.org/entity/Q37",
+"en": "Lithuania",
+"cs": "Litva",
+"coord": "Point(25.28 54.687222222)",
+"ioc": "LTU",
+"ccoord": "Point(24.0 55.2)"
+}
+],
+"NOR": [
+{
+"c": "http://www.wikidata.org/entity/Q20",
+"en": "Norway",
+"cs": "Norsko",
+"coord": "Point(10.738888888 59.913333333)",
+"ioc": "NOR",
+"ccoord": "Point(10.683333333 59.933333333)"
+}
+],
+"SUI": [
+{
+"c": "http://www.wikidata.org/entity/Q39",
+"en": "Switzerland",
+"cs": "Švýcarsko",
+"coord": "Point(7.44743 46.94798)",
+"ioc": "SUI",
+"ccoord": "Point(8.231973 46.798562)"
+}
+],
+"POR": [
+{
+"c": "http://www.wikidata.org/entity/Q45",
+"en": "Portugal",
+"cs": "Portugalsko",
+"coord": "Point(-9.139016 38.708042)",
+"ioc": "POR",
+"ccoord": "Point(-9.183333333 38.7)"
+}
+],
+"GRE": [
+{
+"c": "http://www.wikidata.org/entity/Q41",
+"en": "Greece",
+"cs": "Řecko",
+"coord": "Point(23.728055555 37.984166666)",
+"ioc": "GRE",
+"ccoord": "Point(23.0 38.5)"
+}
+],
+"TUR": [
+{
+"c": "http://www.wikidata.org/entity/Q43",
+"en": "Turkey",
+"cs": "Turecko",
+"coord": "Point(32.83869 39.93576)",
+"ioc": "TUR",
+"ccoord": "Point(36.0 39.0)"
+}
+],
+"ARM": [
+{
+"c": "http://www.wikidata.org/entity/Q399",
+"en": "Armenia",
+"cs": "Arménie",
+"coord": "Point(44.514444444 40.181388888)",
+"ioc": "ARM",
+"ccoord": "Point(44.95 40.383333)"
+}
+],
+"SPA": [
+{
+"c": "http://www.wikidata.org/entity/Q29",
+"en": "Spain",
+"cs": "Španělsko",
+"coord": "Point(-3.703333333 40.416944444)",
+"ioc": "SPA",
+"ccoord": "Point(-3.5 40.2)"
+}
+],
+"ESP": [
+{
+"c": "http://www.wikidata.org/entity/Q29",
+"en": "Spain",
+"cs": "Španělsko",
+"coord": "Point(-3.703333333 40.416944444)",
+"ioc": "ESP",
+"ccoord": "Point(-3.5 40.2)"
+}
+],
+"AUT": [
+{
+"c": "http://www.wikidata.org/entity/Q40",
+"en": "Austria",
+"cs": "Rakousko",
+"coord": "Point(16.3725 48.208333333)",
+"ioc": "AUT",
+"ccoord": "Point(14.0 48.0)"
+}
+],
+"URU": [
+{
+"c": "http://www.wikidata.org/entity/Q77",
+"en": "Uruguay",
+"cs": "Uruguay",
+"coord": "Point(-56.191311111 -34.905916666)",
+"ioc": "URU",
+"ccoord": "Point(-56.0 -33.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q135991141",
+"en": "Uruguay at the 2026 Winter Olympics",
+"ioc": "URU"
+}
+],
+"HUN": [
+{
+"c": "http://www.wikidata.org/entity/Q28",
+"en": "Hungary",
+"cs": "Maďarsko",
+"coord": "Point(19.040833333 47.498333333)",
+"ioc": "HUN",
+"ccoord": "Point(19.0 47.0)"
+}
+],
+"LIE": [
+{
+"c": "http://www.wikidata.org/entity/Q347",
+"en": "Liechtenstein",
+"cs": "Lichtenštejnsko",
+"coord": "Point(9.522222222 47.140555555)",
+"ioc": "LIE",
+"ccoord": "Point(9.553889 47.145)"
+}
+],
+"BEL": [
+{
+"c": "http://www.wikidata.org/entity/Q31",
+"en": "Belgium",
+"cs": "Belgie",
+"coord": "Point(4.351666666 50.846666666)",
+"ioc": "BEL",
+"ccoord": "Point(4.668055555 50.641111111)"
+}
+],
+"IRL": [
+{
+"c": "http://www.wikidata.org/entity/Q27",
+"en": "Republic of Ireland",
+"cs": "Irsko",
+"coord": "Point(-6.260277777 53.349722222)",
+"ioc": "IRL",
+"ccoord": "Point(-8.0 53.0)"
+}
+],
+"MEX": [
+{
+"c": "http://www.wikidata.org/entity/Q96",
+"en": "Mexico",
+"cs": "Mexiko",
+"coord": "Point(-99.13589 19.353773)",
+"ioc": "MEX",
+"ccoord": "Point(-102.0 23.0)"
+}
+],
+"BRN": [
+{
+"c": "http://www.wikidata.org/entity/Q398",
+"en": "Bahrain",
+"cs": "Bahrajn",
+"coord": "Point(50.583333333 26.216666666)",
+"ioc": "BRN",
+"ccoord": "Point(50.551111 26.0675)"
+}
+],
+"USA": [
+{
+"c": "http://www.wikidata.org/entity/Q30",
+"en": "United States",
+"cs": "Spojené státy americké",
+"coord": "Point(-77.036666666 38.895)",
+"ioc": "USA",
+"ccoord": "Point(-98.5795 39.828175)"
+}
+],
+"SGP": [
+{
+"c": "http://www.wikidata.org/entity/Q334",
+"en": "Singapore",
+"cs": "Singapur",
+"coord": "Point(103.8 1.3)",
+"ioc": "SGP",
+"ccoord": "Point(103.8 1.3)"
+}
+],
+"AUS": [
+{
+"c": "http://www.wikidata.org/entity/Q408",
+"en": "Australia",
+"cs": "Austrálie",
+"coord": "Point(149.126944444 -35.293055555)",
+"ioc": "AUS",
+"ccoord": "Point(133.0 -25.0)"
+}
+],
+"NED": [
+{
+"c": "http://www.wikidata.org/entity/Q55",
+"en": "Netherlands",
+"cs": "Nizozemsko",
+"coord": "Point(4.883333333 52.366666666)",
+"ioc": "NED",
+"ccoord": "Point(5.55 52.316666666)"
+}
+],
+"LUX": [
+{
+"c": "http://www.wikidata.org/entity/Q32",
+"en": "Luxembourg",
+"cs": "Lucembursko",
+"coord": "Point(6.13 49.611388888)",
+"ioc": "LUX",
+"ccoord": "Point(6.13 49.77)"
+}
+],
+"EGY": [
+{
+"c": "http://www.wikidata.org/entity/Q79",
+"en": "Egypt",
+"cs": "Egypt",
+"coord": "Point(31.235833333 30.044444444)",
+"ioc": "EGY",
+"ccoord": "Point(29.0 27.0)"
+}
+],
+"PRK": [
+{
+"c": "http://www.wikidata.org/entity/Q423",
+"en": "North Korea",
+"cs": "Severní Korea",
+"coord": "Point(125.7475 39.016666666)",
+"ioc": "PRK",
+"ccoord": "Point(127.0 40.0)"
+}
+],
+"ETH": [
+{
+"c": "http://www.wikidata.org/entity/Q115",
+"en": "Ethiopia",
+"cs": "Etiopie",
+"coord": "Point(38.7525 9.035833333)",
+"ioc": "ETH",
+"ccoord": "Point(40.0 9.0)"
+}
+],
+"SWE": [
+{
+"c": "http://www.wikidata.org/entity/Q34",
+"en": "Sweden",
+"cs": "Švédsko",
+"coord": "Point(18.068611111 59.329444444)",
+"ioc": "SWE",
+"ccoord": "Point(15.0 61.0)"
+}
+],
+"ITA": [
+{
+"c": "http://www.wikidata.org/entity/Q38",
+"en": "Italy",
+"cs": "Itálie",
+"coord": "Point(12.482777777 41.893055555)",
+"ioc": "ITA",
+"ccoord": "Point(12.5 42.5)"
+}
+],
+"GBR": [
+{
+"c": "http://www.wikidata.org/entity/Q145",
+"en": "United Kingdom",
+"cs": "Spojené království",
+"coord": "Point(-0.1275 51.507222222)",
+"ioc": "GBR",
+"ccoord": "Point(-2.0 54.6)"
+}
+],
+"ARG": [
+{
+"c": "http://www.wikidata.org/entity/Q414",
+"en": "Argentina",
+"cs": "Argentina",
+"coord": "Point(-58.381944444 -34.599722222)",
+"ioc": "ARG",
+"ccoord": "Point(-64.0 -34.0)"
+}
+],
+"SRB": [
+{
+"c": "http://www.wikidata.org/entity/Q403",
+"en": "Serbia",
+"cs": "Srbsko",
+"coord": "Point(20.456944444 44.817777777)",
+"ioc": "SRB",
+"ccoord": "Point(20.933333333 43.95)"
+}
+],
+"CAM": [
+{
+"c": "http://www.wikidata.org/entity/Q424",
+"en": "Cambodia",
+"cs": "Kambodža",
+"coord": "Point(104.921027777 11.569583333)",
+"ioc": "CAM",
+"ccoord": "Point(105.0 12.5)"
+}
+],
+"FIN": [
+{
+"c": "http://www.wikidata.org/entity/Q33",
+"en": "Finland",
+"cs": "Finsko",
+"coord": "Point(24.9375 60.170833333)",
+"ioc": "FIN",
+"ccoord": "Point(27.0 65.0)"
+}
+],
+"PER": [
+{
+"c": "http://www.wikidata.org/entity/Q419",
+"en": "Peru",
+"cs": "Peru",
+"coord": "Point(-77.0375 -12.06)",
+"ioc": "PER",
+"ccoord": "Point(-76.0 -9.4)"
+}
+],
+"KEN": [
+{
+"c": "http://www.wikidata.org/entity/Q114",
+"en": "Kenya",
+"cs": "Keňa",
+"coord": "Point(36.817222222 -1.286388888)",
+"ioc": "KEN",
+"ccoord": "Point(38.0 0.1)"
+}
+],
+"DEN": [
+{
+"c": "http://www.wikidata.org/entity/Q35",
+"en": "Denmark",
+"cs": "Dánsko",
+"coord": "Point(12.568888888 55.676111111)",
+"ioc": "DEN",
+"ccoord": "Point(10.0 56.0)"
+}
+],
+"MYA": [
+{
+"c": "http://www.wikidata.org/entity/Q836",
+"en": "Myanmar",
+"cs": "Myanmar",
+"coord": "Point(96.115 19.7475)",
+"ioc": "MYA",
+"ccoord": "Point(96.0 22.0)"
+}
+],
+"NEP": [
+{
+"c": "http://www.wikidata.org/entity/Q837",
+"en": "Nepal",
+"cs": "Nepál",
+"coord": "Point(85.32 27.71)",
+"ioc": "NEP",
+"ccoord": "Point(84.0 28.0)"
+}
+],
+"RUS": [
+{
+"c": "http://www.wikidata.org/entity/Q159",
+"en": "Russia",
+"cs": "Rusko",
+"coord": "Point(37.6175 55.750555555)",
+"ioc": "RUS",
+"ccoord": "Point(94.25 66.416666666)"
+}
+],
+"FRA": [
+{
+"c": "http://www.wikidata.org/entity/Q142",
+"en": "France",
+"cs": "Francie",
+"coord": "Point(2.352222222 48.856666666)",
+"ioc": "FRA",
+"ccoord": "Point(2.0 47.0)"
+}
+],
+"QAT": [
+{
+"c": "http://www.wikidata.org/entity/Q846",
+"en": "Qatar",
+"cs": "Katar",
+"coord": "Point(51.529444444 25.286111111)",
+"ioc": "QAT",
+"ccoord": "Point(51.212767 25.269535)"
+}
+],
+"CHA": [
+{
+"c": "http://www.wikidata.org/entity/Q657",
+"en": "Chad",
+"cs": "Čad",
+"coord": "Point(15.05 12.11)",
+"ioc": "CHA",
+"ccoord": "Point(19.4 15.466667)"
+}
+],
+"MAS": [
+{
+"c": "http://www.wikidata.org/entity/Q833",
+"en": "Malaysia",
+"cs": "Malajsie",
+"coord": "Point(101.695277777 3.147777777)",
+"ioc": "MAS",
+"ccoord": "Point(102.314361666 3.7805111)"
+}
+],
+"NZL": [
+{
+"c": "http://www.wikidata.org/entity/Q664",
+"en": "New Zealand",
+"cs": "Nový Zéland",
+"coord": "Point(174.777222222 -41.288888888)",
+"ioc": "NZL",
+"ccoord": "Point(174.0 -41.2)"
+}
+],
+"TUV": [
+{
+"c": "http://www.wikidata.org/entity/Q672",
+"en": "Tuvalu",
+"cs": "Tuvalu",
+"coord": "Point(179.117361111 -8.504777777)",
+"ioc": "TUV",
+"ccoord": "Point(178.005556 -7.475)"
+}
+],
+"BRA": [
+{
+"c": "http://www.wikidata.org/entity/Q155",
+"en": "Brazil",
+"cs": "Brazílie",
+"coord": "Point(-47.882777777 -15.793888888)",
+"ioc": "BRA",
+"ccoord": "Point(-53.0 -14.0)"
+}
+],
+"OMA": [
+{
+"c": "http://www.wikidata.org/entity/Q842",
+"en": "Oman",
+"cs": "Omán",
+"coord": "Point(58.592222222 23.613888888)",
+"ioc": "OMA",
+"ccoord": "Point(57.0 21.0)"
+}
+],
+"PAK": [
+{
+"c": "http://www.wikidata.org/entity/Q843",
+"en": "Pakistan",
+"cs": "Pákistán",
+"coord": "Point(73.036944444 33.698888888)",
+"ioc": "PAK",
+"ccoord": "Point(71.0 30.0)"
+}
+],
+"TGA": [
+{
+"c": "http://www.wikidata.org/entity/Q678",
+"en": "Tonga",
+"cs": "Tonga",
+"coord": "Point(-175.201808 -21.1343401)",
+"ioc": "TGA",
+"ccoord": "Point(-174.810278 -20.587778)"
+}
+],
+"CHN": [
+{
+"c": "http://www.wikidata.org/entity/Q148",
+"en": "People's Republic of China",
+"cs": "Čína",
+"coord": "Point(116.407526 39.90403)",
+"ioc": "CHN",
+"ccoord": "Point(103.451944444 35.844722222)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q1058277",
+"en": "Republic of China at the 1932 Summer Olympics",
+"cs": "Čína na Letních olympijských hrách 1932",
+"ioc": "CHN"
+},
+{
+"c": "http://www.wikidata.org/entity/Q2665492",
+"en": "Republic of China at the 1956 Summer Olympics",
+"cs": "Čína na Letních olympijských hrách 1956",
+"ioc": "CHN"
+},
+{
+"c": "http://www.wikidata.org/entity/Q13426199",
+"en": "Republic of China",
+"ioc": "CHN",
+"cs": "Čínská republika",
+"coord": "Point(116.407526 39.90403)",
+"ccoord": "Point(110.0 40.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q13426199",
+"en": "Republic of China",
+"ioc": "CHN",
+"cs": "Čínská republika",
+"coord": "Point(116.391388888 39.905)",
+"ccoord": "Point(110.0 40.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q13426199",
+"en": "Republic of China",
+"ioc": "CHN",
+"cs": "Čínská republika",
+"coord": "Point(116.391388888 39.905)",
+"ccoord": "Point(110.0 40.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q13426199",
+"en": "Republic of China",
+"ioc": "CHN",
+"cs": "Čínská republika",
+"coord": "Point(118.77864 32.04316)",
+"ccoord": "Point(110.0 40.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q13426199",
+"en": "Republic of China",
+"ioc": "CHN",
+"cs": "Čínská republika",
+"coord": "Point(106.55 29.55)",
+"ccoord": "Point(110.0 40.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q13426199",
+"en": "Republic of China",
+"ioc": "CHN",
+"cs": "Čínská republika",
+"coord": "Point(113.258976111 23.128795)",
+"ccoord": "Point(110.0 40.0)"
+}
+],
+"TLS": [
+{
+"c": "http://www.wikidata.org/entity/Q574",
+"en": "Timor-Leste",
+"cs": "Východní Timor",
+"coord": "Point(125.578333333 -8.553611111)",
+"ioc": "TLS",
+"ccoord": "Point(125.75 -8.966667)"
+}
+],
+"SAM": [
+{
+"c": "http://www.wikidata.org/entity/Q683",
+"en": "Samoa",
+"cs": "Samoa",
+"coord": "Point(-171.833333333 -13.833333333)",
+"ioc": "SAM",
+"ccoord": "Point(-172.2175 -13.745)"
+}
+],
+"IND": [
+{
+"c": "http://www.wikidata.org/entity/Q668",
+"en": "India",
+"cs": "Indie",
+"coord": "Point(77.208888888 28.613888888)",
+"ioc": "IND",
+"ccoord": "Point(83.0 22.8)"
+}
+],
+"GER": [
+{
+"c": "http://www.wikidata.org/entity/Q183",
+"en": "Germany",
+"cs": "Německo",
+"coord": "Point(13.383333333 52.516666666)",
+"ioc": "GER",
+"ccoord": "Point(10.0 51.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q41304",
+"en": "Weimar Republic",
+"cs": "Výmarská republika",
+"coord": "Point(13.383333333 52.516666666)",
+"ioc": "GER",
+"ccoord": "Point(13.375 52.52)"
+}
+],
+"SRI": [
+{
+"c": "http://www.wikidata.org/entity/Q854",
+"en": "Sri Lanka",
+"cs": "Srí Lanka",
+"coord": "Point(79.860555555 6.926666666)",
+"ioc": "SRI",
+"ccoord": "Point(81.0 7.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q854",
+"en": "Sri Lanka",
+"cs": "Srí Lanka",
+"coord": "Point(79.916388888 6.9)",
+"ioc": "SRI",
+"ccoord": "Point(81.0 7.0)"
+}
+],
+"BLR": [
+{
+"c": "http://www.wikidata.org/entity/Q184",
+"en": "Belarus",
+"cs": "Bělorusko",
+"coord": "Point(27.561837 53.902246)",
+"ioc": "BLR",
+"ccoord": "Point(28.046666666 53.528333333)"
+}
+],
+"GHA": [
+{
+"c": "http://www.wikidata.org/entity/Q117",
+"en": "Ghana",
+"cs": "Ghana",
+"coord": "Point(-0.1969 5.55602)",
+"ioc": "GHA",
+"ccoord": "Point(-1.0232 7.9465)"
+}
+],
+"TPE": [
+{
+"c": "http://www.wikidata.org/entity/Q865",
+"en": "Taiwan",
+"cs": "Tchaj-wan",
+"coord": "Point(121.5625 25.0375)",
+"ioc": "TPE",
+"ccoord": "Point(121.0 24.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q216923",
+"en": "Chinese Taipei",
+"cs": "Čínská Tchaj-pej",
+"ioc": "TPE"
+}
+],
+"ISL": [
+{
+"c": "http://www.wikidata.org/entity/Q189",
+"en": "Iceland",
+"cs": "Island",
+"coord": "Point(-21.935 64.1475)",
+"ioc": "ISL",
+"ccoord": "Point(-19.0 65.0)"
+}
+],
+"FSM": [
+{
+"c": "http://www.wikidata.org/entity/Q702",
+"en": "Federated States of Micronesia",
+"cs": "Mikronésie",
+"coord": "Point(158.185 6.917777777)",
+"ioc": "FSM",
+"ccoord": "Point(158.183333333 6.916666666)"
+}
+],
+"KSA": [
+{
+"c": "http://www.wikidata.org/entity/Q851",
+"en": "Saudi Arabia",
+"cs": "Saúdská Arábie",
+"coord": "Point(46.715 24.638333333)",
+"ioc": "KSA",
+"ccoord": "Point(44.116667 23.716667)"
+}
+],
+"SYR": [
+{
+"c": "http://www.wikidata.org/entity/Q858",
+"en": "Syria",
+"cs": "Sýrie",
+"coord": "Point(36.292 33.513)",
+"ioc": "SYR",
+"ccoord": "Point(38.583333 35.216667)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q858",
+"en": "Syria",
+"cs": "Sýrie",
+"coord": "Point(36.291944444 33.513055555)",
+"ioc": "SYR",
+"ccoord": "Point(38.583333 35.216667)"
+}
+],
+"PLW": [
+{
+"c": "http://www.wikidata.org/entity/Q695",
+"en": "Palau",
+"cs": "Palau",
+"coord": "Point(134.624167 7.500556)",
+"ioc": "PLW",
+"ccoord": "Point(134.55 7.466667)"
+}
+],
+"TJK": [
+{
+"c": "http://www.wikidata.org/entity/Q863",
+"en": "Tajikistan",
+"cs": "Tádžikistán",
+"coord": "Point(68.786388888 38.573055555)",
+"ioc": "TJK",
+"ccoord": "Point(71.366667 38.583333)"
+}
+],
+"EST": [
+{
+"c": "http://www.wikidata.org/entity/Q191",
+"en": "Estonia",
+"cs": "Estonsko",
+"coord": "Point(24.745 59.437222222)",
+"ioc": "EST",
+"ccoord": "Point(26.0 59.0)"
+}
+],
+"UKR": [
+{
+"c": "http://www.wikidata.org/entity/Q212",
+"en": "Ukraine",
+"cs": "Ukrajina",
+"coord": "Point(30.523611111 50.45)",
+"ioc": "UKR",
+"ccoord": "Point(32.0 49.0)"
+}
+],
+"SOL": [
+{
+"c": "http://www.wikidata.org/entity/Q685",
+"en": "Solomon Islands",
+"cs": "Šalomounovy ostrovy",
+"coord": "Point(159.95 -9.433333)",
+"ioc": "SOL",
+"ccoord": "Point(159.816666666 -9.466666666)"
+}
+],
+"PNG": [
+{
+"c": "http://www.wikidata.org/entity/Q691",
+"en": "Papua New Guinea",
+"cs": "Papua Nová Guinea",
+"coord": "Point(147.149444444 -9.478888888)",
+"ioc": "PNG",
+"ccoord": "Point(147.0 -6.3)"
+}
+],
+"CZE": [
+{
+"c": "http://www.wikidata.org/entity/Q213",
+"en": "Czech Republic",
+"cs": "Česko",
+"coord": "Point(14.421388888 50.0875)",
+"ioc": "CZE",
+"ccoord": "Point(15.0 50.0)"
+}
+],
+"LAT": [
+{
+"c": "http://www.wikidata.org/entity/Q211",
+"en": "Latvia",
+"cs": "Lotyšsko",
+"coord": "Point(24.106944444 56.9475)",
+"ioc": "LAT",
+"ccoord": "Point(25.0 57.0)"
+}
+],
+"SVK": [
+{
+"c": "http://www.wikidata.org/entity/Q214",
+"en": "Slovakia",
+"cs": "Slovensko",
+"coord": "Point(17.1093063 48.1516988)",
+"ioc": "SVK",
+"ccoord": "Point(19.7 48.7)"
+}
+],
+"THA": [
+{
+"c": "http://www.wikidata.org/entity/Q869",
+"en": "Thailand",
+"cs": "Thajsko",
+"coord": "Point(100.516666666 13.75)",
+"ioc": "THA",
+"ccoord": "Point(101.0 14.0)"
+}
+],
+"VAN": [
+{
+"c": "http://www.wikidata.org/entity/Q686",
+"en": "Vanuatu",
+"cs": "Vanuatu",
+"coord": "Point(168.316667 -17.73333)",
+"ioc": "VAN",
+"ccoord": "Point(168.016669444 -16.633330555)"
+}
+],
+"TKM": [
+{
+"c": "http://www.wikidata.org/entity/Q874",
+"en": "Turkmenistan",
+"cs": "Turkmenistán",
+"coord": "Point(58.383333333 37.95)",
+"ioc": "TKM",
+"ccoord": "Point(60.0 39.0)"
+}
+],
+"UAE": [
+{
+"c": "http://www.wikidata.org/entity/Q878",
+"en": "United Arab Emirates",
+"cs": "Spojené arabské emiráty",
+"coord": "Point(54.396944444 24.451111111)",
+"ioc": "UAE",
+"ccoord": "Point(54.3 24.4)"
+}
+],
+"KIR": [
+{
+"c": "http://www.wikidata.org/entity/Q710",
+"en": "Kiribati",
+"cs": "Kiribati",
+"coord": "Point(172.966666666 1.333333333)",
+"ioc": "KIR",
+"ccoord": "Point(173.033333333 1.466666666)"
+}
+],
+"MHL": [
+{
+"c": "http://www.wikidata.org/entity/Q709",
+"en": "Marshall Islands",
+"cs": "Marshallovy ostrovy",
+"coord": "Point(171.3802 7.0918)",
+"ioc": "MHL",
+"ccoord": "Point(169.29 9.82)"
+}
+],
+"NRU": [
+{
+"c": "http://www.wikidata.org/entity/Q697",
+"en": "Nauru",
+"cs": "Nauru",
+"coord": "Point(166.920867 -0.5477)",
+"ioc": "NRU",
+"ccoord": "Point(166.935 -0.5275)"
+}
+],
+"SLO": [
+{
+"c": "http://www.wikidata.org/entity/Q215",
+"en": "Slovenia",
+"cs": "Slovinsko",
+"coord": "Point(14.506111111 46.051388888)",
+"ioc": "SLO",
+"ccoord": "Point(15.0 46.0)"
+}
+],
+"KOR": [
+{
+"c": "http://www.wikidata.org/entity/Q884",
+"en": "South Korea",
+"cs": "Jižní Korea",
+"coord": "Point(126.99 37.56)",
+"ioc": "KOR",
+"ccoord": "Point(128.0 36.0)"
+}
+],
+"MGL": [
+{
+"c": "http://www.wikidata.org/entity/Q711",
+"en": "Mongolia",
+"cs": "Mongolsko",
+"coord": "Point(106.905515 47.921357)",
+"ioc": "MGL",
+"ccoord": "Point(105.0 46.0)"
+}
+],
+"VEN": [
+{
+"c": "http://www.wikidata.org/entity/Q717",
+"en": "Venezuela",
+"cs": "Venezuela",
+"coord": "Point(-66.914444444 10.506111111)",
+"ioc": "VEN",
+"ccoord": "Point(-67.0 8.0)"
+}
+],
+"MDA": [
+{
+"c": "http://www.wikidata.org/entity/Q217",
+"en": "Moldova",
+"cs": "Moldavsko",
+"coord": "Point(28.835277777 47.022777777)",
+"ioc": "MDA",
+"ccoord": "Point(28.516667 47.25)"
+}
+],
+"FIJ": [
+{
+"c": "http://www.wikidata.org/entity/Q712",
+"en": "Fiji",
+"cs": "Fidži",
+"coord": "Point(178.44 -18.126666666)",
+"ioc": "FIJ",
+"ccoord": "Point(178.0 -18.0)"
+}
+],
+"BAN": [
+{
+"c": "http://www.wikidata.org/entity/Q902",
+"en": "Bangladesh",
+"cs": "Bangladéš",
+"coord": "Point(90.394444444 23.728888888)",
+"ioc": "BAN",
+"ccoord": "Point(89.866666666 24.016666666)"
+}
+],
+"ROU": [
+{
+"c": "http://www.wikidata.org/entity/Q218",
+"en": "Romania",
+"cs": "Rumunsko",
+"coord": "Point(26.097777777 44.413361111)",
+"ioc": "ROU",
+"ccoord": "Point(25.0 46.0)"
+}
+],
+"ECU": [
+{
+"c": "http://www.wikidata.org/entity/Q736",
+"en": "Ecuador",
+"cs": "Ekvádor",
+"coord": "Point(-78.5125 -0.22)",
+"ioc": "ECU",
+"ccoord": "Point(-78.0 -1.0)"
+}
+],
+"AFG": [
+{
+"c": "http://www.wikidata.org/entity/Q889",
+"en": "Afghanistan",
+"cs": "Afghánistán",
+"coord": "Point(69.165833333 34.532777777)",
+"ioc": "AFG",
+"ccoord": "Point(66.0 33.0)"
+}
+],
+"SUR": [
+{
+"c": "http://www.wikidata.org/entity/Q730",
+"en": "Suriname",
+"cs": "Surinam",
+"coord": "Point(-55.166666666 5.866666666)",
+"ioc": "SUR",
+"ccoord": "Point(-56.0 4.0)"
+}
+],
+"VIE": [
+{
+"c": "http://www.wikidata.org/entity/Q881",
+"en": "Vietnam",
+"cs": "Vietnam",
+"coord": "Point(105.84117 21.0245)",
+"ioc": "VIE",
+"ccoord": "Point(108.0 16.0)"
+}
+],
+"BUL": [
+{
+"c": "http://www.wikidata.org/entity/Q219",
+"en": "Bulgaria",
+"cs": "Bulharsko",
+"coord": "Point(23.321726 42.697886)",
+"ioc": "BUL",
+"ccoord": "Point(25.5 42.75)"
+}
+],
+"GUY": [
+{
+"c": "http://www.wikidata.org/entity/Q734",
+"en": "Guyana",
+"cs": "Guyana",
+"coord": "Point(-58.150833333 6.805833333)",
+"ioc": "GUY",
+"ccoord": "Point(-59.316667 5.733333)"
+}
+],
+"BRU": [
+{
+"c": "http://www.wikidata.org/entity/Q921",
+"en": "Brunei",
+"cs": "Brunej",
+"coord": "Point(114.916666666 4.916666666)",
+"ioc": "BRU",
+"ccoord": "Point(114.566667 4.4)"
+}
+],
+"PAR": [
+{
+"c": "http://www.wikidata.org/entity/Q733",
+"en": "Paraguay",
+"cs": "Paraguay",
+"coord": "Point(-57.634444444 -25.28)",
+"ioc": "PAR",
+"ccoord": "Point(-58.0 -23.5)"
+}
+],
+"MLI": [
+{
+"c": "http://www.wikidata.org/entity/Q912",
+"en": "Mali",
+"cs": "Mali",
+"coord": "Point(-7.992222222 12.645833333)",
+"ioc": "MLI",
+"ccoord": "Point(-4.0 17.0)"
+}
+],
+"TAN": [
+{
+"c": "http://www.wikidata.org/entity/Q924",
+"en": "Tanzania",
+"cs": "Tanzanie",
+"coord": "Point(35.746 -6.1835)",
+"ioc": "TAN",
+"ccoord": "Point(34.853888888 -6.306944444)"
+}
+],
+"BHU": [
+{
+"c": "http://www.wikidata.org/entity/Q917",
+"en": "Bhutan",
+"cs": "Bhútán",
+"coord": "Point(89.63367 27.47135)",
+"ioc": "BHU",
+"ccoord": "Point(90.5 27.45)"
+}
+],
+"MKD": [
+{
+"c": "http://www.wikidata.org/entity/Q221",
+"en": "North Macedonia",
+"cs": "Severní Makedonie",
+"coord": "Point(21.431666666 41.996111111)",
+"ioc": "MKD",
+"ccoord": "Point(21.716667 41.65)"
+}
+],
+"BIH": [
+{
+"c": "http://www.wikidata.org/entity/Q225",
+"en": "Bosnia and Herzegovina",
+"cs": "Bosna a Hercegovina",
+"coord": "Point(18.413055555 43.856388888)",
+"ioc": "BIH",
+"ccoord": "Point(18.0 44.0)"
+}
+],
+"CRO": [
+{
+"c": "http://www.wikidata.org/entity/Q224",
+"en": "Croatia",
+"cs": "Chorvatsko",
+"coord": "Point(15.977222222 45.813055555)",
+"ioc": "CRO",
+"ccoord": "Point(15.466667 45.25)"
+}
+],
+"COL": [
+{
+"c": "http://www.wikidata.org/entity/Q739",
+"en": "Colombia",
+"cs": "Kolumbie",
+"coord": "Point(-74.08175 4.60971)",
+"ioc": "COL",
+"ccoord": "Point(-73.25 4.0)"
+}
+],
+"TTO": [
+{
+"c": "http://www.wikidata.org/entity/Q754",
+"en": "Trinidad and Tobago",
+"cs": "Trinidad a Tobago",
+"coord": "Point(-61.516666666 10.666666666)",
+"ioc": "TTO",
+"ccoord": "Point(-61.516666666 10.666666666)"
+}
+],
+"BOL": [
+{
+"c": "http://www.wikidata.org/entity/Q750",
+"en": "Bolivia",
+"cs": "Bolívie",
+"coord": "Point(-68.133333333 -16.495833333)",
+"ioc": "BOL",
+"ccoord": "Point(-64.991228611 -17.056869611)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q750",
+"en": "Bolivia",
+"cs": "Bolívie",
+"coord": "Point(-65.26 -19.0475)",
+"ioc": "BOL",
+"ccoord": "Point(-64.991228611 -17.056869611)"
+}
+],
+"AND": [
+{
+"c": "http://www.wikidata.org/entity/Q228",
+"en": "Andorra",
+"cs": "Andorra",
+"coord": "Point(1.522222222 42.507222222)",
+"ioc": "AND",
+"ccoord": "Point(1.6 42.5425)"
+}
+],
+"ANG": [
+{
+"c": "http://www.wikidata.org/entity/Q916",
+"en": "Angola",
+"cs": "Angola",
+"coord": "Point(13.23 -8.815)",
+"ioc": "ANG",
+"ccoord": "Point(17.35 -12.35)"
+}
+],
+"VIN": [
+{
+"c": "http://www.wikidata.org/entity/Q757",
+"en": "Saint Vincent and the Grenadines",
+"cs": "Svatý Vincenc a Grenadiny",
+"coord": "Point(-61.22742 13.15527)",
+"ioc": "VIN",
+"ccoord": "Point(-61.2 13.25)"
+}
+],
+"ALB": [
+{
+"c": "http://www.wikidata.org/entity/Q222",
+"en": "Albania",
+"cs": "Albánie",
+"coord": "Point(19.818055555 41.328333333)",
+"ioc": "ALB",
+"ccoord": "Point(20.0 41.0)"
+}
+],
+"TUN": [
+{
+"c": "http://www.wikidata.org/entity/Q948",
+"en": "Tunisia",
+"cs": "Tunisko",
+"coord": "Point(10.18 36.800833333)",
+"ioc": "TUN",
+"ccoord": "Point(10.0 34.0)"
+}
+],
+"AZE": [
+{
+"c": "http://www.wikidata.org/entity/Q227",
+"en": "Azerbaijan",
+"cs": "Ázerbájdžán",
+"coord": "Point(49.835183333 40.366655555)",
+"ioc": "AZE",
+"ccoord": "Point(47.7 40.3)"
+}
+],
+"CAF": [
+{
+"c": "http://www.wikidata.org/entity/Q929",
+"en": "Central African Republic",
+"cs": "Středoafrická republika",
+"coord": "Point(18.562833333 4.37325)",
+"ioc": "CAF",
+"ccoord": "Point(20.9 6.7)"
+}
+],
+"PHI": [
+{
+"c": "http://www.wikidata.org/entity/Q928",
+"en": "Philippines",
+"cs": "Filipíny",
+"coord": "Point(120.977222222 14.595833333)",
+"ioc": "PHI",
+"ccoord": "Point(123.0 12.0)"
+}
+],
+"SSD": [
+{
+"c": "http://www.wikidata.org/entity/Q958",
+"en": "South Sudan",
+"cs": "Jižní Súdán",
+"coord": "Point(31.5825 4.853888888)",
+"ioc": "SSD",
+"ccoord": "Point(30.0 7.0)"
+}
+],
+"TOG": [
+{
+"c": "http://www.wikidata.org/entity/Q945",
+"en": "Togo",
+"cs": "Togo",
+"coord": "Point(1.215833333 6.13)",
+"ioc": "TOG",
+"ccoord": "Point(1.183333 8.25)"
+}
+],
+"CYP": [
+{
+"c": "http://www.wikidata.org/entity/Q229",
+"en": "Cyprus",
+"cs": "Kypr",
+"coord": "Point(33.365 35.1725)",
+"ioc": "CYP",
+"ccoord": "Point(33.0 35.0)"
+}
+],
+"GRN": [
+{
+"c": "http://www.wikidata.org/entity/Q769",
+"en": "Grenada",
+"cs": "Grenada",
+"coord": "Point(-61.753055555 12.0525)",
+"ioc": "GRN",
+"ccoord": "Point(-61.7 12.1)"
+}
+],
+"SKN": [
+{
+"c": "http://www.wikidata.org/entity/Q763",
+"en": "Saint Kitts and Nevis",
+"cs": "Svatý Kryštof a Nevis",
+"coord": "Point(-62.734166666 17.298333333)",
+"ioc": "SKN",
+"ccoord": "Point(-62.666669444 17.271666666)"
+}
+],
+"BOT": [
+{
+"c": "http://www.wikidata.org/entity/Q963",
+"en": "Botswana",
+"cs": "Botswana",
+"coord": "Point(25.908611111 -24.656944444)",
+"ioc": "BOT",
+"ccoord": "Point(23.7 -22.2)"
+}
+],
+"JAM": [
+{
+"c": "http://www.wikidata.org/entity/Q766",
+"en": "Jamaica",
+"cs": "Jamajka",
+"coord": "Point(-76.793055555 17.971388888)",
+"ioc": "JAM",
+"ccoord": "Point(-77.4 18.18)"
+}
+],
+"MON": [
+{
+"c": "http://www.wikidata.org/entity/Q235",
+"en": "Monaco",
+"cs": "Monako",
+"coord": "Point(7.42 43.731111111)",
+"ioc": "MON",
+"ccoord": "Point(7.42 43.731111111)"
+}
+],
+"LCA": [
+{
+"c": "http://www.wikidata.org/entity/Q760",
+"en": "Saint Lucia",
+"cs": "Svatá Lucie",
+"coord": "Point(-60.989444444 14.010833333)",
+"ioc": "LCA",
+"ccoord": "Point(-60.966666666 13.883333333)"
+}
+],
+"ZIM": [
+{
+"c": "http://www.wikidata.org/entity/Q954",
+"en": "Zimbabwe",
+"cs": "Zimbabwe",
+"coord": "Point(31.052222222 -17.829166666)",
+"ioc": "ZIM",
+"ccoord": "Point(30.0 -19.0)"
+}
+],
+"BAH": [
+{
+"c": "http://www.wikidata.org/entity/Q778",
+"en": "The Bahamas",
+"cs": "Bahamy",
+"coord": "Point(-77.338611111 25.078055555)",
+"ioc": "BAH",
+"ccoord": "Point(-77.4 25.0)"
+}
+],
+"ANT": [
+{
+"c": "http://www.wikidata.org/entity/Q781",
+"en": "Antigua and Barbuda",
+"cs": "Antigua a Barbuda",
+"coord": "Point(-61.844722222 17.121111111)",
+"ioc": "ANT",
+"ccoord": "Point(-61.85 17.116666666)"
+}
+],
+"KAZ": [
+{
+"c": "http://www.wikidata.org/entity/Q232",
+"en": "Kazakhstan",
+"cs": "Kazachstán",
+"coord": "Point(71.433333333 51.133333333)",
+"ioc": "KAZ",
+"ccoord": "Point(68.0 48.0)"
+}
+],
+"ZAM": [
+{
+"c": "http://www.wikidata.org/entity/Q953",
+"en": "Zambia",
+"cs": "Zambie",
+"coord": "Point(28.283333333 -15.416666666)",
+"ioc": "ZAM",
+"ccoord": "Point(28.0 -14.0)"
+}
+],
+"BEN": [
+{
+"c": "http://www.wikidata.org/entity/Q962",
+"en": "Benin",
+"cs": "Benin",
+"coord": "Point(2.616666666 6.483333333)",
+"ioc": "BEN",
+"ccoord": "Point(2.183333333 8.833333333)"
+}
+],
+"MNE": [
+{
+"c": "http://www.wikidata.org/entity/Q236",
+"en": "Montenegro",
+"cs": "Černá Hora",
+"coord": "Point(19.262777777 42.441388888)",
+"ioc": "MNE",
+"ccoord": "Point(19.216667 42.766667)"
+}
+],
+"GUA": [
+{
+"c": "http://www.wikidata.org/entity/Q774",
+"en": "Guatemala",
+"cs": "Guatemala",
+"coord": "Point(-90.513333333 14.641666666)",
+"ioc": "GUA",
+"ccoord": "Point(-90.25 15.5)"
+}
+],
+"GEO": [
+{
+"c": "http://www.wikidata.org/entity/Q230",
+"en": "Georgia",
+"cs": "Gruzie",
+"coord": "Point(44.7925 41.7225)",
+"ioc": "GEO",
+"ccoord": "Point(44.0 42.0)"
+}
+],
+"COM": [
+{
+"c": "http://www.wikidata.org/entity/Q970",
+"en": "Comoros",
+"cs": "Komory",
+"coord": "Point(43.253611111 -11.703611111)",
+"ioc": "COM",
+"ccoord": "Point(43.7 -12.3)"
+}
+],
+"BIZ": [
+{
+"c": "http://www.wikidata.org/entity/Q242",
+"en": "Belize",
+"cs": "Belize",
+"coord": "Point(-88.7675 17.25)",
+"ioc": "BIZ",
+"ccoord": "Point(-88.7 17.066666666)"
+}
+],
+"MLT": [
+{
+"c": "http://www.wikidata.org/entity/Q233",
+"en": "Malta",
+"cs": "Malta",
+"coord": "Point(14.5125 35.897777777)",
+"ioc": "MLT",
+"ccoord": "Point(14.4 35.9)"
+}
+],
+"BAR": [
+{
+"c": "http://www.wikidata.org/entity/Q244",
+"en": "Barbados",
+"cs": "Barbados",
+"coord": "Point(-59.616666666 13.0975)",
+"ioc": "BAR",
+"ccoord": "Point(-59.5525 13.17)"
+}
+],
+"SMR": [
+{
+"c": "http://www.wikidata.org/entity/Q238",
+"en": "San Marino",
+"cs": "San Marino",
+"coord": "Point(12.44845 43.932011111)",
+"ioc": "SMR",
+"ccoord": "Point(12.466666666 43.933333333)"
+}
+],
+"DMA": [
+{
+"c": "http://www.wikidata.org/entity/Q784",
+"en": "Dominica",
+"cs": "Dominika",
+"coord": "Point(-61.383333333 15.3)",
+"ioc": "DMA",
+"ccoord": "Point(-61.333333 15.416667)"
+}
+],
+"BUR": [
+{
+"c": "http://www.wikidata.org/entity/Q965",
+"en": "Burkina Faso",
+"cs": "Burkina Faso",
+"coord": "Point(-1.5275 12.368611111)",
+"ioc": "BUR",
+"ccoord": "Point(-2.066667 12.266667)"
+}
+],
+"HON": [
+{
+"c": "http://www.wikidata.org/entity/Q783",
+"en": "Honduras",
+"cs": "Honduras",
+"coord": "Point(-87.204705555 14.105783333)",
+"ioc": "HON",
+"ccoord": "Point(-86.816667 14.633333)"
+}
+],
+"HAI": [
+{
+"c": "http://www.wikidata.org/entity/Q790",
+"en": "Haiti",
+"cs": "Haiti",
+"coord": "Point(-72.340277777 18.546944444)",
+"ioc": "HAI",
+"ccoord": "Point(-72.8 19.0)"
+}
+],
+"DOM": [
+{
+"c": "http://www.wikidata.org/entity/Q786",
+"en": "Dominican Republic",
+"cs": "Dominikánská republika",
+"coord": "Point(-69.936111111 18.4625)",
+"ioc": "DOM",
+"ccoord": "Point(-70.2 18.8)"
+}
+],
+"BDI": [
+{
+"c": "http://www.wikidata.org/entity/Q967",
+"en": "Burundi",
+"cs": "Burundi",
+"coord": "Point(29.925 -3.428333333)",
+"ioc": "BDI",
+"ccoord": "Point(29.816667 -3.666667)"
+}
+],
+"COD": [
+{
+"c": "http://www.wikidata.org/entity/Q974",
+"en": "Democratic Republic of the Congo",
+"cs": "Konžská demokratická republika",
+"coord": "Point(15.311944444 -4.321944444)",
+"ioc": "COD",
+"ccoord": "Point(23.656111111 -2.88)"
+}
+],
+"IRI": [
+{
+"c": "http://www.wikidata.org/entity/Q794",
+"en": "Iran",
+"cs": "Írán",
+"coord": "Point(51.389722222 35.688888888)",
+"ioc": "IRI",
+"ccoord": "Point(53.0 32.0)"
+}
+],
+"CUB": [
+{
+"c": "http://www.wikidata.org/entity/Q241",
+"en": "Cuba",
+"cs": "Kuba",
+"coord": "Point(-82.358888888 23.136666666)",
+"ioc": "CUB",
+"ccoord": "Point(-79.5 22.0)"
+}
+],
+"SCG": [
+{
+"c": "http://www.wikidata.org/entity/Q37024",
+"en": "Serbia and Montenegro",
+"cs": "Srbsko a Černá Hora",
+"coord": "Point(20.456944444 44.817777777)",
+"ioc": "SCG",
+"ccoord": "Point(19.78 43.15)"
+}
+],
+"DJI": [
+{
+"c": "http://www.wikidata.org/entity/Q977",
+"en": "Djibouti",
+"cs": "Džibutsko",
+"coord": "Point(43.148055555 11.595)",
+"ioc": "DJI",
+"ccoord": "Point(42.433333 11.8)"
+}
+],
+"INA": [
+{
+"c": "http://www.wikidata.org/entity/Q252",
+"en": "Indonesia",
+"cs": "Indonésie",
+"coord": "Point(106.826944444 -6.175277777)",
+"ioc": "INA",
+"ccoord": "Point(118.0 -2.0)"
+}
+],
+"GAB": [
+{
+"c": "http://www.wikidata.org/entity/Q1000",
+"en": "Gabon",
+"cs": "Gabon",
+"coord": "Point(9.440277777 0.407777777)",
+"ioc": "GAB",
+"ccoord": "Point(11.5 -0.683330555)"
+}
+],
+"CGO": [
+{
+"c": "http://www.wikidata.org/entity/Q971",
+"en": "Republic of the Congo",
+"cs": "Konžská republika",
+"coord": "Point(15.271111111 -4.269444444)",
+"ioc": "CGO",
+"ccoord": "Point(15.383330555 -0.75)"
+}
+],
+"CRC": [
+{
+"c": "http://www.wikidata.org/entity/Q800",
+"en": "Costa Rica",
+"cs": "Kostarika",
+"coord": "Point(-84.079613888 9.932738888)",
+"ioc": "CRC",
+"ccoord": "Point(-84.0 10.0)"
+}
+],
+"YEM": [
+{
+"c": "http://www.wikidata.org/entity/Q805",
+"en": "Yemen",
+"cs": "Jemen",
+"coord": "Point(44.2 15.35)",
+"ioc": "YEM",
+"ccoord": "Point(48.0 15.5)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q805",
+"en": "Yemen",
+"cs": "Jemen",
+"coord": "Point(45.033333333 12.8)",
+"ioc": "YEM",
+"ccoord": "Point(48.0 15.5)"
+}
+],
+"JOR": [
+{
+"c": "http://www.wikidata.org/entity/Q810",
+"en": "Jordan",
+"cs": "Jordánsko",
+"coord": "Point(35.926084 31.930983)",
+"ioc": "JOR",
+"ccoord": "Point(36.5 31.2)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q810",
+"en": "Jordan",
+"cs": "Jordánsko",
+"coord": "Point(35.933333333 31.95)",
+"ioc": "JOR",
+"ccoord": "Point(36.5 31.2)"
+}
+],
+"ISR": [
+{
+"c": "http://www.wikidata.org/entity/Q801",
+"en": "Israel",
+"cs": "Izrael",
+"coord": "Point(35.234156 31.776679)",
+"ioc": "ISR",
+"ccoord": "Point(35.0 31.0)"
+}
+],
+"TCH": [
+{
+"c": "http://www.wikidata.org/entity/Q33946",
+"en": "Czechoslovakia",
+"cs": "Československo",
+"coord": "Point(14.421388888 50.0875)",
+"ioc": "TCH",
+"ccoord": "Point(14.416666666 50.083333333)"
+}
+],
+"ESA": [
+{
+"c": "http://www.wikidata.org/entity/Q792",
+"en": "El Salvador",
+"cs": "Salvador",
+"coord": "Point(-89.191155555 13.697597222)",
+"ioc": "ESA",
+"ccoord": "Point(-88.866111 13.668889)"
+}
+],
+"IRQ": [
+{
+"c": "http://www.wikidata.org/entity/Q796",
+"en": "Iraq",
+"cs": "Irák",
+"coord": "Point(44.366111111 33.315277777)",
+"ioc": "IRQ",
+"ccoord": "Point(43.0 33.0)"
+}
+],
+"GEQ": [
+{
+"c": "http://www.wikidata.org/entity/Q983",
+"en": "Equatorial Guinea",
+"cs": "Rovníková Guinea",
+"coord": "Point(10.822222222 1.591666666)",
+"ioc": "GEQ",
+"ccoord": "Point(10.0 1.5)"
+}
+],
+"NCA": [
+{
+"c": "http://www.wikidata.org/entity/Q811",
+"en": "Nicaragua",
+"cs": "Nikaragua",
+"coord": "Point(-86.273725 12.154680555)",
+"ioc": "NCA",
+"ccoord": "Point(-85.0 13.0)"
+}
+],
+"PAN": [
+{
+"c": "http://www.wikidata.org/entity/Q804",
+"en": "Panama",
+"cs": "Panama",
+"coord": "Point(-79.534722222 8.971111111)",
+"ioc": "PAN",
+"ccoord": "Point(-80.366667 8.616667)"
+}
+],
+"GBS": [
+{
+"c": "http://www.wikidata.org/entity/Q1007",
+"en": "Guinea-Bissau",
+"cs": "Guinea-Bissau",
+"coord": "Point(-15.583333333 11.86)",
+"ioc": "GBS",
+"ccoord": "Point(-15.0 12.0)"
+}
+],
+"CMR": [
+{
+"c": "http://www.wikidata.org/entity/Q1009",
+"en": "Cameroon",
+"cs": "Kamerun",
+"coord": "Point(11.518055555 3.857777777)",
+"ioc": "CMR",
+"ccoord": "Point(12.65 5.133333333)"
+}
+],
+"GUI": [
+{
+"c": "http://www.wikidata.org/entity/Q1006",
+"en": "Guinea",
+"cs": "Guinea",
+"coord": "Point(-13.712222222 9.509166666)",
+"ioc": "GUI",
+"ccoord": "Point(-11.0 10.0)"
+}
+],
+"GAM": [
+{
+"c": "http://www.wikidata.org/entity/Q1005",
+"en": "The Gambia",
+"cs": "Gambie",
+"coord": "Point(-16.5775 13.453055555)",
+"ioc": "GAM",
+"ccoord": "Point(-15.5 13.5)"
+}
+],
+"KUW": [
+{
+"c": "http://www.wikidata.org/entity/Q817",
+"en": "Kuwait",
+"cs": "Kuvajt",
+"coord": "Point(47.98 29.375)",
+"ioc": "KUW",
+"ccoord": "Point(47.6 29.166667)"
+}
+],
+"LES": [
+{
+"c": "http://www.wikidata.org/entity/Q1013",
+"en": "Lesotho",
+"cs": "Lesotho",
+"coord": "Point(27.48 -29.31)",
+"ioc": "LES",
+"ccoord": "Point(28.25 -29.55)"
+}
+],
+"BOH": [
+{
+"c": "http://www.wikidata.org/entity/Q42585",
+"en": "Kingdom of Bohemia",
+"cs": "České království",
+"coord": "Point(14.421388888 50.0875)",
+"ioc": "BOH",
+"ccoord": "Point(14.421388888 50.0875)"
+}
+],
+"LAO": [
+{
+"c": "http://www.wikidata.org/entity/Q819",
+"en": "Laos",
+"cs": "Laos",
+"coord": "Point(102.63 17.98)",
+"ioc": "LAO",
+"ccoord": "Point(104.1 18.2)"
+}
+],
+"ERI": [
+{
+"c": "http://www.wikidata.org/entity/Q986",
+"en": "Eritrea",
+"cs": "Eritrea",
+"coord": "Point(38.916666666 15.333333333)",
+"ioc": "ERI",
+"ccoord": "Point(38.25 15.483333)"
+}
+],
+"LBR": [
+{
+"c": "http://www.wikidata.org/entity/Q1014",
+"en": "Liberia",
+"cs": "Libérie",
+"coord": "Point(-10.804722222 6.310555555)",
+"ioc": "LBR",
+"ccoord": "Point(-9.75 6.533333)"
+}
+],
+"LBN": [
+{
+"c": "http://www.wikidata.org/entity/Q822",
+"en": "Lebanon",
+"cs": "Libanon",
+"coord": "Point(35.513055555 33.886944444)",
+"ioc": "LBN",
+"ccoord": "Point(35.766667 33.833333)"
+}
+],
+"MDV": [
+{
+"c": "http://www.wikidata.org/entity/Q826",
+"en": "Maldives",
+"cs": "Maledivy",
+"coord": "Point(73.508333333 4.175)",
+"ioc": "MDV",
+"ccoord": "Point(73.51 4.18)"
+}
+],
+"LBA": [
+{
+"c": "http://www.wikidata.org/entity/Q1016",
+"en": "Libya",
+"cs": "Libye",
+"coord": "Point(13.1875 32.8875)",
+"ioc": "LBA",
+"ccoord": "Point(17.0 27.0)"
+}
+],
+"CPV": [
+{
+"c": "http://www.wikidata.org/entity/Q1011",
+"en": "Cape Verde",
+"cs": "Kapverdy",
+"coord": "Point(-23.509155555 14.917719444)",
+"ioc": "CPV",
+"ccoord": "Point(-23.7 15.3)"
+}
+],
+"YUG": [
+{
+"c": "http://www.wikidata.org/entity/Q36704",
+"en": "Yugoslavia",
+"cs": "Jugoslávie",
+"coord": "Point(20.456944444 44.817777777)",
+"ioc": "YUG",
+"ccoord": "Point(20.4275 44.82)"
+}
+],
+"KGZ": [
+{
+"c": "http://www.wikidata.org/entity/Q813",
+"en": "Kyrgyzstan",
+"cs": "Kyrgyzstán",
+"coord": "Point(74.566666666 42.866666666)",
+"ioc": "KGZ",
+"ccoord": "Point(75.0 41.0)"
+}
+],
+"YMD": [
+{
+"c": "http://www.wikidata.org/entity/Q199841",
+"en": "South Yemen",
+"cs": "Jižní Jemen",
+"coord": "Point(45.033333333 12.8)",
+"ioc": "YMD",
+"ccoord": "Point(45.03 12.8)"
+}
+],
+"UAR": [
+{
+"c": "http://www.wikidata.org/entity/Q170468",
+"en": "United Arab Republic",
+"cs": "Sjednocená arabská republika",
+"coord": "Point(31.235833333 30.044444444)",
+"ioc": "UAR",
+"ccoord": "Point(31.216666666 30.033333333)"
+}
+],
+"ZZX": [
+{
+"c": "http://www.wikidata.org/entity/Q460039",
+"en": "Mixed team",
+"ioc": "ZZX"
+}
+],
+"DAH": [
+{
+"c": "http://www.wikidata.org/entity/Q468814",
+"en": "Dahomey",
+"ioc": "DAH",
+"cs": "Dahomejské království",
+"coord": "Point(1.991388888 7.185277777)",
+"ccoord": "Point(1.988055555 7.185555555)"
+}
+],
+"EUN": [
+{
+"c": "http://www.wikidata.org/entity/Q517439",
+"en": "Unified Team",
+"ioc": "EUN"
+}
+],
+"BWI": [
+{
+"c": "http://www.wikidata.org/entity/Q652560",
+"en": "West Indies Federation",
+"ioc": "BWI",
+"cs": "Západoindická federace",
+"coord": "Point(-61.516666666 10.666666666)",
+"ccoord": "Point(-61.6333 10.6833)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q652560",
+"en": "West Indies Federation",
+"ioc": "BWI",
+"cs": "Západoindická federace",
+"coord": "Point(-61.633333333 10.683333333)",
+"ccoord": "Point(-61.6333 10.6833)"
+}
+],
+"IOP": [
+{
+"c": "http://www.wikidata.org/entity/Q258438",
+"en": "Independent Olympic Participants",
+"ioc": "IOP"
+}
+],
+"YAR": [
+{
+"c": "http://www.wikidata.org/entity/Q267584",
+"en": "Yemen Arab Republic",
+"ioc": "YAR",
+"cs": "Severní Jemen",
+"coord": "Point(44.2 15.35)",
+"ccoord": "Point(44.206666666 15.354722222)"
+}
+],
+"CIV": [
+{
+"c": "http://www.wikidata.org/entity/Q1008",
+"en": "Ivory Coast",
+"cs": "Pobřeží slonoviny",
+"coord": "Point(-5.274166666 6.816111111)",
+"ioc": "CIV",
+"ccoord": "Point(-6.0 8.0)"
+}
+],
+"MTN": [
+{
+"c": "http://www.wikidata.org/entity/Q1025",
+"en": "Mauritania",
+"cs": "Mauritánie",
+"coord": "Point(-15.9785 18.08581)",
+"ioc": "MTN",
+"ccoord": "Point(-11.0 21.0)"
+}
+],
+"RHO": [
+{
+"c": "http://www.wikidata.org/entity/Q217169",
+"en": "Rhodesia",
+"cs": "Republika Rhodesie",
+"coord": "Point(31.052222222 -17.829166666)",
+"ioc": "RHO",
+"ccoord": "Point(28.583333333 -20.5)"
+}
+],
+"MAR": [
+{
+"c": "http://www.wikidata.org/entity/Q1028",
+"en": "Morocco",
+"cs": "Maroko",
+"coord": "Point(-6.841388888 34.021111111)",
+"ioc": "MAR",
+"ccoord": "Point(-6.0 32.0)"
+}
+],
+"SAA": [
+{
+"c": "http://www.wikidata.org/entity/Q310293",
+"en": "Saar Protectorate",
+"cs": "Sársko",
+"coord": "Point(7.0 49.233333333)",
+"ioc": "SAA",
+"ccoord": "Point(6.883333333 49.383333333)"
+}
+],
+"NRH": [
+{
+"c": "http://www.wikidata.org/entity/Q953903",
+"en": "Northern Rhodesia",
+"cs": "Severní Rhodesie",
+"coord": "Point(28.283333333 -15.416666666)",
+"ioc": "NRH",
+"ccoord": "Point(27.5 -14.5)"
+}
+],
+"NAM": [
+{
+"c": "http://www.wikidata.org/entity/Q1030",
+"en": "Namibia",
+"cs": "Namibie",
+"coord": "Point(17.083611111 -22.57)",
+"ioc": "NAM",
+"ccoord": "Point(17.0 -23.0)"
+}
+],
+"MOZ": [
+{
+"c": "http://www.wikidata.org/entity/Q1029",
+"en": "Mozambique",
+"cs": "Mosambik",
+"coord": "Point(32.573333333 -25.968888888)",
+"ioc": "MOZ",
+"ccoord": "Point(35.0 -19.0)"
+}
+],
+"MAL": [
+{
+"c": "http://www.wikidata.org/entity/Q1479726",
+"en": "Federation of Malaya",
+"coord": "Point(101.695277777 3.147777777)",
+"ioc": "MAL",
+"ccoord": "Point(101.679166666 3.15)"
+}
+],
+"HBR": [
+{
+"c": "http://www.wikidata.org/entity/Q1643555",
+"en": "British Honduras",
+"coord": "Point(-88.7675 17.25)",
+"ioc": "HBR",
+"ccoord": "Point(-88.7 17.066666666)",
+"cs": "Britský Honduras"
+}
+],
+"ROC": [
+{
+"c": "http://www.wikidata.org/entity/Q2052952",
+"en": "Republic of China at the 1972 Summer Olympics",
+"ioc": "ROC"
+}
+],
+"MAW": [
+{
+"c": "http://www.wikidata.org/entity/Q1020",
+"en": "Malawi",
+"cs": "Malawi",
+"coord": "Point(33.768055555 -13.986388888)",
+"ioc": "MAW",
+"ccoord": "Point(34.0 -13.0)"
+}
+],
+"MAD": [
+{
+"c": "http://www.wikidata.org/entity/Q1019",
+"en": "Madagascar",
+"cs": "Madagaskar",
+"coord": "Point(47.525 -18.91)",
+"ioc": "MAD",
+"ccoord": "Point(47.0 -20.0)"
+}
+],
+"COR": [
+{
+"c": "http://www.wikidata.org/entity/Q67145861",
+"en": "Unified Korean sporting teams",
+"ioc": "COR"
+}
+],
+"RPT": [
+{
+"c": "http://www.wikidata.org/entity/Q107723429",
+"en": "Refugee Paralympic Team at the Paralympics",
+"ioc": "RPT"
+}
+],
+"AIN": [
+{
+"c": "http://www.wikidata.org/entity/Q125053138",
+"en": "Individual Neutral Athletes",
+"ioc": "AIN"
+}
+],
+"ZAI": [
+{
+"c": "http://www.wikidata.org/entity/Q6500954",
+"en": "Zaire",
+"ioc": "ZAI",
+"cs": "Zair",
+"coord": "Point(15.311944444 -4.321944444)",
+"ccoord": "Point(15.4 -4.4)"
+}
+],
+"VOL": [
+{
+"c": "http://www.wikidata.org/entity/Q797422",
+"en": "Republic of Upper Volta",
+"cs": "Horní Volta",
+"coord": "Point(-1.5275 12.368611111)",
+"ioc": "VOL",
+"ccoord": "Point(-1.7 12.1)"
+}
+],
+"FRG": [
+{
+"c": "http://www.wikidata.org/entity/Q713750",
+"en": "West Germany",
+"cs": "Západní Německo",
+"coord": "Point(7.102222222 50.735277777)",
+"ioc": "FRG",
+"ccoord": "Point(7.099722222 50.733888888)"
+}
+],
+"MRI": [
+{
+"c": "http://www.wikidata.org/entity/Q1027",
+"en": "Mauritius",
+"cs": "Mauricius",
+"coord": "Point(57.498888888 -20.161944444)",
+"ioc": "MRI",
+"ccoord": "Point(57.5 -20.2)"
+}
+],
+"NIG": [
+{
+"c": "http://www.wikidata.org/entity/Q1032",
+"en": "Niger",
+"cs": "Niger",
+"coord": "Point(2.1175 13.515)",
+"ioc": "NIG",
+"ccoord": "Point(10.0 17.0)"
+}
+],
+"NBO": [
+{
+"c": "http://www.wikidata.org/entity/Q1147441",
+"en": "British North Borneo",
+"ioc": "NBO",
+"coord": "Point(116.833333333 6.883333333)",
+"ccoord": "Point(117.0 5.25)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q1147441",
+"en": "British North Borneo",
+"ioc": "NBO",
+"coord": "Point(118.11729 5.83878)",
+"ccoord": "Point(117.0 5.25)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q1147441",
+"en": "British North Borneo",
+"ioc": "NBO",
+"coord": "Point(116.0725 5.975)",
+"ccoord": "Point(117.0 5.25)"
+}
+],
+"TWN": [
+{
+"c": "http://www.wikidata.org/entity/Q2237113",
+"en": "Taiwan at the 1968 Summer Olympics",
+"cs": "Tchaj-wan na Letních olympijských hrách 1968",
+"ioc": "TWN"
+}
+],
+"CEY": [
+{
+"c": "http://www.wikidata.org/entity/Q2670092",
+"en": "Dominion of Ceylon",
+"ioc": "CEY",
+"coord": "Point(79.860555555 6.926666666)",
+"ccoord": "Point(79.842777777 6.934444444)"
+}
+],
+"PLE": [
+{
+"c": "http://www.wikidata.org/entity/Q219060",
+"en": "Palestine",
+"cs": "Stát Palestina",
+"coord": "Point(35.201666666 31.896944444)",
+"ioc": "PLE",
+"ccoord": "Point(35.25 32.0)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q219060",
+"en": "Palestine",
+"cs": "Stát Palestina",
+"coord": "Point(35.23388 31.78336)",
+"ioc": "PLE",
+"ccoord": "Point(35.25 32.0)"
+}
+],
+"SEY": [
+{
+"c": "http://www.wikidata.org/entity/Q1042",
+"en": "Seychelles",
+"cs": "Seychely",
+"coord": "Point(55.454444444 -4.623611111)",
+"ioc": "SEY",
+"ccoord": "Point(52.766667 -7.1)"
+}
+],
+"NGR": [
+{
+"c": "http://www.wikidata.org/entity/Q1033",
+"en": "Nigeria",
+"cs": "Nigérie",
+"coord": "Point(7.491388888 9.055555555)",
+"ioc": "NGR",
+"ccoord": "Point(8.0 9.0)"
+}
+],
+"SOM": [
+{
+"c": "http://www.wikidata.org/entity/Q1045",
+"en": "Somalia",
+"cs": "Somálsko",
+"coord": "Point(45.341944444 2.039166666)",
+"ioc": "SOM",
+"ccoord": "Point(47.0 6.0)"
+}
+],
+"IOA": [
+{
+"c": "http://www.wikidata.org/entity/Q6587910",
+"en": "Independent Olympic Athletes",
+"ioc": "IOA"
+}
+],
+"CRT": [
+{
+"c": "http://www.wikidata.org/entity/Q12716250",
+"en": "Crete at the Olympics",
+"ioc": "CRT"
+}
+],
+"RWA": [
+{
+"c": "http://www.wikidata.org/entity/Q1037",
+"en": "Rwanda",
+"cs": "Rwanda",
+"coord": "Point(30.115 -1.9525)",
+"ioc": "RWA",
+"ccoord": "Point(30.0 -2.0)"
+}
+],
+"SLE": [
+{
+"c": "http://www.wikidata.org/entity/Q1044",
+"en": "Sierra Leone",
+"cs": "Sierra Leone",
+"coord": "Point(-13.235555555 8.487222222)",
+"ioc": "SLE",
+"ccoord": "Point(-12.1 8.5)"
+}
+],
+"UGA": [
+{
+"c": "http://www.wikidata.org/entity/Q1036",
+"en": "Uganda",
+"cs": "Uganda",
+"coord": "Point(32.581111111 0.313611111)",
+"ioc": "UGA",
+"ccoord": "Point(32.39 1.28)"
+}
+],
+"STP": [
+{
+"c": "http://www.wikidata.org/entity/Q1039",
+"en": "São Tomé and Príncipe",
+"cs": "Svatý Tomáš a Princův ostrov",
+"coord": "Point(6.728333333 0.3375)",
+"ioc": "STP",
+"ccoord": "Point(6.6 0.316667)"
+}
+],
+"EOR": [
+{
+"c": "http://www.wikidata.org/entity/Q23017582",
+"en": "Refugee Olympic Team",
+"cs": "Uprchlický olympijský tým",
+"ioc": "EOR"
+}
+],
+"OAR": [
+{
+"c": "http://www.wikidata.org/entity/Q28155263",
+"en": "Olympic Athletes from Russia at the 2018 Winter Olympics",
+"cs": "Olympijští sportovci z Ruska na Zimních olympijských hrách 2018",
+"ioc": "OAR"
+}
+],
+"PUR": [
+{
+"c": "http://www.wikidata.org/entity/Q1183",
+"en": "Puerto Rico",
+"cs": "Portoriko",
+"coord": "Point(-66.116666666 18.465277777)",
+"ioc": "PUR",
+"ccoord": "Point(-66.5 18.25)"
+}
+],
+"CAY": [
+{
+"c": "http://www.wikidata.org/entity/Q5785",
+"en": "Cayman Islands",
+"cs": "Kajmanské ostrovy",
+"coord": "Point(-81.381666666 19.296388888)",
+"ioc": "CAY",
+"ccoord": "Point(-80.5 19.5)"
+}
+],
+"SUD": [
+{
+"c": "http://www.wikidata.org/entity/Q1049",
+"en": "Sudan",
+"cs": "Súdán",
+"coord": "Point(32.52654 15.60308)",
+"ioc": "SUD",
+"ccoord": "Point(32.0 15.0)"
+}
+],
+"SWZ": [
+{
+"c": "http://www.wikidata.org/entity/Q1050",
+"en": "Eswatini",
+"cs": "Svazijsko",
+"coord": "Point(31.133333333 -26.316666666)",
+"ioc": "SWZ",
+"ccoord": "Point(31.433333 -26.483333)"
+},
+{
+"c": "http://www.wikidata.org/entity/Q1050",
+"en": "Eswatini",
+"cs": "Svazijsko",
+"coord": "Point(31.206411 -26.44648)",
+"ioc": "SWZ",
+"ccoord": "Point(31.433333 -26.483333)"
+}
+],
+"HKG": [
+{
+"c": "http://www.wikidata.org/entity/Q8646",
+"en": "Hong Kong",
+"cs": "Hongkong",
+"ioc": "HKG",
+"ccoord": "Point(114.158611111 22.278333333)"
+}
+],
+"GUM": [
+{
+"c": "http://www.wikidata.org/entity/Q16635",
+"en": "Guam",
+"cs": "Guam",
+"coord": "Point(144.75 13.483333333)",
+"ioc": "GUM",
+"ccoord": "Point(144.8 13.5)"
+}
+],
+"URS": [
+{
+"c": "http://www.wikidata.org/entity/Q15180",
+"en": "Soviet Union",
+"cs": "Sovětský svaz",
+"coord": "Point(37.6175 55.750555555)",
+"ioc": "URS",
+"ccoord": "Point(90.0 65.0)"
+}
+],
+"SEN": [
+{
+"c": "http://www.wikidata.org/entity/Q1041",
+"en": "Senegal",
+"cs": "Senegal",
+"coord": "Point(-17.432 14.672555555)",
+"ioc": "SEN",
+"ccoord": "Point(-14.283333 14.366667)"
+}
+],
+"KOS": [
+{
+"c": "http://www.wikidata.org/entity/Q1246",
+"en": "Kosovo",
+"cs": "Kosovo",
+"coord": "Point(21.166666666 42.666666666)",
+"ioc": "KOS",
+"ccoord": "Point(20.833333333 42.55)"
+}
+],
+"FLK": [
+{
+"c": "http://www.wikidata.org/entity/Q9648",
+"en": "Falkland Islands",
+"cs": "Falklandy",
+"coord": "Point(-57.849556 -51.693861)",
+"ioc": "FLK",
+"ccoord": "Point(-59.22 -51.73)"
+}
+],
+"ASA": [
+{
+"c": "http://www.wikidata.org/entity/Q16641",
+"en": "American Samoa",
+"cs": "Americká Samoa",
+"coord": "Point(-170.700555555 -14.279444444)",
+"ioc": "ASA",
+"ccoord": "Point(-170.7075 -14.295833)"
+}
+],
+"EUA": [
+{
+"c": "http://www.wikidata.org/entity/Q31657",
+"en": "Unified Team of Germany",
+"cs": "Společné německé družstvo",
+"ioc": "EUA"
+}
+],
+"ANZ": [
+{
+"c": "http://www.wikidata.org/entity/Q32562",
+"en": "Australasia at the Olympics",
+"ioc": "ANZ"
+}
+],
+"GDR": [
+{
+"c": "http://www.wikidata.org/entity/Q16957",
+"en": "East Germany",
+"cs": "Německá demokratická republika",
+"coord": "Point(13.404444444 52.518611111)",
+"ioc": "GDR",
+"ccoord": "Point(12.389 52.052)"
+}
+],
+"ISV": [
+{
+"c": "http://www.wikidata.org/entity/Q11703",
+"en": "United States Virgin Islands",
+"cs": "Americké Panenské ostrovy",
+"coord": "Point(-64.95 18.35)",
+"ioc": "ISV",
+"ccoord": "Point(-64.833333 18.333333)"
+}
+],
+"ARU": [
+{
+"c": "http://www.wikidata.org/entity/Q21203",
+"en": "Aruba",
+"cs": "Aruba",
+"coord": "Point(-70.035833333 12.518611111)",
+"ioc": "ARU",
+"ccoord": "Point(-69.975 12.515)"
+}
+],
+"FRO": [
+{
+"c": "http://www.wikidata.org/entity/Q4628",
+"en": "Faroe Islands",
+"cs": "Faerské ostrovy",
+"coord": "Point(-6.77135 62.00981)",
+"ioc": "FRO",
+"ccoord": "Point(-6.844480555 61.969944444)"
+}
+],
+"MAC": [
+{
+"c": "http://www.wikidata.org/entity/Q14773",
+"en": "Macau",
+"cs": "Macao",
+"ioc": "MAC",
+"ccoord": "Point(113.538055555 22.19)"
+}
+],
+"BER": [
+{
+"c": "http://www.wikidata.org/entity/Q23635",
+"en": "Bermuda",
+"cs": "Bermudy",
+"coord": "Point(-64.783055555 32.295)",
+"ioc": "BER",
+"ccoord": "Point(-64.74 32.32)"
+}
+],
+"AHO": [
+{
+"c": "http://www.wikidata.org/entity/Q25227",
+"en": "Netherlands Antilles",
+"cs": "Nizozemské Antily",
+"coord": "Point(-68.935 12.108)",
+"ioc": "AHO",
+"ccoord": "Point(-66.0 15.0)"
+}
+],
+"IVB": [
+{
+"c": "http://www.wikidata.org/entity/Q25305",
+"en": "British Virgin Islands",
+"cs": "Britské Panenské ostrovy",
+"coord": "Point(-64.616666666 18.433333333)",
+"ioc": "IVB",
+"ccoord": "Point(-64.54 18.445)"
+}
+],
+"COK": [
+{
+"c": "http://www.wikidata.org/entity/Q26988",
+"en": "Cook Islands",
+"cs": "Cookovy ostrovy",
+"coord": "Point(-159.771 -21.207)",
+"ioc": "COK",
+"ccoord": "Point(-159.8 -21.2)"
+}
+]
+}
