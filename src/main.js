@@ -20,7 +20,10 @@ const ROUTES = ['trade', 'voyages'];
 const POP = 'population';
 const SPACE = 'space';
 const ECO = 'economy';
-const LAYER_FILES = [...ROUTES, ...DIFF, POP, SPACE, ECO];
+const AUTO = 'automotive';
+const LAYER_FILES = [...ROUTES, ...DIFF, POP, SPACE, ECO, AUTO];
+// vrstvy, které barví státy – zapnutá může být vždy jen jedna
+const COLOR_LAYERS = [POP, ECO, AUTO];
 const SPACE_COL = '#5b2c83';
 const ERAS = [
   ['Rané civilizace', -2500, 500], ['Doba bronzová', -1500, 500], ['Klasická antika', -300, 250],
@@ -556,9 +559,9 @@ function drawBase() {
 
   t0 = mark('land', t0);
   // říše (při vrstvě obyvatel obarvené podle hustoty zalidnění)
-  const eco = ecoOn(), dens = !eco && popDensOn();
+  const auto = autoOn(), eco = !auto && ecoOn(), dens = !auto && !eco && popDensOn();
   const SEC = eco ? D.layers[ECO].sectors : null;
-  if (S.layers.has('borders') || dens || eco) {
+  if (S.layers.has('borders') || dens || eco || auto) {
     // výplň i hranice ořízneme podle pevniny, aby pobřeží bylo hladké
     ctx.save();
     ctx.beginPath(); landPath(land); ctx.clip(); // výplně jen na pevnině (hranice států zasahují i do moře)
@@ -568,16 +571,16 @@ function drawBase() {
     const shown = curBorders.filter((b) => b.area >= minA && inView(b.c, capOf(b)));
     const byCol = new Map();
     for (const b of shown) {
-      const pp = dens ? polityPop(b) : null, ee = eco ? polityEco(b) : null;
-      if ((dens && !pp) || (eco && !ee)) continue;
-      const col = eco ? SEC[ee.s].color : dens ? densColor(pp.dens) : polityColor(b.colorKey, dark);
+      const pp = dens ? polityPop(b) : null, ee = eco ? polityEco(b) : null, av = auto ? polityAuto(b) : 0;
+      if ((dens && !pp) || (eco && !ee) || (auto && av < 500)) continue;
+      const col = auto ? autoColor(av) : eco ? SEC[ee.s].color : dens ? densColor(pp.dens) : polityColor(b.colorKey, dark);
       if (!byCol.has(col)) byCol.set(col, []);
       byCol.get(col).push(b);
     }
-    ctx.globalAlpha = eco ? (dark ? 0.72 : 0.78) : dens ? (dark ? 0.78 : 0.86) : thematicOn() ? 0.38 : 0.62;
+    ctx.globalAlpha = auto ? (dark ? 0.8 : 0.85) : eco ? (dark ? 0.72 : 0.78) : dens ? (dark ? 0.78 : 0.86) : thematicOn() ? 0.38 : 0.62;
     for (const [col, list] of byCol) { ctx.beginPath(); for (const b of list) pathB(geo(b)); ctx.fillStyle = col; ctx.fill(); }
     ctx.globalAlpha = 1;
-    if ((dens || eco) && S.selected?.type === 'polity' && curBorders.includes(S.selected.b)) {
+    if ((dens || eco || auto) && S.selected?.type === 'polity' && curBorders.includes(S.selected.b)) {
       ctx.beginPath(); pathB(S.selected.b.f); ctx.strokeStyle = dark ? '#fff' : '#2a1a10'; ctx.lineWidth = 2.2; ctx.stroke();
     }
     if (!S.layers.has('borders')) {
@@ -732,6 +735,51 @@ function densColor(d) {
 }
 // ekonomika: převažující odvětví území (z dnešních zemí vážených počtem obyvatel)
 const ecoOn = () => S.layers.has(ECO) && !!D.layers[ECO] && !!needPD();
+// automobilový průmysl: výroba vozidel podle dnešních zemí, rozpočítaná na historická území
+const autoOn = () => S.layers.has(AUTO) && !!D.layers[AUTO] && !!needPD();
+function seriesAt(s, y, end) { // lineární interpolace řady [[rok, hodnota]…]; před začátkem a po zániku 0
+  if (!s?.length || y < s[0][0]) return 0;
+  for (let i = 1; i < s.length; i++) if (s[i][0] >= y) { const [a, va] = s[i - 1], [b, vb] = s[i]; return va + (vb - va) * (y - a) / (b - a); }
+  return end != null && y > end ? 0 : s[s.length - 1][1];
+}
+// výroba dnešní země připadne celá tomu území, které z ní zabírá největší část
+// (rozpočítání podle plochy by dalo např. Aljašce podíl na výrobě USA)
+let _aoFor = null, _aoMap = null;
+function autoOwners() {
+  if (_aoFor === curBorders) return _aoMap;
+  const best = new Map();
+  for (const b of curBorders) {
+    const e = PD?.borders[b.pk]?.[b.pi];
+    if (e?.[0]) for (const [c, fr] of e[1]) if (!best.has(c) || fr > best.get(c).fr) best.set(c, { b, fr });
+  }
+  _aoMap = new Map();
+  for (const [c, { b }] of best) { if (!_aoMap.has(b)) _aoMap.set(b, []); _aoMap.get(b).push(c); }
+  _aoFor = curBorders;
+  return _aoMap;
+}
+function polityAuto(b, y = S.year) { // vyrobená vozidla za rok
+  if (!PD) return 0;
+  const own = autoOwners().get(b);
+  if (!own) return 0;
+  if (b._ay === y && b._ab === curBorders) return b._av;
+  const C = D.layers[AUTO].countries;
+  let v = 0;
+  for (const c of own) { const s = C[PD.codes[c]]; if (s) v += seriesAt(s, y); }
+  b._ay = y; b._ab = curBorders; b._av = v;
+  return v;
+}
+const AUTO_STOPS = [[1e3, '#e6edf3'], [1e4, '#c3d4e4'], [1e5, '#8fb3d3'], [1e6, '#4d82b8'], [5e6, '#255996'], [2e7, '#0d2c5c']];
+const AUTO_RGB = AUTO_STOPS.map(([d, c]) => [Math.log(d), parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]);
+function autoColor(v) {
+  const l = Math.log(Math.max(1, v));
+  if (l <= AUTO_RGB[0][0]) return `rgb(${AUTO_RGB[0].slice(1)})`;
+  for (let i = 1; i < AUTO_RGB.length; i++) {
+    const a = AUTO_RGB[i - 1], b = AUTO_RGB[i];
+    if (l <= b[0]) { const f = (l - a[0]) / (b[0] - a[0]); return `rgb(${[1, 2, 3].map((j) => Math.round(a[j] + (b[j] - a[j]) * f))})`; }
+  }
+  return `rgb(${AUTO_RGB[AUTO_RGB.length - 1].slice(1)})`;
+}
+const fmtUnits = (n) => fmtPop(n / 1e6);
 const RX_HUNT = /hunter|gatherer|forag|marine mammal|shellfish|fichers|Saami|Inuit|Khoisan|Paleo-Siberian|Ainu/i;
 const RX_PAST = /pastoral|nomad|herder|Xiongnu|Scyth|Sarmat|Saka\b|\bHuns?\b|Kipchak|Cuman|Pecheneg|Oirat|Nogai|Kalmyk|Tuareg|Bedouin/i;
 function ecoSeg(c, y) { // úsek časové osy dané dnešní země
@@ -1181,7 +1229,7 @@ function pick(x, y) {
   if (rb) return { kind: 'rail', l: rb.l };
   for (const h of itemHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'item', h };
   for (const h of popHits) if ((h.x - x) ** 2 + (h.y - y) ** 2 <= h.r * h.r) return { kind: 'pop', h };
-  if (S.layers.has('borders') || popDensOn() || ecoOn()) {
+  if (S.layers.has('borders') || popDensOn() || ecoOn() || autoOn()) {
     const p = proj.invert([x, y]);
     if (p && visible(p[0], p[1])) {
       const b = curBorders.filter((b) => geoContainsFast(b.f, p)).sort((a, b) => a.area - b.area)[0];
@@ -1326,7 +1374,7 @@ function themeItems(th) {
 }
 const themeNow = () => (S.selected?.type === 'theme' ? S.selected : S.themeBack || null);
 function openTheme(kind, id) {
-  if (kind === 'layer' && !S.layers.has(id)) { S.layers.add(id); S.seenLayers.add(id); if (id === ECO) S.layers.delete(POP); if (id === POP) S.layers.delete(ECO); computeEvents(); renderSide(); }
+  if (kind === 'layer' && !S.layers.has(id)) { S.layers.add(id); S.seenLayers.add(id); if (COLOR_LAYERS.includes(id)) for (const o of COLOR_LAYERS) if (o !== id) S.layers.delete(o); computeEvents(); renderSide(); }
   if (kind === 'cat' && !S.cats.has(id)) { S.cats.add(id); computeEvents(); renderSide(); }
   S.themeBack = null;
   S.selected = { type: 'theme', kind, id: kind === 'type' ? +id : id };
@@ -1377,6 +1425,13 @@ function renderPanel() {
       }
       const tc = pn.cities.slice().sort((a, b) => b.v - a.v).slice(0, 5);
       if (tc.length) h += `<h3>Největší města <button class="link rk-inline" data-rkopen="cities">celý žebříček ›</button></h3><ul class="list">${tc.map(({ c, v }) => `<li><button data-pop="c|${esc(c.n)}"><span class="y">${esc(fmtPop(v))}</span><span class="nm">${esc(c.n)}</span></button></li>`).join('')}</ul>`;
+    }
+    if (autoOn()) {
+      const L = D.layers[AUTO], N = D.layers[ECO].names;
+      const top = L.makers.map((m) => ({ m, v: seriesAt(m.s, S.year, m.e) })).filter((x) => x.v >= 50).sort((a, b) => b.v - a.v).slice(0, 5);
+      const world = Object.values(L.countries).reduce((a, sr) => a + seriesAt(sr, S.year), 0);
+      if (world > 0) h += `<h3>Automobilový průmysl v roce ${esc(fmtYear(S.year))}</h3><p class="lead">Na světě se vyrobilo asi <b>${esc(fmtUnits(world))}</b> motorových vozidel.</p>`;
+      if (top.length) h += `<h3>Největší automobilky <button class="link rk-inline" data-rkopen="makers">celý žebříček ›</button></h3><ul class="list">${top.map(({ m, v }) => `<li><button data-fly="${m.lon},${m.lat}"><span class="y">${esc(fmtUnits(v))}</span><span class="nm">${esc(m.n)}</span><span class="rg">${esc(N[m.c]?.[0] || '')}</span></button></li>`).join('')}</ul>`;
     }
     if (ecoOn() && PD) {
       const L = D.layers[ECO], by = {};
@@ -1509,6 +1564,20 @@ function renderPanel() {
       const yy = +curBorderYear.slice(2);
       h += `<p class="desc">Hranice ${yy >= CS_TO ? 'ke konci roku ' + CS_TO : 'k 1. červenci ' + yy} podle datové sady CShapes 2.0${b.prec < 3 ? ' (hranice tehdy nebyla přesně vymezená)' : ''}.</p>`;
     } else h += `<p class="desc">Hranice podle přibližné mapy pro rok ${esc(fmtYear(curBorderYear))}. Přesnost hranic: ${['', 'přibližná', 'středně přesná', 'přesná (mezinárodně uznaná)'][b.prec] || 'přibližná'}.</p>`;
+    if (autoOn()) {
+      const v = polityAuto(b), L = D.layers[AUTO], N = D.layers[ECO].names;
+      const e = PD.borders[b.pk]?.[b.pi];
+      h += `<h3>Automobilový průmysl v roce ${esc(fmtYear(S.year))}</h3>`;
+      if (v >= 50) {
+        const all = curBorders.map((o) => polityAuto(o)).filter((x) => x >= 50).sort((a, c) => c - a);
+        h += `<p class="popfact"><span><i style="background:${autoColor(v)}"></i><b>${esc(fmtUnits(v))}</b> vozidel za rok</span><span><b>${all.indexOf(v) + 1}.</b> největší výrobce na mapě</span></p>`;
+      } else h += `<p class="desc">Na tomto území se v tomto roce auta (téměř) nevyráběla.</p>`;
+      const cs = new Set((e?.[1] || []).filter(([, fr]) => fr > 0.3).map(([c]) => PD.codes[c]));
+      const mk = L.makers.map((m) => ({ m, v: seriesAt(m.s, S.year, m.e) })).filter((x) => x.v >= 50 && cs.has(x.m.c)).sort((a, c) => c.v - a.v);
+      if (mk.length) h += `<h3>Automobilky se sídlem zde</h3><ul class="list">${mk.slice(0, 8).map(({ m, v }) => `<li><button data-fly="${m.lon},${m.lat}"><span class="y">${esc(fmtUnits(v))}</span><span class="nm">${esc(m.n)}</span><span class="rg">${esc(N[m.c]?.[0] || '')}</span></button></li>`).join('')}</ul>`;
+      if (v >= 50) h += `<p class="desc">Výroba dnešních zemí (OICA), jejichž většinu toto území zabírá.</p>`;
+      h += `<button class="thm-link link" data-rkopen="acountries">Žebříček zemí ›</button>`;
+    }
     const ee = ecoOn() ? polityEco(b) : null;
     if (ee) {
       const L = D.layers[ECO], g = L.sectors[ee.s];
@@ -1600,6 +1669,7 @@ async function jumpTo(y0, y1) {
 panelBody.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) panelAction(b); });
 async function panelAction(b) {
   if (b.dataset.rkopen) { openRank(b.dataset.rkopen); return; }
+  if (b.dataset.fly) { const [lo, la] = b.dataset.fly.split(',').map(Number); flyTo(lo, la, Math.max(S.zoom, 2.2)); return; }
   if (b.dataset.back != null) {
     if (S.themeBack && S.selected?.type !== 'theme') S.selected = S.themeBack;
     else { S.selected = null; S.themeBack = null; }
@@ -1695,6 +1765,10 @@ const RANKS = {
   religions: [
     { id: 'believers', name: 'Věřící', note: 'Náboženství podle odhadovaného počtu věřících. Hrubý odhad (podíl věřících v zemích × počet obyvatel), dnešní hodnoty podle Pew Research Center; před rokem 1800 velmi nejistý.' },
   ],
+  [AUTO]: [
+    { id: 'makers', name: 'Výrobci', note: 'Největší automobilky a koncerny podle počtu vyrobených (od 2018 prodaných) vozidel. Před rokem 2001 přibližně.' },
+    { id: 'acountries', name: 'Země', note: 'Státy podle počtu vyrobených motorových vozidel (historickému státu se připíše výroba dnešních zemí, jejichž většinu zabíral).' },
+  ],
   [ECO]: [
     { id: 'sectors', name: 'Odvětví', note: 'Kolik lidí na světě žilo v zemích, kde dané odvětví převažovalo (zjednodušeně).' },
   ],
@@ -1730,7 +1804,21 @@ function rankRows(tab) {
     return (sp.langs || sp.rels).map((l) => ({ l, v: at(l.s) })).filter((x) => x.v >= 0.01).sort((a, b) => b.v - a.v)
       .map(({ l, v }) => ({ attr: l.it ? `data-li="${lid}|${esc(l.it)}"` : 'data-none', name: l.n, val: fmtPop(v), w: v }));
   }
+  if (tab === 'makers') {
+    const L = D.layers[AUTO], N = D.layers[ECO]?.names || {};
+    return L.makers.map((m) => ({ m, v: seriesAt(m.s, S.year, m.e) })).filter((x) => x.v >= 50).sort((a, b) => b.v - a.v)
+      .map(({ m, v }) => ({ attr: `data-fly="${m.lon},${m.lat}"`, name: m.n, sub: N[m.c]?.[0] || '', val: fmtUnits(v), w: v }));
+  }
   if (!PD) { needPD(); return null; }
+  if (tab === 'acountries') {
+    const m = new Map();
+    for (const b of curBorders) {
+      const v = polityAuto(b); if (v < 50) continue;
+      const k = b.cs || b.name, o = m.get(k);
+      if (!o) m.set(k, { name: k, b, v, big: v }); else { o.v += v; if (v > o.big) { o.big = v; o.b = b; } }
+    }
+    return [...m.values()].sort((a, b) => b.v - a.v).map((o) => ({ attr: `data-pol="${curBorders.indexOf(o.b)}"`, name: o.name, val: fmtUnits(o.v), w: o.v }));
+  }
   if (tab === 'states') return rankStates().sort((a, b) => b.mil - a.mil).map((o) => ({ attr: pol(o), name: o.name, val: fmtPop(o.mil), sub: `${fmtDens(o.dens)} ob./km²`, w: o.mil }));
   if (tab === 'dens') return rankStates().filter((o) => o.km2 >= 2000).sort((a, b) => b.dens - a.dens).map((o) => ({ attr: pol(o), name: o.name, val: `${fmtDens(o.dens)} /km²`, sub: fmtPop(o.mil), w: o.dens }));
   if (tab === 'area') return rankStates().sort((a, b) => b.km2 - a.km2).map((o) => ({ attr: pol(o), name: o.name, val: `${fmtArea(o.km2)}`, sub: fmtPop(o.mil), w: o.km2 }));
@@ -1777,6 +1865,7 @@ $('#rank').addEventListener('click', (ev) => {
   if (b.dataset.rktab) { RK.tab = b.dataset.rktab; RK.n = 10; renderRank(); return; }
   if (b.dataset.rkmore != null) { RK.n += 10; renderRank(); return; }
   if (b.dataset.none != null) return; // jazyk bez bodu na mapě
+  if (b.dataset.fly) { const [lo, la] = b.dataset.fly.split(',').map(Number); flyTo(lo, la, Math.max(S.zoom, 2.2)); return; }
   if (innerWidth <= 860) { RK.open = false; renderRank(); } // na mobilu uvolnit místo pro podrobnosti
   panelAction(b); openPanel();
 });
@@ -1846,6 +1935,7 @@ const LAYER_UI = [
   { id: 'trade', name: 'Obchod', color: '#d4442a' },
   { id: 'voyages', name: 'Objevitelské plavby', color: '#1f6fb2' },
   { id: 'languages', name: 'Jazyky', color: '#16a085' },
+  { id: 'automotive', name: 'Automobilový průmysl', color: '#2f6aa3' },
   { id: 'religions', name: 'Náboženství', color: '#8e44ad' },
   { id: 'writing', name: 'Písmo', color: '#6b4f2a' },
   { id: 'printing', name: 'Knihtisk', color: '#34495e' },
@@ -1862,7 +1952,7 @@ const GROUPS = [
   { id: 'map', name: 'Mapa', layers: ['borders', 'events'] },
   { id: 'cats', name: 'Události', cats: true },
   { id: 'culture', name: 'Jazyky, víra, písmo a vzdělanost', layers: ['languages', 'religions', 'writing', 'printing'] },
-  { id: 'money', name: 'Obchod, peníze a ekonomika', layers: ['economy', 'trade', 'currency'] },
+  { id: 'money', name: 'Obchod, peníze a ekonomika', layers: ['economy', 'automotive', 'trade', 'currency'] },
   { id: 'tech', name: 'Objevy a technika', layers: ['voyages', 'railways', 'electricity', 'space'] },
   { id: 'life', name: 'Lidé a příroda', layers: ['population', 'crops', 'epidemics'] },
 ];
@@ -1897,6 +1987,9 @@ function legendItems() {
       if (PD) for (const b of curBorders) { const e = polityEco(b); if (e) used.add(e.s); }
       if (!used.size) continue;
       h = Object.entries(L.sectors).filter(([k]) => used.has(k)).map(([, g]) => `<span><i style="background:${g.color};border-radius:2px"></i>${esc(g.name)}</span>`).join('');
+    } else if (l.id === AUTO) {
+      h = `<div class="densbar" role="img" aria-label="Barevná stupnice výroby vozidel od tisíce do 20 milionů ročně"><i style="background:linear-gradient(90deg,${AUTO_STOPS.map(([, c]) => c).join(',')})"></i><span>1 tis.</span><span>100 tis.</span><span>1 mil.</span><span>20 mil.</span></div><span class="dlab">vyrobených vozidel za rok (osobní i nákladní)</span>`;
+      if (!PD) h += `<span class="dlab">Načítám…</span>`;
     } else if (l.id === POP) {
       h = `<div class="densbar" role="img" aria-label="Barevná stupnice hustoty zalidnění od 1 do 800 obyvatel na km²"><i style="background:linear-gradient(90deg,${DENS.map(([, c]) => c).join(',')})"></i><span>1</span><span>8</span><span>50</span><span>300+</span></div>`;
       h += `<span class="dlab">obyvatel na km² (odhad)</span>${sw(CITY_COL, 'Velká města (velikost = počet obyvatel)')}`;
@@ -1958,8 +2051,7 @@ $('#side').addEventListener('change', (ev) => {
   if (t.dataset.layer) {
     t.checked ? S.layers.add(t.dataset.layer) : S.layers.delete(t.dataset.layer);
     // ekonomika a hustota zalidnění barví státy – zapnutá může být jen jedna
-    if (t.checked && t.dataset.layer === ECO) S.layers.delete(POP);
-    if (t.checked && t.dataset.layer === POP) S.layers.delete(ECO);
+    if (t.checked && COLOR_LAYERS.includes(t.dataset.layer)) for (const o of COLOR_LAYERS) if (o !== t.dataset.layer) S.layers.delete(o);
     // žebříček se na počítači otevře sám při zapnutí vrstvy, která má pořadí
     if (t.checked && RANKS[t.dataset.layer] && innerWidth > 860) { RK.open = true; RK.tab = RANKS[t.dataset.layer][0].id; RK.n = 10; }
     S.seenLayers.add(t.dataset.layer);
