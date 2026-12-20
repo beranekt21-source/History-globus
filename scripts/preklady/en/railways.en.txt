@@ -1,0 +1,208 @@
+0	Railways
+1	When the first steam train ran in each country and where the main lines went. Areas show where railways appeared; lines are the most important routes by year of opening.
+2	Wikipedia: History of rail transport by country, Timeline of railway history
+3	Main lines
+4	First railway in the country
+5	Great transcontinental lines
+6	High-speed lines
+7	Stockton – Darlington, England
+8	The first public railway with a steam locomotive (Locomotion No. 1, George Stephenson).
+9	Liverpool – Manchester
+10	The first intercity line with steam trains only and a timetable.
+11	Baltimore & Ohio, USA
+12	The first railway in the USA for passengers and freight.
+13	Horse railway České Budějovice – Linz
+14	The second oldest public railway on the continent, still horse-drawn.
+15	Saint-Étienne – Lyon, France
+16	The first French line, steam-operated from 1832.
+17	Dublin – Kingstown, Ireland
+18	Brussels – Mechelen, Belgium
+19	The first railway in continental Europe with steam locomotives.
+20	Nuremberg – Fürth, Germany
+21	The Ludwigsbahn, the first German railway.
+22	Champlain & St. Lawrence, Canada
+23	St Petersburg – Tsarskoye Selo, Russia
+24	Vienna – Deutsch-Wagram (Northern Railway)
+25	The Emperor Ferdinand Northern Railway, the first steam railway in Austria.
+26	Havana – Bejucal, Cuba
+27	The first railway in Latin America (and in the Spanish Empire).
+28	Amsterdam – Haarlem, Netherlands
+29	Naples – Portici, Italy
+30	Břeclav – Brno
+31	The first steam train in the Czech lands (Northern Railway).
+32	Warsaw – Grodzisk, Poland
+33	Olomouc – Prague
+34	The State Railway; the first train arrived in Prague on 20 August 1845.
+35	Pest – Vác, Hungary
+36	Zürich – Baden, Switzerland
+37	Copenhagen – Roskilde, Denmark
+38	Barcelona – Mataró, Spain
+39	=
+40	=
+41	Moscow – St Petersburg
+42	Bombay – Thane, India
+43	The first passenger train in Asia.
+44	=
+45	=
+46	=
+47	Alexandria – Cairo, Egypt
+48	The first railway in Africa and the Middle East.
+49	Panama Railroad
+50	The first transcontinental railway (across the Isthmus of Panama).
+51	Izmir – Aydın, Ottoman Empire
+52	=
+53	Örebro – Ervalla, Sweden
+54	=
+55	Durban, South Africa
+56	Karachi – Kotri
+57	=
+58	Helsinki – Hämeenlinna, Finland
+59	Algiers – Blida, Algeria
+60	Christchurch, New Zealand
+61	Colombo, Ceylon
+62	Ruse – Varna, Bulgaria
+63	Semarang, Java
+64	Athens – Piraeus, Greece
+65	Bucharest – Giurgiu, Romania
+66	Tokyo – Yokohama, Japan
+67	Mexico City – Veracruz
+68	Woosung Road, Shanghai, China
+69	The first railway in China; a year later the authorities dismantled it. Permanent lines only from 1881.
+70	Rangoon – Prome, Burma
+71	Belgrade – Niš, Serbia
+72	=
+73	=
+74	Tehran, Persia
+75	Keelung – Taipei, Taiwan
+76	Jaffa – Jerusalem
+77	Manila – Dagupan, Philippines
+78	=
+79	Beirut – Damascus
+80	=
+81	Seoul – Incheon, Korea
+82	Wadi Halfa – Khartoum, Sudan
+83	Mombasa – Kisumu (Uganda Railway)
+84	=
+85	Hejaz Railway, Medina
+86	Djibouti – Addis Ababa, Ethiopia
+87	First Transcontinental Railroad of the USA (Promontory)
+88	It linked the east and west coasts of the USA, cutting the journey from months to a week.
+89	Canadian Pacific Railway
+90	Trans-Siberian Railway – start of construction
+91	Construction began both in Vladivostok and in Chelyabinsk.
+92	Trans-Siberian Railway – Irkutsk
+93	Trans-Siberian Railway completed
+94	9,289 km from Moscow to Vladivostok, the longest railway in the world.
+95	Shinkansen Tokyo – Osaka
+96	The world's first high-speed line (210 km/h).
+97	TGV Paris – Lyon
+98	=
+99	Beijing – Tianjin, China
+100	The start of the world's largest high-speed network (today over 40,000 km).
+101	The world's first intercity railway with regular steam services; at the opening the MP Huskisson was killed under the wheels of Stephenson's Rocket.
+102	London – Birmingham
+103	The first main line into London (Robert Stephenson).
+104	Great Western: London – Bristol
+105	I. K. Brunel's line with a broad gauge of 2,140 mm.
+106	London – York – Edinburgh
+107	The East Coast Main Line; later the route of the famous Flying Scotsman express.
+108	=
+109	Nuremberg – Fürth
+110	The first German railway, with the steam locomotive Adler.
+111	Leipzig – Dresden
+112	The first German long-distance line.
+113	Emperor Ferdinand Northern Railway
+114	The first steam railway in Austria and on Czech territory: Vienna – Břeclav – Brno (1839), then on to Přerov, Ostrava and Bohumín (1847) and to Kraków.
+115	Northern Railway: Břeclav – Přerov – Bohumín – Kraków
+116	Olomouc – Pardubice – Prague
+117	The Northern State Railway. The first train arrived in Prague on 20 August 1845.
+118	Prague – Dresden
+119	A line along the Elbe valley linking Austria with Saxony and northern Germany.
+120	Southern Railway: Vienna – Semmering – Trieste
+121	The mountain line over the Semmering (1854) – the world's first high mountain railway, now a UNESCO site.
+122	Berlin – Hamburg
+123	Berlin – Breslau
+124	Cologne – Hanover – Berlin
+125	=
+126	Vienna – Budapest
+127	Paris – Lille – Brussels
+128	Paris – Lyon – Marseille
+129	The PLM trunk line linked Paris with the Mediterranean.
+130	=
+131	Antwerp – Brussels – Liège – Cologne
+132	Naples – Portici
+133	The first railway in Italy (Kingdom of the Two Sicilies).
+134	Turin – Milan – Venice
+135	Rome – Naples
+136	Gotthard Railway
+137	The Gotthard Tunnel (15 km) linked Switzerland with Italy; more than 200 workers died during construction.
+138	=
+139	Madrid – Lisbon
+140	St Petersburg – Moscow
+141	The Nikolayev Railway, almost perfectly straight – legend says Tsar Nicholas I drew the route with a ruler.
+142	Moscow – Kyiv – Odesa
+143	Orient Express: Paris – Vienna – Istanbul
+144	From 1888 a direct rail link between Paris and Istanbul; the luxurious Orient Express became a legend.
+145	Trans-Siberian Railway
+146	The longest railway in the world (today 9,289 km) from Moscow to Vladivostok. Construction began in 1891; from 1904 one could travel by train all the way to the Pacific – at first via a shortcut through Chinese Manchuria (Chinese Eastern Railway).
+147	Trans-Siberian Railway – Amur Railway
+148	The section from Chita via Khabarovsk to Vladivostok on Russian territory. With the completion of the Amur bridge in 1916 the whole Trans-Siberian was finished.
+149	Chinese Eastern Railway
+150	A Trans-Siberian shortcut through Manchuria to Vladivostok; a branch led to Port Arthur.
+151	Baikal–Amur Mainline (BAM)
+152	A second line across Siberia north of Lake Baikal; construction took, with interruptions, half a century.
+153	Baghdad Railway
+154	The German–Ottoman "Berlin – Baghdad" project, begun in 1903 and completed only in 1940.
+155	Hejaz Railway
+156	A railway from Damascus to Medina for pilgrims to Mecca. In the First World War it was repeatedly raided by Lawrence of Arabia.
+157	=
+158	First Transcontinental Railroad of the USA
+159	Joining the Union Pacific and Central Pacific at Promontory Summit (10 May 1869) cut the journey across the continent from months to a week. In the west it was built by thousands of Chinese workers.
+160	=
+161	Canadian Pacific Railway
+162	It linked Montreal with Vancouver and bound together the newly formed Canada.
+163	The first line across the Americas – gold prospectors used it as a shortcut to California.
+164	=
+165	=
+166	Transandine Railway
+167	Across the Andes from Argentina to Chile at over 3,000 m.
+168	Lima – Huancayo (Central Railway)
+169	One of the highest railways in the world (Ticlio pass, 4,783 m).
+170	Alexandria – Cairo
+171	Cairo – Aswan – Khartoum
+172	The British built the line to Sudan mainly for the military campaign against the Mahdists.
+173	Cape Town – Kimberley – Bulawayo – Victoria Falls
+174	Part of Cecil Rhodes's dream of a "Cape to Cairo" railway, which was never realised.
+175	Uganda Railway: Mombasa – Nairobi – Kisumu
+176	The British nicknamed it the "Lunatic Express"; during construction the man-eating lions of Tsavo attacked the workers.
+177	=
+178	Benguela Railway
+179	It linked the copper mines of Katanga with the Atlantic coast of Angola.
+180	Bombay – Calcutta
+181	British India built one of the largest rail networks in the world; the first line ran in 1853 from Bombay to Thane.
+182	Bombay – Madras
+183	Calcutta – Delhi – Lahore – Peshawar
+184	The great main line of northern India (Grand Trunk), partly along the old Grand Trunk Road.
+185	Tokyo – Yokohama
+186	The first Japanese railway, built with British help during the Meiji reforms.
+187	Tōkaidō: Tokyo – Osaka – Kobe
+188	Beijing – Hankou
+189	Canton – Hankou
+190	Qinghai–Tibet Railway
+191	The highest railway in the world (Tanggula Pass, 5,072 m), to Lhasa.
+192	=
+193	At the colonial border passengers had to change trains – each colony had a different track gauge.
+194	Trans-Australian Railway
+195	Across the barren Nullarbor Plain, with the longest straight stretch of railway in the world (478 km).
+196	The world's first high-speed line, opened before the Tokyo Olympics (210 km/h).
+197	The first European high-speed line, 260–300 km/h.
+198	TGV Méditerranée: Lyon – Marseille
+199	Channel Tunnel: London – Paris
+200	The tunnel under the English Channel (50 km), Eurostar trains.
+201	ICE: Hamburg – Hanover – Würzburg – Munich
+202	German ICE high-speed trains began running in 1991 on the new Hanover – Würzburg and Mannheim – Stuttgart lines.
+203	Beijing – Shanghai
+204	In 15 years China built more high-speed lines (over 45,000 km) than the rest of the world combined.
+205	Beijing – Guangzhou
+206	The longest high-speed line in the world (2,298 km).
+207	=

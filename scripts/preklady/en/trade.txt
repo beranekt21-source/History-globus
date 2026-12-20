@@ -1,0 +1,106 @@
+0	Obchod
+1	Hlavní obchodní cesty. Šipky proudí směrem, kterým putovalo zboží; čím silnější čára, tím větší obchod (vzhledem k době).
+2	Wikipedie: Silk Road, Maritime Silk Road, Amber Road, Hanseatic League, Manila galleon, Triangular trade
+3	Lazuritová stezka
+4	lazurit (lapis lazuli), cín
+5	textil, obilí
+6	Modrý kámen z Badachšánu (Afghánistán) zdobil hrobky v Uru i Egyptě.
+7	Obchod s Meluchchou (Indus – Mezopotámie)
+8	karneol, měď, dřevo, slonovina
+9	vlna, olej, stříbro
+10	Harappská civilizace obchodovala po moři přes Dilmun (Bahrajn) s městy Sumeru.
+11	Jantarová stezka
+12	jantar, kožešiny
+13	víno, sklo, bronz, mince
+14	Jantar z Baltu putoval přes Moravu až do Aquileie a Říma.
+15	Fénická námořní obchodní síť
+16	purpur, cedrové dřevo, sklo
+17	stříbro, cín, měď
+18	Z Tyru až do Gadiru (Cádiz). Féničané rozšířili po Středomoří i abecedu.
+19	Cínová cesta
+20	cín
+21	víno, keramika
+22	Cín z Cornwallu, nezbytný pro výrobu bronzu, putoval přes Galii do Massalie.
+23	Kadidlová stezka
+24	kadidlo, myrha, koření
+25	stříbro, textil
+26	Velbloudí karavany z jižní Arábie; bohatství Nabatejců a města Petra.
+27	Hedvábná stezka
+28	hedvábí, porcelán, papír, čaj
+29	koně, vlna, sklo, stříbro, zlato
+30	Síť karavanních cest mezi Čínou a Středomořím. Kromě zboží se po ní šířila náboženství, vynálezy i nemoci.
+31	Námořní hedvábná a kořenná stezka
+32	koření (pepř, hřebíček, skořice), hedvábí, porcelán
+33	sklo, víno, zlato, koně
+34	Lodě pluly podle monzunových větrů. Do Říma proudily tuny pepře, do Indie římské zlato.
+35	Obilí pro Řím
+36	obilí
+37	víno, olej, mince
+38	Egypt byl obilnicí Říma; ročně odtud plulo statisíce tun pšenice.
+39	Transsaharský obchod
+40	zlato, otroci, slonovina
+41	sůl, látky, koně, knihy
+42	Velbloudí karavany vyměňovaly zlato západní Afriky za saharskou sůl. Bohatství Ghany, Mali a Songhaje.
+43	Čajovo-koňská stezka
+44	čaj
+45	koně
+46	Horské stezky z S'-čchuanu a Jün-nanu do Tibetu; čaj za tibetské koně.
+47	Obchod v Indickém oceánu (Svahilské pobřeží)
+48	zlato, slonovina, otroci, dřevo
+49	látky, porcelán, korálky
+50	Kilwa, Mombasa a Zanzibar bohatly z obchodu s Arábií, Indií a Čínou.
+51	Cesta od Varjagů k Řekům
+52	kožešiny, med, vosk, otroci
+53	stříbro, hedvábí, víno
+54	Vikingové (Varjagové) pluli po řekách ze Skandinávie až do Konstantinopole.
+55	Benátky – Levanta
+56	koření, hedvábí, bavlna
+57	sukno, kovy, stříbro
+58	Benátky a Janov ovládly dovoz asijského zboží do Evropy.
+59	Hanza
+60	sukno, sůl, víno
+61	kožešiny, vosk, obilí, sledi, dřevo
+62	Spolek obchodních měst od Londýna po Novgorod ovládal obchod v Severním a Baltském moři.
+63	Portugalská cesta kolem Afriky
+64	koření, hedvábí, porcelán
+65	stříbro, zbraně, látky
+66	Vasco da Gama doplul do Indie roku 1498. Portugalci tím obešli Benátky i Osmany.
+67	Trojúhelníkový obchod
+68	zotročení lidé z Afriky
+69	cukr, tabák, bavlna, rum
+70	Evropské zboží do Afriky, odtud přes Atlantik asi 12,5 milionu zotročených lidí, zpět do Evropy plodiny z plantáží.
+71	Manilská galeona
+72	americké stříbro
+73	hedvábí, porcelán, koření
+74	První pravidelná linka spojující Ameriku a Asii. Americké stříbro zaplavilo Čínu.
+75	Španělská stříbrná flotila
+76	stříbro, zlato, kakao
+77	víno, látky, zbraně
+78	Konvoje přivážely do Sevilly stříbro z Potosí a Zacatecas.
+79	Nizozemská Východoindická společnost (VOC)
+80	koření, čaj, porcelán, káva
+81	stříbro, látky
+82	První akciová společnost světa; z Batávie řídila obchod s Asií, s Japonskem obchodovala přes ostrůvek Dedžima.
+83	Čaj a opium (Kanton – Londýn – Kalkata)
+84	čaj, hedvábí, porcelán
+85	opium z Indie, stříbro
+86	Británie platila za čínský čaj indickým opiem, což vedlo k opiovým válkám.
+87	Cesta Suezským průplavem
+88	průmyslové zboží, uhlí
+89	bavlna, čaj, juta, ropa
+90	Průplav zkrátil cestu z Evropy do Indie o 7 000 km.
+91	Panamský průplav
+92	průmyslové zboží
+93	suroviny, potraviny
+94	Spojení Atlantiku a Pacifiku bez obeplouvání Jižní Ameriky.
+95	Ropa z Perského zálivu
+96	průmyslové zboží, zbraně
+97	Hormuzským průlivem dodnes proudí asi pětina světové ropy.
+98	Kontejnerová linka Asie – Evropa
+99	elektronika, oblečení, stroje
+100	auta, potraviny, šrot
+101	Kontejnery zlevnily dopravu natolik, že se většina výroby přesunula do Asie.
+102	Transpacifický obchod
+103	elektronika, spotřební zboží
+104	sója, letadla, technologie
+105	Obchod mezi Čínou a USA se stal největším obchodním vztahem na světě.

@@ -1,0 +1,43 @@
+0	Knihtisk
+1	Šíření tisku: nejdřív deskotisk ve východní Asii, pak Gutenbergův knihtisk, který se během 30 let rozšířil po celé Evropě.
+2	Wikipedie: Woodblock printing, Movable type, Spread of the printing press, Global spread of the printing press
+3	Deskotisk
+4	Pohyblivé litery v Asii
+5	Gutenbergův knihtisk
+6	Deskotisk v Číně
+7	Tisk z vyřezaných dřevěných desek. Nejstarší datovaná tištěná kniha je Diamantová sútra z roku 868.
+8	Korea
+9	Japonsko
+10	Císařovna Šótoku nechala vytisknout milion buddhistických modliteb.
+11	Diamantová sútra (Tun-chuang)
+12	Pi Šeng: hliněné pohyblivé litery
+13	První pohyblivé litery na světě, 400 let před Gutenbergem.
+14	Korea: kovové litery
+15	Čikči – nejstarší dochovaná kniha z kovových liter
+16	Mohuč – Gutenberg
+17	Gutenbergova bible (asi 1455) zahájila v Evropě knižní revoluci.
+18	Štrasburk a Bamberk
+19	Kolín nad Rýnem
+20	Subiaco a Řím
+21	Plzeň – Trojánská kronika
+22	První kniha vytištěná v Čechách a v českém jazyce (asi 1468).
+23	Benátky
+24	Do roku 1500 se Benátky staly největším tiskařským centrem Evropy.
+25	Paříž
+26	Krakov a Budín
+27	Valencie
+28	Westminster – William Caxton
+29	Praha
+30	Stockholm
+31	Lisabon
+32	Cetinje (cyrilice)
+33	Mexiko – první tiskárna v Americe
+34	Goa
+35	Moskva – Ivan Fjodorov
+36	Lima
+37	Nagasaki (jezuitská tiskárna)
+38	Cambridge, Massachusetts
+39	Istanbul – první turecké tisky
+40	İbrahim Müteferrika otevřel první tiskárnu pro arabské písmo v Osmanské říši.
+41	Sydney
+42	Káhira (Búlák)

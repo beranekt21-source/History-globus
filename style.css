@@ -29,6 +29,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #top{position:absolute;top:10px;left:16px;right:16px;display:flex;gap:20px;align-items:flex-start;pointer-events:none;z-index:4}
 .brand{flex:none}
 h1{font:700 44px/1 Spectral,Georgia,serif;margin:0;letter-spacing:-.015em;white-space:nowrap;text-shadow:0 1px 14px var(--bg)}
+.lang{pointer-events:auto;margin-left:12px;vertical-align:.45em;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-shadow:none}
+.lang:hover{border-color:var(--accent)}
 .sub{margin:3px 0 0 2px;font:500 15px/1.2 Spectral,Georgia,serif;color:var(--mute);text-shadow:0 1px 10px var(--bg)}
 .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:6px;padding-right:180px}
 #search{position:relative;width:min(440px,100%);pointer-events:auto}

@@ -1,0 +1,69 @@
+0	Písmo
+1	Kde a kdy se objevila jednotlivá písma a kam se rozšířila. Většina abeced světa pochází z jediného předka, fénického písma.
+2	Wikipedie: History of writing, List of writing systems, Phoenician alphabet
+3	Klínové písmo
+4	Hieroglyfy a obrázková písma
+5	Abecedy (potomci fénického písma)
+6	Čínské znaky
+7	Indická písma
+8	Písma a záznamy Ameriky
+9	Další písma
+10	Uruk – zrod klínového písma
+11	Nejstarší písmo světa vzniklo z účetních značek na hliněných tabulkách. Poslední klínopisný text je z roku 75 n. l.
+12	Akkad a Mezopotámie
+13	Chetité (Chattuša)
+14	Persie (staroperský klínopis)
+15	Egyptské hieroglyfy
+16	Poslední známý hieroglyfický nápis pochází z chrámu na ostrově Philae (394). Rozluštil je Champollion roku 1822 díky Rosettské desce.
+17	Harappské písmo (dosud nerozluštěné)
+18	Lineární A (Kréta)
+19	Minojské písmo, dodnes nerozluštěné.
+20	Lineární B (Mykény)
+21	Nejstarší zápis řečtiny, rozluštěný roku 1952.
+22	Fénické písmo (Byblos)
+23	Kupci z Fénicie rozšířili po Středomoří abecedu o 22 souhláskách – předka řecké, latinské, arabské i hebrejské abecedy.
+24	Aramejské písmo
+25	Úřední písmo Perské říše; z něj vzniklo hebrejské a arabské písmo.
+26	Řecká abeceda
+27	Řekové jako první přidali písmena pro samohlásky.
+28	Etruské písmo
+29	Latinka (Řím)
+30	Latinka v římských provinciích
+31	Hebrejské čtvercové písmo
+32	Arabské písmo
+33	Arabské písmo s islámem
+34	S islámem se arabské písmo rozšířilo od Španělska po Indii; používala ho i perština, osmanská turečtina či urdština.
+35	Runy
+36	Ogam (Irsko)
+37	Hlaholice (Velká Morava)
+38	Konstantin (Cyril) vytvořil pro Slovany první písmo; na Moravě se používalo do konce 11. století.
+39	Cyrilice (Preslav)
+40	Žáci Cyrila a Metoděje vytvořili v Bulharsku cyrilici, dnes písmo ruštiny, ukrajinštiny, srbštiny a dalších jazyků.
+41	Cyrilice na Rusi
+42	Arménské písmo
+43	Gruzínské písmo
+44	Latinka v Americe
+45	Turecko přechází na latinku
+46	Věštebné kosti (An-jang)
+47	Nejstarší čínské znaky vyryté do želvích krunýřů a kostí. Čínské písmo se používá nepřetržitě přes 3 000 let.
+48	Čínské znaky v celé Číně
+49	První císař sjednotil podobu znaků.
+50	Vietnam (chữ Hán)
+51	Korea (hanča)
+52	Japonsko (kandži)
+53	Bráhmí (Ašókovy edikty)
+54	Předek téměř všech písem Indie a jihovýchodní Asie.
+55	Písma jihovýchodní Asie
+56	Tibetské písmo
+57	Dévanágarí
+58	Zapotécké písmo
+59	Mayské písmo
+60	Jediné plně rozvinuté písmo předkolumbovské Ameriky; většinu knih spálili španělští misionáři.
+61	Kipu – uzlové záznamy Inků
+62	Inkové zaznamenávali čísla (a možná i text) uzly na šňůrách.
+63	Čerokíjské slabičné písmo
+64	Vytvořil ho Sequoyah, který sám předtím neuměl číst ani psát.
+65	Etiopské písmo (ge'ez)
+66	Mongolské písmo
+67	Hangul (Korea)
+68	Král Sedžong nechal vytvořit jednoduchou hláskovou abecedu, aby se číst mohl naučit každý.

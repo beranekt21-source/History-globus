@@ -1,0 +1,154 @@
+0	Kosmonautika
+1	Kosmodromy a nejvýznamnější lety do vesmíru. Puntík je místo startu, vedle něj se vypíše mise z daného období; po klepnutí se ukážou všechny mise z kosmodromu.
+2	Wikipedie a Wikidata: Timeline of spaceflight a články o jednotlivých misích
+3	Bajkonur
+4	Kosmodrom v kazašské stepi, odkud startovaly Sputnik, Gagarin, Remek i posádky na Mir a ISS. Rusko ho dodnes pronajímá od Kazachstánu.
+5	Mys Canaveral (Florida)
+6	Hlavní americký kosmodrom s Kennedyho vesmírným střediskem: lety Mercury, Apollo, raketoplány i rakety SpaceX.
+7	Peenemünde
+8	Nacistické raketové výzkumné středisko na Baltu, kde Wernher von Braun vyvíjel rakety V-2.
+9	Ťiou-čchüan
+10	Nejstarší čínský kosmodrom v poušti Gobi, odkud startují čínské lodě s posádkou.
+11	Si-čchang
+12	Čínský kosmodrom v provincii S’-čchuan, odkud startují lunární sondy Čchang-e.
+13	Wen-čchang
+14	Nejnovější čínský kosmodrom na ostrově Chaj-nan; odtud se staví stanice Tchien-kung.
+15	Šríharikota
+16	Indický kosmodrom Satiš Dhavan na pobřeží Bengálského zálivu.
+17	Kourou
+18	Evropský kosmodrom ve Francouzské Guyaně blízko rovníku, domov raket Ariane.
+19	MW 18014 – první raketa v kosmu
+20	Zkušební start německé rakety V-2, první lidský výtvor, který překročil hranici vesmíru (výška 176 km).
+21	Q21187528
+22	Sputnik 1
+23	První umělá družice Země. Její pípání slyšel celý svět – začal kosmický věk a vesmírné závody mezi SSSR a USA.
+24	Q80811
+25	Sputnik 2 a fenka Lajka
+26	Lajka byla prvním živým tvorem na oběžné dráze; návrat nebyl možný, uhynula po několika hodinách.
+27	Q190555
+28	Explorer 1
+29	První americká družice; objevila Van Allenovy radiační pásy kolem Země.
+30	Q49901
+31	Luna 2
+32	První sonda, která dosáhla povrchu Měsíce (dopadla na něj).
+33	Q1159927
+34	Luna 3
+35	Pořídila první snímky odvrácené strany Měsíce.
+36	Q942814
+37	Vostok 1 – Gagarin prvním člověkem ve vesmíru
+38	Jurij Gagarin 12. dubna 1961 obletěl Zemi za 108 minut.
+39	Q182524
+40	Freedom 7 – první Američan ve vesmíru
+41	Suborbitální let Alana Sheparda (mise Mercury-Redstone 3).
+42	Q623903
+43	Friendship 7 – John Glenn na oběžné dráze
+44	První americký orbitální let (mise Mercury-Atlas 6).
+45	Q498533
+46	Vostok 6 – první žena ve vesmíru
+47	Valentina Těreškovová strávila na oběžné dráze téměř tři dny.
+48	Q269668
+49	Voschod 2 – první výstup do volného prostoru
+50	Alexej Leonov se jako první člověk vznášel mimo kosmickou loď.
+51	Q722791
+52	Mariner 4 – první snímky Marsu
+53	První úspěšný průlet kolem Marsu a první fotografie jiné planety zblízka.
+54	Q203805
+55	Luna 9 – první měkké přistání na Měsíci
+56	Odeslala první snímky z povrchu Měsíce.
+57	Q1159933
+58	Apollo 8 – první lidé u Měsíce
+59	První posádka na oběžné dráze Měsíce; slavný snímek Východ Země.
+60	Q184201
+61	Apollo 11 – první lidé na Měsíci
+62	Neil Armstrong a Buzz Aldrin vystoupili 20. července 1969 na povrch Měsíce: „Malý krok pro člověka, velký skok pro lidstvo.“
+63	Q43653
+64	Apollo 13
+65	„Houstone, máme problém.“ Po výbuchu kyslíkové nádrže se posádka šťastně vrátila na Zemi.
+66	Q182252
+67	Veněra 7 – první přistání na Venuši
+68	První sonda, která vysílala data z povrchu jiné planety.
+69	Q152800
+70	Luna 17 a Lunochod 1
+71	První dálkově řízené vozítko na jiném tělese.
+72	Q371939
+73	Saljut 1 – první vesmírná stanice
+74	Sovětská orbitální stanice; její první posádka zahynula při návratu.
+75	Q211761
+76	Pioneer 10
+77	První sonda, která prolétla pásem asteroidů a kolem Jupiteru.
+78	Q59103
+79	Apollo 17 – zatím poslední lidé na Měsíci
+80	Poslední let programu Apollo; dosud poslední pobyt lidí na Měsíci.
+81	Q180971
+82	Skylab
+83	První americká vesmírná stanice.
+84	Q190776
+85	Sojuz-Apollo – setkání na oběžné dráze
+86	První společný let SSSR a USA, symbol uvolnění studené války.
+87	Q208759
+88	Viking 1 – první úspěšné přistání na Marsu
+89	Americká sonda pátrala po známkách života na Marsu.
+90	Q210199
+91	Voyager 2
+92	Jediná sonda, která navštívila Uran a Neptun.
+93	Q48475
+94	Voyager 1
+95	Nejvzdálenější lidský výtvor; od roku 2012 letí mezihvězdným prostorem.
+96	Q48469
+97	Sojuz 28 – Vladimír Remek ve vesmíru
+98	Vladimír Remek se stal prvním Čechoslovákem a prvním člověkem mimo SSSR a USA ve vesmíru.
+99	Q617708
+100	STS-1 – první let raketoplánu
+101	Raketoplán Columbia zahájil éru opakovaně použitelných kosmických lodí.
+102	Q217543
+103	Havárie raketoplánu Challenger
+104	Raketoplán se 73 sekund po startu rozpadl, zahynulo všech sedm členů posádky.
+105	Q858145
+106	Vesmírná stanice Mir
+107	Sovětská a ruská orbitální stanice, téměř 10 let nepřetržitě obydlená.
+108	Q48604
+109	Hubbleův vesmírný dalekohled
+110	Dalekohled na oběžné dráze, který změnil náš pohled na vesmír.
+111	Q2513
+112	Mars Pathfinder
+113	Přistávací modul s prvním vozítkem na Marsu (Sojourner).
+114	Q201771
+115	Mezinárodní vesmírná stanice (ISS)
+116	Společná stanice 15 zemí, trvale obydlená od roku 2000.
+117	Q25271
+118	Havárie raketoplánu Columbia
+119	Raketoplán se rozpadl při návratu do atmosféry, zahynulo sedm astronautů.
+120	Q580867
+121	Šen-čou 5 – první čínský kosmonaut
+122	Čína se stala třetí zemí, která sama vyslala člověka do vesmíru (Jang Li-wej).
+123	Q378417
+124	Vozítko Curiosity na Marsu
+125	Jaderně napájená laboratoř zkoumá kráter Gale a hledá stopy dávné obyvatelnosti Marsu.
+126	Q48485
+127	Rosetta a přistání na kometě
+128	Modul Philae jako první přistál na jádru komety.
+129	Q48572
+130	New Horizons u Pluta
+131	První průlet kolem trpasličí planety Pluto.
+132	Q48461
+133	První přistání rakety Falcon 9
+134	První stupeň orbitální rakety poprvé přistál – začala éra opakovaně použitelných raket.
+135	Q21738197
+136	Čchang-e 4 – přistání na odvrácené straně Měsíce
+137	První měkké přistání na odvrácené straně Měsíce.
+138	Q723045
+139	Crew Dragon Demo 2
+140	První let soukromé kosmické lodi s posádkou k ISS.
+141	Q47246047
+142	Vesmírná stanice Tchien-kung
+143	Čínská vesmírná stanice, obydlená od roku 2021.
+144	Q5100935
+145	Vesmírný dalekohled Jamese Webba
+146	Největší vesmírný dalekohled; v infračerveném světle pozoruje nejvzdálenější galaxie.
+147	Q186447
+148	Artemis I – návrat k Měsíci
+149	Bezpilotní zkušební let lodi Orion kolem Měsíce, první krok k návratu lidí na Měsíc.
+150	Q3389152
+151	Čandraján-3 – Indie u jižního pólu Měsíce
+152	Indie jako čtvrtá země přistála na Měsíci, poprvé poblíž jeho jižního pólu.
+153	Q65049774

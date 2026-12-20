@@ -1,0 +1,42 @@
+0	Genocides and ethnic cleansing
+1	Terrorist attacks
+2	Assassinations and political murders
+3	Massacres and war crimes
+4	Riots and pogroms
+5	Naval battles
+6	Sieges and captures of cities
+7	Air raids and bombings
+8	Battles
+9	Civil wars
+10	Wars of independence
+11	Religious wars
+12	Wars of succession
+13	Campaigns, invasions and occupations
+14	Peasant revolts
+15	Slave revolts
+16	Revolutions
+17	Coups d'état
+18	Uprisings and rebellions
+19	Wars
+20	Protests and strikes
+21	Peace treaties and armistices
+22	International treaties and alliances
+23	Earthquakes and tsunamis
+24	Volcanic eruptions
+25	Epidemics and pandemics
+26	Famines
+27	Disasters and accidents
+28	Councils, synods and schisms
+29	Trials
+30	Crises and scandals
+31	Founding of universities and schools
+32	Expeditions and discoveries
+33	Buildings and monuments
+34	Colonies, protectorates and puppet states
+35	Fall of empires and states
+36	Rise of empires, kingdoms and states
+37	Communication and media
+38	Transport
+39	Computers, the internet and AI
+40	Energy, machines and manufacturing
+41	Tools, instruments and materials

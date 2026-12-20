@@ -1,0 +1,40 @@
+0	Automotive industry
+1	How many motor vehicles (cars and commercial vehicles) each country produced in a given year; countries are coloured by production volume. Rankings of manufacturers and countries.
+2	OICA and Ward's via Wikipedia (countries from 1950, manufacturers from 2001; sales from 2018), earlier figures are approximate historical estimates.
+3	=
+4	Volkswagen Group
+5	=
+6	Hyundai and Kia
+7	=
+8	Stellantis (Peugeot, Fiat, Jeep…)
+9	=
+10	SAIC (Shanghai)
+11	=
+12	=
+13	=
+14	=
+15	PSA (Peugeot, Citroën)
+16	Geely (incl. Volvo)
+17	=
+18	=
+19	Changan
+20	=
+21	=
+22	=
+23	Daimler / Mercedes-Benz
+24	=
+25	=
+26	=
+27	=
+28	BAIC (Beijing)
+29	=
+30	=
+31	Austin, Morris, BMC and British Leyland
+32	Daimler-Benz (Mercedes)
+33	AvtoVAZ (Lada)
+34	=
+35	=
+36	=
+37	Škoda (Mladá Boleslav)
+38	=
+39	=

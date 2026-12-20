@@ -1,0 +1,468 @@
+0	Jazyky
+1	Kde se mluví hlavními jazyky a jazykovými rodinami a jak se šířily. Barva značí jazykovou rodinu; skvrny přibývají s expanzí jazyků a mizí, kde jazyk zanikl nebo byl vytlačen.
+2	Wikipedie: List of languages by number of native speakers, Language family, Indo-European migrations, Bantu expansion, Austronesian peoples, Spread of the Arabic language, History of the English language; Ethnologue
+3	Germánské (angličtina, němčina…)
+4	Latina a románské jazyky
+5	Slovanské
+6	Indoíránské (hindština, perština…)
+7	Další indoevropské (řečtina, keltské…)
+8	Afroasijské (arabština, hebrejština…)
+9	Sinotibetské (čínština…)
+10	Turkické, mongolské a tunguzské
+11	Uralské (maďarština, finština…)
+12	Drávidské
+13	Austronéské, austroasijské a další jazyky jv. Asie
+14	Nigerokonžské (bantu…)
+15	Ostatní a izolované jazyky
+16	Sumerština
+17	Nejstarší zapsaný jazyk světa (klínové písmo). Izolovaný jazyk bez známých příbuzných; jako živá řeč zanikl kolem roku 1800 př. n. l., v chrámech se užíval ještě 1700 let.
+18	Egyptština
+19	Jazyk faraonů zapisovaný hieroglyfy. Jeho poslední podobou je koptština, kterou v běžné řeči vytlačila arabština.
+20	Akkadština
+21	Semitský jazyk Babylonu a Asýrie, dlouho diplomatický jazyk celého Předního východu.
+22	Chetitština
+23	Nejstarší doložený indoevropský jazyk, mluvilo se jím v Anatolii.
+24	Řečtina
+25	Mykénská řečtina je zapsaná lineárním písmem B. Řečtinou se mluví nepřetržitě přes 3 400 let, dnes asi 13 milionů lidí.
+26	Řečtina na východě (helénismus)
+27	Po výbojích Alexandra Velikého se řečtina (koiné) stala jazykem vzdělanců a obchodu od Egypta po Indii; v Byzanci vydržela do roku 1453.
+28	Aramejština
+29	Lingua franca Asyrské a Perské říše a jazyk Ježíše. Arabština ji vytlačila; malé komunity mluví novoaramejsky dodnes.
+30	Hebrejština
+31	Jazyk Bible. Jako mluvená řeč ustoupila aramejštině, ale v 19.–20. století byla vzkříšena a je úředním jazykem Izraele (asi 9 milionů mluvčích).
+32	Féničtina a punština
+33	Jazyk obchodníků Středomoří; její abeceda je předkem řecké i latinky. V Kartágu přežila jako punština.
+34	Keltské jazyky
+35	Galština, keltiberština a další keltské jazyky pokrývaly velkou část Evropy včetně Čech (Bójové). Římané a Germáni je vytlačili na okraj.
+36	Keltské jazyky dnes
+37	Irština, velština, skotská gaelština a bretonština – zbytky kdysi rozsáhlé keltské Evropy.
+38	Etruština
+39	Izolovaný jazyk Etrusků, kteří ovlivnili raný Řím. Umíme ho přečíst, ale rozumíme mu jen částečně.
+40	Sanskrt a védské jazyky
+41	Jazyk véd a indické klasické literatury. Z něj a příbuzných nářečí vzešly hindština, bengálština a další moderní jazyky Indie.
+42	Staroperština a perské jazyky
+43	Jazyk Achaimenovců; přes střední perštinu Sásánovců vede linie k dnešní perštině (farsí, darí, tádžičtině) – asi 80 milionů rodilých mluvčích.
+44	Íránské jazyky stepí (Skythové)
+45	Skythové, Sarmati a Alani mluvili íránskými jazyky od Dunaje po Altaj. Dnešní osetština je jejich potomkem.
+46	Stará čínština
+47	Nejstarší čínské texty jsou věštecké nápisy na kostech z doby Šang. Čínské písmo se užívá nepřetržitě přes 3 000 let.
+48	Tamilština a drávidské jazyky
+49	Drávidské jazyky (tamilština, telugština, kannadština, malajálamština) jsou starší než příchod indoevropských jazyků do Indie. Mluví jimi asi 250 milionů lidí.
+50	Brahuí
+51	Drávidský jazyk izolovaný daleko na severozápadě v Pákistánu – pozůstatek dřívějšího rozšíření drávidských jazyků.
+52	Mayské jazyky
+53	Mayové vyvinuli jediné plně rozvinuté písmo předkolumbovské Ameriky. Mayskými jazyky dnes mluví asi 6 milionů lidí v Guatemale a Mexiku.
+54	Kečuánština
+55	Jazyk Inků, kteří jej rozšířili po celých Andách. Dnes asi 8–10 milionů mluvčích v Peru, Bolívii a Ekvádoru – nejrozšířenější původní jazyk Ameriky.
+56	Nahuatl
+57	Jazyk Aztéků, lingua franca Mezoameriky. Slova jako čokoláda, rajče či avokádo pocházejí z nahuatlu. Dnes asi 1,7 milionu mluvčích.
+58	Guaraní
+59	Jeden z mála původních jazyků Ameriky, kterým mluví většina obyvatel státu – v Paraguayi je úředním jazykem vedle španělštiny.
+60	Jazyky severoamerických indiánů
+61	Stovky jazyků mnoha rodin (algonkinské, irokézské, siouxské, na-dené…). Po kolonizaci většina ustoupila angličtině; navažštinou mluví asi 170 tisíc lidí.
+62	Eskymácko-aleutské jazyky
+63	Inuitština a příbuzné jazyky se rozšířily přes celou arktickou Ameriku až do Grónska kolem roku 1000–1300.
+64	Baskičtina
+65	Jediný předindoevropský jazyk západní Evropy, který přežil. Nemá žádné známé příbuzné; asi 750 tisíc mluvčích.
+66	Japonština
+67	Japonsko-rjúkjúská rodina; písmo převzala z Číny. Asi 125 milionů mluvčích.
+68	Korejština
+69	Izolovaný jazyk s vlastním písmem hangul (1443). Asi 80 milionů mluvčích.
+70	Gruzínština a kavkazské jazyky
+71	Kavkaz je jazykově nejpestřejší oblastí Evropy – tři samostatné jazykové rodiny. Gruzínština má vlastní písmo od 5. století.
+72	Arménština
+73	Samostatná větev indoevropských jazyků s vlastní abecedou z roku 405.
+74	Australské domorodé jazyky
+75	Před příchodem Evropanů asi 250 jazyků. Dnes se aktivně předává dětem jen kolem 20 z nich.
+76	Papuánské jazyky
+77	Nová Guinea je jazykově nejrozmanitějším místem planety – přes 800 jazyků na jednom ostrově a mnoho nepříbuzných rodin.
+78	Khoisanské jazyky
+79	Jazyky s mlaskavými hlásky jižní Afriky; dříve rozšířené daleko na sever, než je vytlačila expanze bantu.
+80	Latina v Laciu
+81	Původně řeč malého kmene kolem Říma.
+82	Latina v Itálii
+83	S římskou expanzí vytlačila latina oskické, umbrijské a etruské jazyky.
+84	Latina v západní říši
+85	Vojáci, kolonisté a úřady rozšířili latinu po Galii, Hispánii a Dácii. Z hovorové latiny vznikly románské jazyky.
+86	Italština
+87	Spisovný jazyk vychází z florentštiny Danteho. Asi 65 milionů rodilých mluvčích.
+88	Francouzština
+89	Štrasburské přísahy (842) jsou nejstarším francouzským textem. Od 17. do 20. století jazyk evropské diplomacie; dnes asi 320 milionů mluvčích.
+90	Španělština
+91	Vznikla v Kastilii a šířila se s reconquistou na jih.
+92	Portugalština
+93	Asi 260 milionů mluvčích, nejvíc v Brazílii.
+94	Rumunština
+95	Východní výspa románských jazyků uprostřed slovanského okolí.
+96	Španělština v Americe
+97	Po dobytí Mexika a Peru se španělština stala hlavním jazykem Latinské Ameriky. Dnes ji mluví kolem 490 milionů rodilých mluvčích – druhý nejrozšířenější mateřský jazyk světa.
+98	Portugalština v Brazílii
+99	Brazílie s asi 215 miliony obyvatel je dnes největší portugalsky mluvící zemí.
+100	Francouzština v Kanadě
+101	Québec, založený 1608, si francouzštinu udržel i po britském dobytí.
+102	Francouzština v Africe
+103	Koloniální jazyk západní a střední Afriky; dnes zde žije většina francouzsky mluvících lidí světa.
+104	Kreolské jazyky Karibiku
+105	Haitská kreolština (asi 12 milionů mluvčích) vznikla z francouzštiny a západoafrických jazyků otroků.
+106	Pragermánština
+107	Jižní Skandinávie a severní Německo – kolébka germánských jazyků.
+108	Germáni ve střední Evropě
+109	Germánské kmeny se rozšířily k Rýnu a Dunaji; gótština je nejstarší dobře doložený germánský jazyk (Wulfilova bible, 4. století).
+110	Němčina
+111	Asi 95 milionů rodilých mluvčích v Německu, Rakousku a Švýcarsku; největší mateřský jazyk Evropské unie.
+112	Němčina na východě (Ostsiedlung)
+113	Německá kolonizace přinesla němčinu do měst a pohraničí Čech, Slezska, Pruska a Pobaltí. Po roce 1945 byla většina německých mluvčích odtud vysídlena.
+114	Severské jazyky
+115	Švédština, dánština, norština, islandština a faerština. Vikingové je zanesli i na Island, do Grónska a na Britské ostrovy.
+116	Nizozemština
+117	Asi 25 milionů mluvčích; jejím potomkem je afrikánština v Jižní Africe.
+118	Angličtina v Anglii
+119	Anglové, Sasové a Jutové přinesli germánská nářečí do Británie. Po roce 1066 angličtina převzala tisíce francouzských slov.
+120	Angličtina na Britských ostrovech
+121	Angličtina vytlačila velkou část keltských jazyků ve Skotsku, Walesu a Irsku.
+122	Angličtina v Severní Americe
+123	Od založení Jamestownu (1607) se angličtina šířila s osadníky na západ. USA dnes mají přes 240 milionů rodilých mluvčích.
+124	Angličtina v Austrálii a Novém Zélandu
+125	Angličtina v Indii a Africe
+126	Jazyk Britského impéria; dnes úřední jazyk v desítkách zemí. Celkem asi 1,5 miliardy mluvčích včetně druhého jazyka – nejrozšířenější jazyk světa.
+127	Angličtina jako světový jazyk
+128	Po 2. světové válce se angličtina stala hlavním jazykem vědy, letectví, obchodu a internetu.
+129	Jidiš
+130	Germánský jazyk aškenázských Židů psaný hebrejským písmem. Před holocaustem asi 11 milionů mluvčích, dnes zhruba 600 tisíc.
+131	Afrikánština
+132	Vznikla z nizozemštiny búrských osadníků v Kapsku; asi 7 milionů rodilých mluvčích.
+133	Praslovanština
+134	Pravlast Slovanů leží patrně mezi Vislou a Dněprem.
+135	Slované ve střední a jižní Evropě
+136	V 6.–7. století se Slované rozšířili do Čech, Panonie i na Balkán. Staroslověnština Cyrila a Metoděje (863) byla prvním spisovným slovanským jazykem.
+137	Čeština a slovenština
+138	Asi 10,5 milionu rodilých mluvčích češtiny a 5 milionů slovenštiny. Národní obrození v 19. století vrátilo češtině postavení spisovného jazyka.
+139	Polština
+140	Asi 40 milionů mluvčích – po ruštině nejrozšířenější slovanský jazyk.
+141	Jihoslovanské jazyky
+142	Slovinština, chorvatština, srbština, bosenština, černohorština, makedonština a bulharština.
+143	Východoslovanské jazyky (Rus)
+144	Staroruština Kyjevské Rusi dala vznik ruštině, ukrajinštině a běloruštině.
+145	Ruština za Uralem
+146	Kozáci a osadníci pronikli Sibiří až k Tichému oceánu (Ochotsk 1647). Ruština se stala jazykem severní Asie.
+147	Ruština ve Střední Asii a na Kavkaze
+148	V Ruském impériu a Sovětském svazu byla ruština společným jazykem; dnes asi 255 milionů mluvčích celkem.
+149	Hindustánština (hindština a urdština)
+150	Vznikla v okolí Dillí; hindština se píše dévanágarí, urdština arabským písmem. Dohromady asi 600 milionů mluvčích – třetí nejrozšířenější jazyk světa.
+151	Bengálština
+152	Asi 270 milionů mluvčích v Bangladéši a západním Bengálsku. Den mateřského jazyka (21. února) připomíná boj za bengálštinu v roce 1952.
+153	Paňdžábština, maráthština, gudžarátština…
+154	Desítky dalších indoárijských jazyků s desítkami milionů mluvčích.
+155	Romština
+156	Indoárijský jazyk Romů, kteří odešli z Indie kolem 10. století a v 14.–15. století dorazili do Evropy.
+157	Paštština a kurdština
+158	Další íránské jazyky – paštštinou mluví asi 50 milionů lidí v Afghánistánu a Pákistánu, kurdštinou asi 30 milionů.
+159	Arabština na Arabském poloostrově
+160	Jazyk Koránu. Před islámem se mluvilo hlavně v Arábii.
+161	Arabština na Blízkém východě
+162	Arabské výboje v 7. století přinesly arabštinu do Sýrie, Iráku a Egypta, kde vytlačila aramejštinu a koptštinu.
+163	Arabština v severní Africe
+164	Arabizace Maghrebu probíhala po staletí; dnes je arabština s asi 380 miliony rodilých mluvčích nejrozšířenějším afroasijským jazykem.
+165	Berberské jazyky
+166	Původní jazyky severní Afriky (tamazight, tuaregština); dnes asi 30 milionů mluvčích, hlavně v Maroku a Alžírsku.
+167	Amharština a etiopské jazyky
+168	Semitské jazyky Etiopie s vlastním písmem ge’ez. Amharštinou mluví asi 60 milionů lidí.
+169	Hauština
+170	Čadský jazyk a lingua franca západní Afriky – přes 80 milionů mluvčích včetně druhého jazyka.
+171	Somálština a kušitské jazyky
+172	Čínština v jižní Číně
+173	Za dynastií Čchin a Chan se čínština rozšířila na jih od Jang-c’-ťiang. Vznikly odlišné jazyky jako kantonština, wu nebo min.
+174	Mandarínská čínština
+175	Severní nářečí kolem Pekingu je základem spisovné čínštiny (putchunghua). Asi 940 milionů rodilých mluvčích – nejrozšířenější mateřský jazyk světa.
+176	Čínština v Mandžusku a na západě
+177	V 18.–20. století se čínština s osídlováním rozšířila do Mandžuska, Vnitřního Mongolska a Sin-ťiangu.
+178	Tibetština
+179	Tibetská říše 7.–9. století; vlastní písmo odvozené od indického. Asi 6 milionů mluvčích.
+180	Barmština
+181	Asi 33 milionů rodilých mluvčích v Myanmaru.
+182	Prvotní turkické jazyky
+183	Orchonské nápisy (8. století) v Mongolsku jsou nejstarší turkické texty.
+184	Turkické jazyky Střední Asie
+185	Turkické kmeny se přesunuly na západ a turkizovaly íránskou Střední Asii – uzbečtina, kazaština, turkmenština, kyrgyzština.
+186	Turečtina v Anatolii
+187	Po bitvě u Mantzikertu (1071) přišli do Anatolie Seldžukové; turečtina postupně vytlačila řečtinu. Asi 80 milionů mluvčích.
+188	Turkické jazyky Povolží a Sibiře
+189	Tatarština, baškirština, čuvaština, jakutština.
+190	Mongolština
+191	Jazyk Čingischánovy říše. Asi 6 milionů mluvčích v Mongolsku a Číně.
+192	Ázerbájdžánština
+193	Uralské jazyky severu
+194	Pravlast uralských jazyků leží na Uralu; dnes jimi mluví malé národy severu (Komiové, Nenci, Chantové).
+195	Finština a estonština
+196	Maďarština
+197	Maďaři přišli do Panonské pánve roku 896. Asi 13 milionů mluvčích – ostrov uralské řeči uprostřed Evropy.
+198	Sámské jazyky
+199	Austronéské jazyky na Tchaj-wanu
+200	Odsud začala největší jazyková expanze před érou kolonizace.
+201	Filipíny a Indonésie
+202	Tagalština, javánština, malajština… Indonéština (standardizovaná malajština) má asi 200 milionů mluvčích včetně druhého jazyka.
+203	Malgaština na Madagaskaru
+204	Austronéští mořeplavci z Bornea doplutí přes Indický oceán – jazyk Madagaskaru je příbuzný jazykům Indonésie.
+205	Polynéské jazyky
+206	Polynésané osídlili Tichý oceán: Havaj (asi 1000), Velikonoční ostrov a Nový Zéland (asi 1280). Maorština, havajština, samojština, tonžština.
+207	Vietnamština a khmerština
+208	Austroasijské jazyky jihovýchodní Asie; vietnamštinou mluví asi 85 milionů lidí.
+209	Thajština a laoština
+210	Tajsko-kadajské jazyky, které se šířily z jižní Číny na jih; thajštinou mluví asi 60 milionů lidí.
+211	Pravlast bantu
+212	Bantuské jazyky pocházejí z pomezí Nigérie a Kamerunu.
+213	Bantuská expanze do střední Afriky
+214	Zemědělci a kováři šířili bantuské jazyky přes deštné pralesy.
+215	Bantu ve východní a jižní Africe
+216	Kolem roku 300 dosáhly bantuské jazyky jižní Afriky. Dnes jich je přes 500 – zulština, xhoština, šona, kikujština…
+217	Svahilština
+218	Bantuský jazyk obchodníků východoafrického pobřeží s mnoha arabskými slovy; dnes lingua franca východní Afriky s asi 100 miliony mluvčích.
+219	Jorubština, igboština a západoafrické jazyky
+220	Jorubštinou mluví asi 45 milionů, igboštinou asi 30 milionů lidí. Západní Afrika patří k jazykově nejpestřejším oblastem světa.
+221	Mande a fulbština
+222	Jazyky Mali; fulbština se s pastevci Fulbů šířila po celém Sahelu.
+223	Nilosaharské jazyky
+224	Luo, kanuri, dinka, masajština – jazyky Sahelu a horního Nilu.
+225	Lužická srbština
+226	Nejmenší slovanský jazyk – horní a dolní lužická srbština v Sasku a Braniborsku. Dnes asi 20–30 tisíc mluvčích, dolní lužičtina je vážně ohrožená.
+227	Polabština
+228	Jazyk polabských Slovanů na Labi. Poslední mluvčí zemřeli kolem roku 1750; dochoval se jen krátký slovník.
+229	Kašubština
+230	Západoslovanský jazyk na pobřeží u Gdaňsku, asi 100 tisíc aktivních mluvčích.
+231	Rusínština
+232	Východoslovanský jazyk Podkarpatí a východního Slovenska; na Slovensku uznán jako spisovný jazyk roku 1995.
+233	Ukrajinština
+234	Asi 35 milionů rodilých mluvčích; spisovná ukrajinština se ustálila v 19. století.
+235	Běloruština
+236	Úřední jazyk Litevského velkoknížectví; dnes ji v běžném životě silně vytlačuje ruština.
+237	Katalánština
+238	Asi 10 milionů mluvčích v Katalánsku, Valencii, na Baleárech a v Andoře.
+239	Galicijština
+240	Blízká příbuzná portugalštiny na severozápadě Španělska; asi 2,4 milionu mluvčích.
+241	Okcitánština
+242	Jazyk trubadúrů jižní Francie (langue d’oc). Francouzština ji vytlačila; dnes jí plynně mluví jen několik set tisíc lidí.
+243	Rétorománština
+244	Čtvrtý národní jazyk Švýcarska, asi 60 tisíc mluvčích v Graubündenu.
+245	Sardinština
+246	Románský jazyk nejbližší latině; asi milion mluvčích, mladí však přecházejí k italštině.
+247	Dalmatština
+248	Románský jazyk jadranského pobřeží. Poslední mluvčí Tuone Udaina zemřel roku 1898 na ostrově Krk.
+249	Arumunština
+250	Románský jazyk pastevců na Balkáně (Řecko, Albánie, Severní Makedonie), asi 250 tisíc mluvčích.
+251	Ladino (židovská španělština)
+252	Jazyk sefardských Židů vyhnaných ze Španělska roku 1492, kteří se usadili hlavně v Osmanské říši. Dnes vážně ohrožený.
+253	Papiamento
+254	Kreolský jazyk Arubu, Bonairu a Curaçaa ze španělštiny, portugalštiny a nizozemštiny.
+255	Fríština
+256	Nejbližší příbuzná angličtiny; asi 450 tisíc mluvčích v nizozemském Frísku a na severu Německa.
+257	Lucemburština
+258	Moselsko-franské nářečí, od roku 1984 národní jazyk Lucemburska.
+259	Islandština
+260	Islandština se od vikingské doby změnila tak málo, že Islanďané čtou středověké ságy bez překladu. Asi 350 tisíc mluvčích.
+261	Faerština
+262	Asi 70 tisíc mluvčích na Faerských ostrovech.
+263	Gótština na Krymu
+264	Poslední zbytky gótštiny zapsal vlámský diplomat na Krymu v 16. století.
+265	Irština
+266	Nejstarší literatura v národním jazyce v západní Evropě. Po hladomoru (1845–1849) prudce ubyla; dnes asi 70 tisíc denních mluvčích.
+267	Velština
+268	Nejživější keltský jazyk – asi 900 tisíc mluvčích, povinná výuka ve školách ve Walesu.
+269	Skotská gaelština
+270	Asi 60 tisíc mluvčích na Hebridách a ve Vysočině.
+271	Bretonština
+272	Přinesli ji britští Keltové prchající před Anglosasy; asi 200 tisíc mluvčích ve francouzské Bretani.
+273	Kornština
+274	Keltský jazyk Cornwallu; vymřel v 18. století, ve 20. století byl obnoven a dnes má několik set plynných mluvčích.
+275	Manština
+276	Keltský jazyk ostrova Man. Poslední rodilý mluvčí Ned Maddrell zemřel roku 1974; dnes se jazyk obnovuje.
+277	Albánština
+278	Samostatná větev indoevropských jazyků; asi 7,5 milionu mluvčích. Nejstarší souvislý text pochází z roku 1555.
+279	Litevština
+280	Jeden z nejarchaičtějších živých indoevropských jazyků, v mnohém blízký sanskrtu. Asi 3 miliony mluvčích.
+281	Lotyština
+282	Asi 1,5 milionu mluvčích; s litevštinou tvoří baltskou větev.
+283	Staropruština
+284	Baltský jazyk Prusů, které podmanil Řád německých rytířů. Vymřel na přelomu 17. a 18. století.
+285	Tocharština
+286	Nejvýchodnější indoevropský jazyk – mluvilo se jím v oázách dnešního Sin-ťiangu. Doložen v buddhistických rukopisech.
+287	Maltština
+288	Jediný semitský jazyk psaný latinkou a úřední jazyk Evropské unie; vychází ze sicilské arabštiny.
+289	Karelština a vepština
+290	Finské jazyky ruské Karélie, dnes ohrožené.
+291	Livonština
+292	Ugrofinský jazyk na lotyšském pobřeží. Poslední rodilá mluvčí Grizelda Kristiņa zemřela roku 2013.
+293	Marijština, mordvinština a udmurtština
+294	Ugrofinské jazyky Povolží, každým mluví statisíce lidí.
+295	Chantyjština a mansijština
+296	Obskougrické jazyky západní Sibiře – nejbližší příbuzní maďarštiny.
+297	Něnečtina a samojedské jazyky
+298	Jazyky sobích pastevců arktické tundry.
+299	Gagauzština
+300	Turkický jazyk pravoslavných Gagauzů v Moldavsku.
+301	Krymská tatarština
+302	Krymští Tataři byli roku 1944 hromadně deportováni do Střední Asie; jazyk je dnes ohrožený.
+303	Čuvaština
+304	Jediný živý zástupce bulharské (ogurské) větve turkických jazyků.
+305	Ujgurština
+306	Turkický jazyk Sin-ťiangu, asi 10 milionů mluvčích.
+307	Jakutština
+308	Nejsevernější turkický jazyk, jazyk Jakutska.
+309	Mandžuština
+310	Jazyk dynastie Čching, která vládla Číně (1644–1912). Dnes jím mluví jen několik desítek starších lidí.
+311	Evenkština a tunguzské jazyky
+312	Tunguzské jazyky lovců a pastevců východní Sibiře.
+313	Čečenština a inguština
+314	Nachsko-dagestánské jazyky severního Kavkazu, čečenštinou mluví asi 1,7 milionu lidí.
+315	Dagestánské jazyky
+316	V Dagestánu se na území menším než Česko mluví přes 30 jazyky – avarsky, lezginsky, darginsky, lakovsky…
+317	Abcházština a čerkeština
+318	Severozápadokavkazské jazyky s neobvykle mnoha souhláskami. Ubychština, jejíž poslední mluvčí zemřel roku 1992, jich měla přes 80.
+319	Osetština
+320	Poslední potomek jazyka Skythů a Alanů na severním Kavkaze.
+321	Novoaramejské jazyky
+322	Asyřané a Chaldejci v pohraničí Turecka, Iráku a Íránu stále mluví aramejsky – jazykem z doby Ježíše.
+323	Sogdština
+324	Jazyk obchodníků Hedvábné stezky ze Samarkandu; jejím jediným potomkem je jagnóbština v Tádžikistánu.
+325	Pamírské jazyky
+326	Desítka malých íránských jazyků horských údolí Pamíru (šughnánština, wachánština…).
+327	Balúčština
+328	Asi 8 milionů mluvčích v Pákistánu, Íránu a Afghánistánu.
+329	Burušaski
+330	Izolovaný jazyk údolí Hunza v pákistánských horách bez jakýchkoli známých příbuzných.
+331	Nepálština
+332	Úřední jazyk Nepálu, asi 25 milionů mluvčích.
+333	Névárština
+334	Jazyk Névárů z Káthmándského údolí s bohatou literaturou od 14. století.
+335	Sinhálština
+336	Indoárijský jazyk, který se na Srí Lanku dostal z pevniny ve 2. polovině 1. tisíciletí př. n. l.
+337	Dhivehi (maledivština)
+338	Jazyk Malediv s vlastním písmem thaana psaným zprava doleva.
+339	Santálština a mundské jazyky
+340	Austroasijské jazyky východní Indie; santálštinou mluví asi 7 milionů lidí.
+341	Khásí
+342	Austroasijský jazyk indického státu Méghálaja.
+343	Tibetobarmské jazyky severovýchodní Indie
+344	Desítky jazyků v Nágálandu, Manípuru a Mizóramu.
+345	Hmongština a mienské jazyky
+346	Hmongové se z jižní Číny přesunuli do Vietnamu, Laosu a Thajska, po válce ve Vietnamu i do USA.
+347	Čamština
+348	Jazyk království Čampa – austronéský jazyk na pevnině jihovýchodní Asie.
+349	Ajnština
+350	Izolovaný jazyk původních obyvatel Hokkaidó a Sachalinu. Japonská asimilace ho téměř vyhubila, plynně jím mluví jen hrstka lidí.
+351	Rjúkjúské jazyky
+352	Jazyky Okinawy a souostroví Rjúkjú, příbuzné japonštině; všechny jsou ohrožené.
+353	Ketština
+354	Poslední jenisejský jazyk střední Sibiře; zbylo jen několik desítek mluvčích. Možná je vzdáleně příbuzný jazykům na-dené v Americe.
+355	Čukotština a korjačtina
+356	Čukotsko-kamčatské jazyky na nejvýchodnějším cípu Asie.
+357	Nivchština
+358	Izolovaný jazyk ústí Amuru a Sachalinu.
+359	Jukagirština
+360	Malá jazyková rodina severovýchodní Sibiře, téměř vymřelá.
+361	Koptština
+362	Poslední fáze egyptštiny psaná řeckou abecedou. Jako mluvený jazyk zanikla kolem 17. století, v liturgii koptské církve žije dodnes.
+363	Tigriňa a tigre
+364	Semitské jazyky Eritreje a severní Etiopie.
+365	Oromština
+366	Kušitský jazyk, mateřština asi 40 milionů lidí – největší jazyk Etiopie.
+367	Núbijské jazyky
+368	Starou núbijštinou psaly křesťanské núbijské říše; dnes se mluví núbijsky podél Nilu v Súdánu a Egyptě.
+369	Wolof
+370	Lingua franca Senegalu.
+371	Akan (twi)
+372	Jazyk Ašantů a hlavní jazyk Ghany.
+373	Ewe
+374	Zulština a xhoština
+375	Ngunské bantuské jazyky Jižní Afriky; xhoština má mlaskavé hlásky převzaté z khoisanských jazyků.
+376	Kiňarwanda a kirundi
+377	Lingala
+378	Obchodní jazyk na řece Kongo, rozšířený armádou a hudbou.
+379	Hadza a sandawe
+380	Malé jazyky Tanzanie s mlaskavými hlásky – hadza je izolát, jímž mluví asi 1 000 lovců a sběračů.
+381	Navažština
+382	Atapaský jazyk, jímž v 2. světové válce mluvili „kódoví mluvčí“ americké armády – Japonci šifru nikdy neprolomili.
+383	Čerokíjština
+384	Sequoyah pro ni roku 1821 vytvořil vlastní slabičné písmo. Po „Stezce slz“ (1838) žije většina mluvčích v Oklahomě.
+385	Lakotština
+386	Siouxský jazyk Velkých plání.
+387	Kríjština a odžibvejština
+388	Algonkinské jazyky Kanady, kríjštinou mluví asi 100 tisíc lidí.
+389	Irokézské jazyky (mohawk)
+390	Jukatánská mayština
+391	Asi 800 tisíc mluvčích na Yucatánu.
+392	Kičé
+393	Mayský jazyk Guatemaly, v němž je sepsána posvátná kniha Popol Vuh.
+394	Zapotéčtina a mixtéčtina
+395	Otomangueské jazyky Oaxaky; zapotécké nápisy z Monte Albán patří k nejstarším v Americe.
+396	Ajmarština
+397	Asi 2 miliony mluvčích kolem jezera Titicaca.
+398	Mapudungun
+399	Jazyk Mapuchů, kteří odolávali Inkům i Španělům až do 19. století.
+400	Taínština
+401	Jazyk obyvatel Karibiku, které potkal Kolumbus. Vymřela do poloviny 16. století, zanechala ale slova jako hamaka, kánoe či hurikán.
+402	Tupí a lingua geral
+403	Jezuité na tupí založili „obecný jazyk“ (língua geral), kterým se v Brazílii mluvilo víc než portugalsky až do 18. století. Nheengatu se užívá v Amazonii dodnes.
+404	Garifuna
+405	Arawacký jazyk potomků Karibů a uprchlých Afričanů na pobřeží Hondurasu a Belize.
+406	Jagánština
+407	Jazyk Ohňové země. Poslední rodilá mluvčí Cristina Calderón zemřela roku 2022.
+408	Tok pisin
+409	Kreolský jazyk z angličtiny, dnes nejrozšířenější jazyk Papuy Nové Guineje.
+410	Bislama
+411	Kreolština Vanuatu, vzniklá na plantážích v 19. století.
+412	Fidžijština
+413	Čamoro
+414	Austronéský jazyk Guamu a Severních Marian.
+415	Maorština
+416	Ve 20. století téměř vymizela, od 70. let se díky jazykovým „hnízdům“ pro malé děti obnovuje.
+417	Havajština
+418	V roce 1896 byla zakázána ve školách; dnes se obnovuje díky ponorným školám.
+419	Pitjantjatjara a warlpiri
+420	Jedny z mála australských jazyků, které se stále předávají dětem.
+421	Tasmánské jazyky
+422	Jazyky původních Tasmánců vymřely po kolonizaci; poslední mluvčí zemřeli koncem 19. století.
+423	Čínština (všechny varianty)
+424	Angličtina
+425	Arabština
+426	Hindština
+427	Ruština
+428	Pandžábština
+429	Vietnamština
+430	Turečtina
+431	Maráthština
+432	Telugština
+433	Malajština a indonéština
+434	Tamilština
+435	Perština
+436	Urdština
+437	Javánština
+438	Gudžarátština
+439	Paštština
+440	Jorubština
+441	Kannadština
+442	Malajálamština
+443	Urijština
+444	Amharština
+445	Uzbečtina
+446	Sundánština
+447	Igboština
+448	Tagalog (filipínština)
+449	Kurdština
+450	Malgaština
+451	Somálština
+452	Thajština
+453	Khmerština
+454	Srbochorvatština
+455	Kazaština
+456	Zulština
+457	Čeština
+458	Švédština
+459	Bulharština
+460	Dánština
+461	Finština
+462	Slovenština
+463	Norština
+464	Latina
+465	Egyptština a koptština
+466	Prákrty a sanskrt (staroindické jazyky)
+467	Hrubý odhad rodilých mluvčích: podíl mluvčích v dnešních zemích × odhad počtu obyvatel; živé jazyky dorovnané na dnešní počty (Ethnologue, Wikipedie). Před rokem 1800 velmi nejisté.

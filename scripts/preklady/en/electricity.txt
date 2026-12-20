@@ -1,0 +1,43 @@
+0	Elektřina
+1	Od prvních pokusů přes elektrické osvětlení měst až po elektrifikaci venkova. Žluté skvrny ukazují, kam se elektřina dostala.
+2	Wikipedie: Timeline of electrical and electronic engineering, Electrification, Pearl Street Station
+3	Objevy a vynálezy
+4	První elektrárny a osvětlení měst
+5	Elektrifikace celých zemí
+6	Voltův článek
+7	Alessandro Volta sestrojil první baterii a poprvé získal trvalý elektrický proud.
+8	Faradayova elektromagnetická indukce
+9	Princip, na kterém dodnes pracují všechny generátory a elektrárny.
+10	Morseův telegraf Washington – Baltimore
+11	První zpráva: ‚What hath God wrought‘.
+12	Transatlantický telegrafní kabel
+13	Zprávy mezi Evropou a Amerikou nově trvaly minuty místo týdnů.
+14	Edisonova žárovka (Menlo Park)
+15	Godalming – první veřejná dodávka elektřiny
+16	Kimberley – elektrické pouliční osvětlení
+17	První město na jižní polokouli s elektrickým osvětlením ulic.
+18	New York – Pearl Street Station
+19	Edisonova první komerční elektrárna osvětlila část Manhattanu.
+20	Londýn – Holborn Viaduct
+21	Šanghaj – obloukové lampy
+22	Milán – elektrárna Santa Radegonda
+23	Petrohrad – osvětlení Něvského prospektu
+24	Berlín – první městská elektrárna
+25	Tokio
+26	Tamworth – první v Austrálii
+27	Vídeň
+28	Praha – Křižíkova elektrická dráha
+29	František Křižík předvedl na Jubilejní výstavě tramvaj i světelnou fontánu.
+30	Niagarské vodopády – střídavý proud
+31	Vodní elektrárna podle systému Tesly a Westinghouse dodávala proud do Buffala vzdáleného 40 km.
+32	Kalkata
+33	Rio de Janeiro
+34	Plán GOELRO – elektrifikace Ruska
+35	Lenin: ‚Komunismus je sovětská moc plus elektrifikace celé země.‘
+36	Venkov v USA (Rural Electrification Act)
+37	V roce 1935 mělo elektřinu jen asi 10 % amerických farem; o 15 let později 90 %.
+38	Elektrifikace venkova v Československu
+39	Elektrifikace venkovské Číny
+40	Indie: elektřina ve všech vesnicích
+41	Subsaharská Afrika – stále jen asi polovina lidí
+42	Kolem roku 2020 žila bez elektřiny asi polovina obyvatel subsaharské Afriky.

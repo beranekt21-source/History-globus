@@ -1,0 +1,76 @@
+0	Měna
+1	Čím se kde platilo: od stříbra na váhu a mušlí přes mince až po papírové peníze a euro.
+2	Wikipedie: History of money, List of historical currencies
+3	Zboží jako peníze (kov na váhu, mušle, kakao)
+4	Mince
+5	Papírové peníze
+6	Moderní měny
+7	Bez peněz
+8	Stříbrný šekel (na váhu)
+9	V Mezopotámii se platilo odváženým stříbrem a ječmenem; šekel byl jednotka hmotnosti, asi 8,3 g.
+10	Deben (měď na váhu), obilí
+11	Egypťané oceňovali zboží v debenech mědi, ale platili hlavně výměnou a obilím.
+12	Mušle kauri
+13	Za dynastie Šang sloužily mušle kauri jako peníze; znak pro peníze (貝) dodnes zobrazuje mušli.
+14	Rýčové a nožové peníze
+15	Bronzové peníze ve tvaru nástrojů z období Válčících států.
+16	Lýdský stater (elektron)
+17	Nejstarší ražené mince světa ze slitiny zlata a stříbra, Sardy v Lýdii.
+18	Punčované mince karšapana
+19	Perský dareikos
+20	Athénská drachma (sovy)
+21	Stříbrné tetradrachmy se sovou byly ‚dolarem‘ antického Středomoří.
+22	Bronzová ban liang
+23	První čínský císař sjednotil měnu: kulatá mince se čtvercovou dírou vydržela 2 000 let.
+24	Římský denár
+25	Mince wu zhu
+26	Byzantský solidus (bezant)
+27	Zlatá mince, která si 700 let držela hodnotu.
+28	Islámský dinár a dirham
+29	Umajjovský chalífa Abd al-Malik zavedl mince jen s nápisy, bez obrazů.
+30	Japonský wadókaičin
+31	Karolínský denár (fenik, penny)
+32	Karel Veliký zavedl systém 1 libra = 20 solidů = 240 denárů, který Británie používala až do roku 1971.
+33	Pražský denár
+34	První české mince razil Boleslav I.
+35	Mušle kauri v západní Africe
+36	Kauri dovážené z Malediv byly platidlem od Mali po Nigérii.
+37	Ťiao-c' – první papírové peníze
+38	V S'-čchuanu za dynastie Sung vydal stát první papírové bankovky na světě.
+39	Solné cihly (amole)
+40	Florentský floren
+41	Zlatá mince, která se stala vzorem pro ‚zlatky‘ v celé Evropě.
+42	Mongolské bankovky (čchao)
+43	Marco Polo se divil, že v Číně se platí papírem.
+44	Benátský dukát
+45	Pražský groš
+46	Ražen v Kutné Hoře z místního stříbra, jedna z nejrozšířenějších mincí střední Evropy.
+47	Kakaové boby a plátno
+48	Aztékové platili kakaovými boby; za 100 bobů se dal koupit krocan.
+49	Incká říše bez peněz
+50	Říše fungovala bez peněz: lidé odváděli práci (mit'a) a stát přerozděloval zásoby ze skladů.
+51	Stříbrné pruty (tael)
+52	Čína platila stříbrem na váhu; velkou část dodávalo americké stříbro přes Manilu.
+53	Španělský real de a ocho
+54	Stříbrná ‚osmička‘ byla první světovou měnou, platila se od Ameriky po Čínu.
+55	Osmička z mincovny v Mexiku a Potosí
+56	Manilly (měděné náramky)
+57	Jáchymovský tolar
+58	Z ‚tolaru‘ ražených v Jáchymově vzniklo slovo dolar.
+59	Rupie Šér Šáha
+60	Wampum (korálky z mušlí)
+61	Stockholms Banco – první evropské bankovky
+62	Libra – bankovky Bank of England
+63	Petrův desetinný rubl
+64	Americký dolar
+65	Japonský jen
+66	Rakousko-uherská koruna
+67	Československá koruna
+68	Čínský jüan
+69	Brettonwoodský systém (dolar vázaný na zlato)
+70	Po válce byly světové měny pevně navázány na dolar a dolar na zlato.
+71	Česká koruna
+72	Euro
+73	Bezhotovostně od 1999, mince a bankovky od 2002.
+74	M-Pesa – peníze v mobilu
+75	V Keni se rozšířilo placení mobilním telefonem dřív než v Evropě.

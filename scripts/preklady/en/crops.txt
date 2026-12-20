@@ -1,0 +1,54 @@
+0	Výměna plodin
+1	Kde vznikly hlavní plodiny a jak se rozšířily. Po roce 1492 začala velká výměna mezi Amerikou a zbytkem světa.
+2	Wikipedie: Neolithic founder crops, Columbian exchange, History of the potato, History of coffee, History of tea
+3	Počátky zemědělství
+4	Z Ameriky do světa
+5	Ze Starého světa do Ameriky
+6	Káva a čaj
+7	Úrodný půlměsíc: pšenice a ječmen
+8	Zde lidé poprvé začali pěstovat obilí a chovat ovce, kozy a skot.
+9	Čína: rýže (Jang-c'-ťiang)
+10	Čína: proso (Žlutá řeka)
+11	Mexiko: kukuřice
+12	Kukuřice vznikla vyšlechtěním divoké trávy teosinte v údolí řeky Balsas.
+13	Andy: brambory
+14	Nová Guinea: taro a banány
+15	Sahel: čirok a proso
+16	Kukuřice ve Španělsku
+17	Kukuřice a maniok v Africe
+18	Americké plodiny dnes živí velkou část Afriky.
+19	Kukuřice a batáty v Číně
+20	Americké plodiny umožnily v Číně růst počtu obyvatel v 18. století.
+21	Chilli papričky v Indii
+22	Portugalci přivezli chilli do Goy; indická kuchyně je předtím neznala.
+23	Rajčata v Itálii
+24	Tabák v Evropě
+25	Čokoláda ve Španělsku
+26	Brambory v Irsku
+27	Irsko se stalo závislé na bramborách; plíseň bramborová způsobila v letech 1845–1849 hladomor.
+28	Brambory v Prusku
+29	Fridrich Veliký nařídil sázení brambor jako ochranu proti hladomoru.
+30	Brambory v Čechách
+31	Masově se brambory v Čechách rozšířily po hladomoru 1770–1772.
+32	Brambory v Rusku
+33	Cukrová třtina v Brazílii
+34	Plantáže cukrové třtiny poháněly obchod se zotročenými lidmi z Afriky.
+35	Pšenice a dobytek v Mexiku
+36	Koně na Velkých pláních
+37	Koně, kteří utekli Španělům, změnili život indiánů prérií: z pěších lovců se stali jezdci.
+38	Cukr v Karibiku
+39	Káva v Brazílii
+40	Brazílie se později stala největším producentem kávy na světě.
+41	Divoká káva v Etiopii
+42	Káva v Jemenu (Mocha)
+43	Kavárny v Istanbulu
+44	Káva v Benátkách
+45	Káva na Jávě
+46	Kavárna ve Vídni
+47	První kavárna v Praze
+48	Otevřel ji Armén Deodatus Damajan v domě U Zlatého hada.
+49	Čaj v Číně
+50	Čaj v Japonsku
+51	Čaj v Nizozemsku a Anglii
+52	Čajové plantáže v Ásámu
+53	Čaj v Keni

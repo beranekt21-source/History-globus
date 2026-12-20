@@ -1,0 +1,40 @@
+0	Automobilový průmysl
+1	Kolik motorových vozidel (osobní i nákladní) se v daném roce vyrobilo v jednotlivých zemích; barva státu podle objemu výroby. Žebříček výrobců a zemí.
+2	OICA a Ward's přes Wikipedii (země od 1950, výrobci od 2001; od 2018 prodeje), dříve přibližné historické údaje.
+3	Toyota
+4	Volkswagen (koncern)
+5	General Motors
+6	Hyundai a Kia
+7	Ford
+8	Stellantis (Peugeot, Fiat, Jeep…)
+9	Nissan
+10	SAIC (Šanghaj)
+11	Honda
+12	Fiat Chrysler (FCA)
+13	DaimlerChrysler
+14	Renault
+15	PSA (Peugeot, Citroën)
+16	Geely (vč. Volva)
+17	Suzuki
+18	Maruti Suzuki
+19	Čchang-an (Changan)
+20	Chrysler
+21	Chery
+22	Fiat
+23	Daimler / Mercedes-Benz
+24	Mitsubishi
+25	Tesla
+26	Mazda
+27	Dongfeng
+28	BAIC (Peking)
+29	Tata Motors
+30	Great Wall
+31	Austin, Morris, BMC a British Leyland
+32	Daimler-Benz (Mercedes)
+33	AvtoVAZ (Lada)
+34	Peugeot
+35	Subaru
+36	Citroën
+37	Škoda (Mladá Boleslav)
+38	Opel
+39	Oldsmobile

@@ -1,0 +1,369 @@
+0	Ekonomika
+1	Čím se země převážně živila: barva státu ukazuje nejtypičtější odvětví hospodářství. Jde o zjednodušení – hospodářství má vždy víc složek.
+2	Wikipedie: Economy of …, Economic history of …; podíly na HDP od 1960: Světová banka (přes Gapminder)
+3	Lov, sběr a rybolov
+4	Lidé se živili lovem, sběrem a rybolovem; trvalá pole a města tu (zatím) nebyla.
+5	Pastevectví a kočovníci
+6	Hlavním bohatstvím byla stáda dobytka, ovcí, koní nebo velbloudů; mnoho lidí kočovalo za pastvinami.
+7	Zemědělství
+8	Většina lidí pracovala na polích a živila se tím, co vypěstovala; průmysl a služby byly malé.
+9	Plantáže a vývozní plodiny
+10	Hospodářství stálo na pěstování plodin na vývoz – cukrové třtiny, kávy, kakaa, bavlny, čaje nebo kaučuku – často na plantážích a nuceně.
+11	Obchod, finance a služby
+12	Bohatství plynulo z obchodu, dopravy, bankovnictví a dalších služeb.
+13	Těžba nerostů
+14	Rozhodující byla těžba a vývoz kovů, drahokamů nebo jiných nerostů.
+15	Ropa a zemní plyn
+16	Většinu vývozu a příjmů státu tvoří ropa a zemní plyn.
+17	Průmysl a výroba
+18	Zemi táhl průmysl – textilky, uhlí, ocel, strojírenství nebo levná tovární výroba.
+19	Automobilový průmysl
+20	Nejdůležitějším odvětvím a vývozem je výroba aut a jejich dílů.
+21	Elektronika a technologie
+22	Hospodářství táhne výroba elektroniky, čipů a vyspělé technologie.
+23	Cestovní ruch
+24	Velkou část příjmů přinášejí turisté.
+25	Tabák.
+26	Měděný pás – měď tvoří většinu vývozu.
+27	Přístav Moka vyvážel kávu do celého světa.
+28	Samsung tu vyrábí polovinu svých telefonů.
+29	Kakao.
+30	Kolem roku 1930 největší vývozce ropy na světě.
+31	Bavlna – „bílé zlato“ Střední Asie, pěstovaná na úkor Aralského jezera.
+32	Ocel, ropa, auta a pásová výroba – od 90. let 19. století největší průmysl světa.
+33	Silicon Valley – počítače, software a internet; obří je i finanční sektor.
+34	Námořní obchod a kolonie dělaly z Anglie obchodní velmoc.
+35	Kolébka průmyslové revoluce – textilky, uhlí, železo a pára.
+36	Londýnská City je jedním z finančních center světa; průmysl ustoupil službám.
+37	Lov perel.
+38	Uhlí a ocel Donbasu.
+39	Obilnice Evropy – pšenice, kukuřice, slunečnice.
+40	Káva a bavlna.
+41	Bavlna pro Sovětský svaz.
+42	Zemní plyn – čtvrté největší zásoby světa.
+43	Textil, auta, spotřebiče a stavebnictví.
+44	Cukr.
+45	Auta (Toyota, Isuzu) a elektronika – „Detroit Asie“.
+46	Zanzibar – hřebíček a obchod v Indickém oceánu.
+47	Sisal, káva, bavlna.
+48	Cukrová třtina a rýže pro Japonsko.
+49	TSMC vyrábí většinu nejvyspělejších čipů na světě.
+50	Hodinky, textil, strojírenství a chemie.
+51	Švýcarské banky a pojišťovny patří ke světové špičce.
+52	Železná ruda, dřevo a strojírenství (Volvo, Ericsson, SKF).
+53	Bauxit a zlato.
+54	Bavlna z Gezíry.
+55	Káva a od roku 1870 cejlonský čaj.
+56	Šití oděvů.
+57	Od 60. let jedna z turistických velmocí světa.
+58	Loděnice, ocel a chemie.
+59	Samsung, SK Hynix, LG – čipy, displeje a telefony.
+60	Diamanty z Kimberley a zlato z Witwatersrandu.
+61	Na obyvatele vyrábí Slovensko nejvíc aut na světě (VW, Kia, Stellantis, Jaguar Land Rover).
+62	Britský přístav na křižovatce obchodních cest.
+63	Elektronika a petrochemie.
+64	Finanční a dopravní centrum jihovýchodní Asie.
+65	Diamanty.
+66	Podzemnice olejná (arašídy).
+67	Beduíni a karavanní obchod.
+68	Největší vývozce ropy na světě.
+69	Sovětská industrializace – uhlí, ocel, zbraně a těžké strojírenství.
+70	Ropa a plyn tvoří většinu ruského vývozu.
+71	Dacia a Ford; auta a jejich díly jsou hlavním vývozem.
+72	Námořní obchod s kořením a zlatem z Afriky, Indie a Brazílie.
+73	Uhlí ze Slezska, ocelárny a loděnice.
+74	Cukr a abaka.
+75	Call centra a peníze od pracovníků v zahraničí.
+76	Stříbro z Potosí a Andské doly.
+77	Guáno – ptačí trus jako hnojivo pro Evropu.
+78	Měď a zlato.
+79	Měď, zlato a zkapalněný plyn.
+80	Panamský průplav.
+81	Bavlněný textil.
+82	Ománská námořní říše ovládala obchod v Indickém oceánu až po Zanzibar.
+83	Ropa ze Severního moře udělala z Norska jednu z nejbohatších zemí světa.
+84	Palmový olej.
+85	Uran pro francouzské elektrárny.
+86	Káva.
+87	Ovce a později mléčné výrobky.
+88	Zlatý věk: Amsterodam byl centrem světového obchodu, loďstva a bankovnictví.
+89	Rotterdam je největší přístav Evropy, silné jsou služby a obchod.
+90	Fosfáty.
+91	Diamanty a uran.
+92	Uhlí a hliník.
+93	Fosfáty – Maroko má většinu světových zásob.
+94	Renault a Stellantis; auta jsou největším vývozem.
+95	Stepní kočovníci – koně, ovce a jaci.
+96	Uhlí a měď (Ojú Tolgoj).
+97	Stříbro ze Zacatecas a Guanajuata.
+98	Po vzniku NAFTA velká výroba aut pro USA.
+99	Cukrová třtina.
+100	Železná ruda.
+101	Zlato říší Ghana a Mali – Mansa Músa byl nejbohatším člověkem své doby.
+102	Zlato.
+103	Kaučuk a cín z britské Malajsie.
+104	Polovodiče a elektronika.
+105	Ocelárny (Arbed).
+106	Jedno z největších finančních center Evropy.
+107	Kaučukové plantáže Firestone.
+108	Féničané – mořeplavci a obchodníci Středomoří.
+109	Bejrút byl bankovním centrem Blízkého východu.
+110	Přístav, perly a karavanní obchod.
+111	Čaj a káva z bílé vysočiny.
+112	Rychlá industrializace období Meidži – hedvábí, textil, loděnice.
+113	Toyota, Honda, Nissan – Japonsko je největším vývozcem aut na světě.
+114	Bauxit.
+115	Hospodářský zázrak – strojírenství, móda, auta (Fiat).
+116	„Startupový národ“ – software, kyberbezpečnost, čipy.
+117	„Keltský tygr“: evropská centrála Applu, Googlu, Intelu a farmaceutik.
+118	Koření z Moluk – nizozemská VOC; později cukr, káva a kaučuk.
+119	Uhlí, nikl a palmový olej.
+120	IT služby a outsourcing (Bengalúru), dnes největší složka hospodářství.
+121	Rybolov byl dlouho hlavní obživou ostrova.
+122	Audi, Mercedes-Benz, Suzuki a BMW.
+123	Banány (United Fruit Company).
+124	Saint-Domingue – nejbohatší kolonie světa (cukr a káva) díky práci otroků.
+125	Ostrovy a antické památky; turistika tvoří asi pětinu hospodářství.
+126	Zlaté pobřeží – zlato Akanů lákalo Portugalce i Brity.
+127	Největší vývozce kakaa na světě.
+128	Zlato a ropa.
+129	Uhlí a ocel Porúří, chemie a strojírenství.
+130	Volkswagen, Mercedes-Benz, BMW: auta jsou největším vývozem Německa.
+131	Arašídy.
+132	Služby, turistika (nejnavštěvovanější země světa) a letecký průmysl.
+133	Dřevo, papír a strojírenství.
+134	Nokia byla největším výrobcem mobilů na světě.
+135	Kakao z Bioko.
+136	Dlouhovláknitá bavlna pro britské textilky.
+137	Pyramidy a Rudé moře; k příjmům patří i Suezský průplav.
+138	Kakao a od 50. let banány.
+139	České země byly průmyslovým srdcem Rakousko-Uherska – textil, cukrovary, sklo, Škodovy závody.
+140	Škoda Auto, Hyundai a Toyota – auta jsou největším českým vývozem.
+141	Měď z Kypru se vyvážela po celém Středomoří; latinské cuprum (měď) je odvozeno od jména ostrova.
+142	Cukrová třtina – Kuba byla největším producentem cukru na světě.
+143	Jaderské pobřeží patří k nejnavštěvovanějším v Evropě.
+144	Největší pěstitel kakaa na světě.
+145	Káva a banány.
+146	Kaučuk ze Svobodného státu Kongo – sběr vynucovaný brutálním násilím.
+147	Měď, kobalt, diamanty.
+148	„Továrna světa“ – od 80. let nejrychleji rostoucí průmysl světa.
+149	Svobodný přístav, přes který šel obchod s Čínou.
+150	Textil, hračky a elektronika.
+151	Jedno z největších finančních center Asie.
+152	Ledek a pak měď – Chile je největším těžařem mědi na světě.
+153	Obchod s kožešinami (bobři) pro Evropu.
+154	Ropné písky Alberty.
+155	Cukrová třtina z otrocké práce.
+156	Zlatá horečka v Minas Gerais.
+157	Káva – Brazílie pěstovala většinu kávy světa.
+158	Sója, hovězí, káva a železná ruda.
+159	Diamanty změnily jednu z nejchudších zemí v bohatou.
+160	Potosí – největší stříbrný důl světa.
+161	Cín.
+162	Zemní plyn.
+163	První průmyslová země kontinentu – uhlí, železo a textil Valonska a Flander.
+164	Šití oděvů – po Číně druhý největší vývozce oblečení.
+165	První ropa v Perském zálivu.
+166	Bankovnictví.
+167	Kolem roku 1900 se v Baku těžila polovina ropy světa.
+168	Ovce a vlna.
+169	Zlatá horečka.
+170	Železná ruda, uhlí a plyn pro Asii.
+171	Skot na pampě.
+172	Hovězí a pšenice pro Evropu.
+173	Zimbabwe
+174	Zambie
+175	Jemen
+176	Vietnam
+177	Venezuela
+178	Vatikán
+179	Vanuatu
+180	Uzbekistán
+181	Uruguay
+182	Mikronésie
+183	Marshallovy ostrovy
+184	Spojené státy americké
+185	Spojené království
+186	Spojené arabské emiráty
+187	Ukrajina
+188	Uganda
+189	Turkmenistán
+190	Turecko
+191	Tunisko
+192	Trinidad a Tobago
+193	Tonga
+194	Togo
+195	Východní Timor
+196	Thajsko
+197	Tanzanie
+198	Tádžikistán
+199	Tchaj-wan
+200	Sýrie
+201	Švýcarsko
+202	Švédsko
+203	Svazijsko
+204	Surinam
+205	Jižní Súdán
+206	Súdán
+207	Srí Lanka
+208	Španělsko
+209	Jižní Korea
+210	Jihoafrická republika
+211	Somálsko
+212	Šalomounovy ostrovy
+213	Slovensko
+214	Slovinsko
+215	Singapur
+216	Sierra Leone
+217	Seychely
+218	Srbsko
+219	Senegal
+220	Saúdská Arábie
+221	Svatý Tomáš a Princův ostrov
+222	San Marino
+223	Samoa
+224	Svatý Vincenc a Grenadiny
+225	Svatá Lucie
+226	Svatý Kryštof a Nevis
+227	Rwanda
+228	Rusko
+229	Rumunsko
+230	Katar
+231	Portugalsko
+232	Polsko
+233	Filipíny
+234	Peru
+235	Paraguay
+236	Papua Nová Guinea
+237	Panama
+238	Palau
+239	Pákistán
+240	Omán
+241	Norsko
+242	Severní Korea
+243	Nigérie
+244	Niger
+245	Nikaragua
+246	Nový Zéland
+247	Nizozemské království
+248	Nepál
+249	Nauru
+250	Namibie
+251	Mosambik
+252	Maroko
+253	Černá Hora
+254	Mongolsko
+255	Moldavsko
+256	Monako
+257	Mexiko
+258	Mauricius
+259	Mauritánie
+260	Malta
+261	Mali
+262	Maledivy
+263	Malajsie
+264	Malawi
+265	Madagaskar
+266	Severní Makedonie
+267	Lucembursko
+268	Litva
+269	Lichtenštejnsko
+270	Libye
+271	Libérie
+272	Lesotho
+273	Libanon
+274	Lotyšsko
+275	Laos
+276	Kyrgyzstán
+277	Kuvajt
+278	Kiribati
+279	Keňa
+280	Kazachstán
+281	Jordánsko
+282	Japonsko
+283	Jamajka
+284	Itálie
+285	Izrael
+286	Stát Palestina
+287	Irsko
+288	Irák
+289	Írán
+290	Indonésie
+291	Indie
+292	Island
+293	Maďarsko
+294	Honduras
+295	Haiti
+296	Guyana
+297	Guinea-Bissau
+298	Guinea
+299	Guatemala
+300	Grenada
+301	Řecko
+302	Ghana
+303	Německo
+304	Gruzie
+305	Gambie
+306	Gabon
+307	Francie
+308	Finsko
+309	Fidži
+310	Etiopie
+311	Estonsko
+312	Eritrea
+313	Rovníková Guinea
+314	Salvador
+315	Egypt
+316	Ekvádor
+317	Dominikánská republika
+318	Dominika
+319	Džibutsko
+320	Dánsko
+321	Česko
+322	Kypr
+323	Kuba
+324	Chorvatsko
+325	Pobřeží slonoviny
+326	Kostarika
+327	Konžská demokratická republika
+328	Konžská republika
+329	Komory
+330	Kolumbie
+331	Čína
+332	Hongkong
+333	Chile
+334	Čad
+335	Středoafrická republika
+336	Kapverdy
+337	Kanada
+338	Kamerun
+339	Kambodža
+340	Myanmar
+341	Burundi
+342	Burkina Faso
+343	Bulharsko
+344	Brunej
+345	Brazílie
+346	Botswana
+347	Bosna a Hercegovina
+348	Bolívie
+349	Bhútán
+350	Benin
+351	Belize
+352	Belgie
+353	Bělorusko
+354	Barbados
+355	Bangladéš
+356	Bahrajn
+357	Bahamy
+358	Ázerbájdžán
+359	Rakousko
+360	Austrálie
+361	Arménie
+362	Argentina
+363	Antigua a Barbuda
+364	Angola
+365	Andorra
+366	Alžírsko
+367	Albánie
+368	Afghánistán

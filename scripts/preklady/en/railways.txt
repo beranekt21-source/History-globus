@@ -1,0 +1,208 @@
+0	Železnice
+1	Kdy v které zemi vyjel první parní vlak a kudy vedly hlavní tratě. Skvrny ukazují, kde železnice vznikala; čáry jsou nejvýznamnější tratě podle roku otevření.
+2	Wikipedie: History of rail transport by country, Timeline of railway history
+3	Hlavní tratě
+4	První železnice v zemi
+5	Velké transkontinentální tratě
+6	Vysokorychlostní tratě
+7	Stockton – Darlington, Anglie
+8	První veřejná železnice s parní lokomotivou (Locomotion No. 1, George Stephenson).
+9	Liverpool – Manchester
+10	První meziměstská trať jen s parními vlaky a jízdním řádem.
+11	Baltimore & Ohio, USA
+12	První železnice v USA pro cestující i náklad.
+13	Koněspřežka Č. Budějovice – Linec
+14	Druhá nejstarší veřejná železnice na kontinentu, ještě tažená koňmi.
+15	Saint-Étienne – Lyon, Francie
+16	První francouzská trať, parní provoz od 1832.
+17	Dublin – Kingstown, Irsko
+18	Brusel – Mechelen, Belgie
+19	První železnice v kontinentální Evropě s parními lokomotivami.
+20	Norimberk – Fürth, Německo
+21	Ludwigsbahn, první německá železnice.
+22	Champlain & St. Lawrence, Kanada
+23	Petrohrad – Carské Selo, Rusko
+24	Vídeň – Deutsch-Wagram (Severní dráha)
+25	Severní dráha císaře Ferdinanda, první parní železnice v Rakousku.
+26	Havana – Bejucal, Kuba
+27	První železnice v Latinské Americe (a ve Španělském impériu).
+28	Amsterdam – Haarlem, Nizozemsko
+29	Neapol – Portici, Itálie
+30	Břeclav – Brno
+31	První parní vlak v českých zemích (Severní dráha).
+32	Varšava – Grodzisk, Polsko
+33	Olomouc – Praha
+34	Státní dráha, do Prahy přijel první vlak 20. 8. 1845.
+35	Pešť – Vác, Uhry
+36	Curych – Baden, Švýcarsko
+37	Kodaň – Roskilde, Dánsko
+38	Barcelona – Mataró, Španělsko
+39	Lima – Callao, Peru
+40	Caldera – Copiapó, Chile
+41	Moskva – Petrohrad
+42	Bombaj – Thane, Indie
+43	První osobní vlak v Asii.
+44	Oslo – Eidsvoll, Norsko
+45	Mauá, Brazílie
+46	Melbourne, Austrálie
+47	Alexandrie – Káhira, Egypt
+48	První železnice v Africe a na Blízkém východě.
+49	Panamská železnice
+50	První transkontinentální železnice (přes Panamskou šíji).
+51	Izmir – Aydın, Osmanská říše
+52	Lisabon – Carregado, Portugalsko
+53	Örebro – Ervalla, Švédsko
+54	Buenos Aires, Argentina
+55	Durban, Jižní Afrika
+56	Karáčí – Kotri
+57	Asunción, Paraguay
+58	Helsinky – Hämeenlinna, Finsko
+59	Alžír – Blida, Alžírsko
+60	Christchurch, Nový Zéland
+61	Colombo, Cejlon
+62	Ruse – Varna, Bulharsko
+63	Semarang, Jáva
+64	Atény – Pireus, Řecko
+65	Bukurešť – Giurgiu, Rumunsko
+66	Tokio – Jokohama, Japonsko
+67	Mexiko – Veracruz
+68	Woosung Road, Šanghaj, Čína
+69	První železnice v Číně; o rok později ji úřady rozebraly. Trvalé tratě až od 1881.
+70	Rangún – Prome, Barma
+71	Bělehrad – Niš, Srbsko
+72	Saigon – My Tho, Vietnam
+73	Dakar – Saint-Louis, Senegal
+74	Teherán, Persie
+75	Keelung – Tchaj-pej, Tchaj-wan
+76	Jaffa – Jeruzalém
+77	Manila – Dagupan, Filipíny
+78	Bangkok – Paknam, Siam
+79	Bejrút – Damašek
+80	Matadi – Léopoldville, Kongo
+81	Soul – Inčchon, Korea
+82	Wadi Halfa – Chartúm, Súdán
+83	Mombasa – Kisumu (Ugandská dráha)
+84	Lagos – Ibadan, Nigérie
+85	Hidžázská dráha, Medína
+86	Džibutsko – Addis Abeba, Etiopie
+87	První transkontinentální dráha USA (Promontory)
+88	Spojení východního a západního pobřeží USA, cesta zkrácena z měsíců na týden.
+89	Kanadská pacifická dráha
+90	Transsibiřská magistrála – začátek stavby
+91	Stavba začala ve Vladivostoku i v Čeljabinsku.
+92	Transsibiřská magistrála – Irkutsk
+93	Transsibiřská magistrála dokončena
+94	9 289 km z Moskvy do Vladivostoku, nejdelší železnice světa.
+95	Šinkansen Tokio – Ósaka
+96	První vysokorychlostní trať světa (210 km/h).
+97	TGV Paříž – Lyon
+98	AVE Madrid – Sevilla
+99	Peking – Tchien-ťin, Čína
+100	Začátek největší sítě rychlotratí na světě (dnes přes 40 000 km).
+101	První meziměstská železnice na světě s pravidelným parním provozem; na zahájení zahynul poslanec Huskisson pod koly Stephensonovy Rakety.
+102	Londýn – Birmingham
+103	První hlavní trať do Londýna (Robert Stephenson).
+104	Great Western: Londýn – Bristol
+105	Trať I. K. Brunela se širokým rozchodem 2 140 mm.
+106	Londýn – York – Edinburgh
+107	Východní pobřežní hlavní trať; z ní později slavný expres Flying Scotsman.
+108	Birmingham – Manchester – Glasgow
+109	Norimberk – Fürth
+110	První německá železnice s parní lokomotivou Adler.
+111	Lipsko – Drážďany
+112	První německá dálková trať.
+113	Severní dráha císaře Ferdinanda
+114	První parní železnice v Rakousku a na území Česka: Vídeň – Břeclav – Brno (1839), pak dál na Přerov, Ostravu a Bohumín (1847) a do Krakova.
+115	Severní dráha: Břeclav – Přerov – Bohumín – Krakov
+116	Olomouc – Pardubice – Praha
+117	Severní státní dráha. Příjezd prvního vlaku do Prahy 20. srpna 1845.
+118	Praha – Drážďany
+119	Trať údolím Labe, spojila Rakousko se Saskem a severním Německem.
+120	Jižní dráha: Vídeň – Semmering – Terst
+121	Horská trať přes Semmering (1854) – první vysokohorská železnice světa, dnes památka UNESCO.
+122	Berlín – Hamburk
+123	Berlín – Vratislav
+124	Kolín – Hannover – Berlín
+125	Mnichov – Augsburg – Ulm – Stuttgart
+126	Vídeň – Budapešť
+127	Paříž – Lille – Brusel
+128	Paříž – Lyon – Marseille
+129	Páteřní trať PLM, spojila Paříž se Středomořím.
+130	Paříž – Bordeaux
+131	Antverpy – Brusel – Lutych – Kolín
+132	Neapol – Portici
+133	První železnice v Itálii (Království obojí Sicílie).
+134	Turín – Milán – Benátky
+135	Řím – Neapol
+136	Gotthardská dráha
+137	Gotthardský tunel (15 km) spojil Švýcarsko s Itálií; při stavbě zahynulo přes 200 dělníků.
+138	Madrid – Barcelona
+139	Madrid – Lisabon
+140	Petrohrad – Moskva
+141	Nikolajevská dráha, téměř dokonale přímá – podle legendy car Mikuláš I. trasu vyznačil podle pravítka.
+142	Moskva – Kyjev – Oděsa
+143	Orient Expres: Paříž – Vídeň – Istanbul
+144	Od roku 1888 přímé vlakové spojení Paříže s Istanbulem; z luxusního Orient Expresu se stala legenda.
+145	Transsibiřská magistrála
+146	Nejdelší železnice světa (dnes 9 289 km) z Moskvy do Vladivostoku. Stavba začala 1891; od roku 1904 se dalo dojet vlakem až k Tichému oceánu – zprvu zkratkou přes čínské Mandžusko (Čínská východní dráha).
+147	Transsibiřská magistrála – Amurská dráha
+148	Úsek z Čity přes Chabarovsk do Vladivostoku po ruském území. Dokončením mostu přes Amur v roce 1916 byla celá Transsibiřská magistrála hotová.
+149	Čínská východní dráha
+150	Zkratka Transsibiřské magistrály přes Mandžusko do Vladivostoku; odbočka vedla do Port Arthuru.
+151	Bajkalsko-amurská magistrála (BAM)
+152	Druhá trať přes Sibiř severně od Bajkalu, stavba trvala s přestávkami půl století.
+153	Bagdádská dráha
+154	Německo-osmanský projekt „Berlín – Bagdád“, zahájený 1903, dokončený až 1940.
+155	Hidžázská dráha
+156	Dráha z Damašku do Medíny pro poutníky do Mekky. Za 1. světové války ji opakovaně přepadal Lawrence z Arábie.
+157	New York – Chicago
+158	První transkontinentální železnice USA
+159	Spojení dráhy Union Pacific a Central Pacific na Promontory Summit (10. května 1869) zkrátilo cestu přes kontinent z měsíců na týden. Na západě ji stavěly tisíce čínských dělníků.
+160	Chicago – Omaha
+161	Kanadská pacifická železnice
+162	Spojila Montreal s Vancouverem a stmelila nově vzniklou Kanadu.
+163	První trať napříč Amerikou – zlatokopové jí zkracovali cestu do Kalifornie.
+164	Southern Pacific: Los Angeles – New Orleans
+165	Buenos Aires – Mendoza
+166	Transandská železnice
+167	Přes Andy z Argentiny do Chile ve výšce přes 3 000 m.
+168	Lima – Huancayo (Ferrocarril Central)
+169	Jedna z nejvýše položených tratí světa (průsmyk Ticlio, 4 783 m).
+170	Alexandrie – Káhira
+171	Káhira – Asuán – Chartúm
+172	Trať do Súdánu stavěli Britové hlavně kvůli vojenskému tažení proti mahdistům.
+173	Kapské Město – Kimberley – Bulawayo – Viktoriiny vodopády
+174	Součást snu Cecila Rhodese o železnici „z Kapska do Káhiry“, který se nikdy nenaplnil.
+175	Ugandská dráha: Mombasa – Nairobi – Kisumu
+176	Britové ji přezdívali „Lunatic Express“; při stavbě útočili lvi z Tsava na dělníky.
+177	Dakar – Niger (Dakar – Bamako)
+178	Benguelská dráha
+179	Spojila měděné doly Katangy s atlantským pobřežím Angoly.
+180	Bombaj – Kalkata
+181	Britská Indie vybudovala jednu z největších železničních sítí světa; první trať vyjela 1853 z Bombaje do Thane.
+182	Bombaj – Madrás
+183	Kalkata – Dillí – Láhaur – Péšávar
+184	Velká hlavní trať severní Indie (Grand Trunk), zčásti podél staré Velké hlavní cesty.
+185	Tokio – Jokohama
+186	První japonská železnice, postavená s britskou pomocí za reforem Meidži.
+187	Tókaidó: Tokio – Ósaka – Kóbe
+188	Peking – Chan-kchou
+189	Kanton – Chan-kchou
+190	Čching-chajsko-tibetská dráha
+191	Nejvýše položená železnice světa (průsmyk Tanggula, 5 072 m) do Lhasy.
+192	Sydney – Melbourne
+193	Na hranici kolonií museli cestující přestupovat – každá kolonie měla jiný rozchod kolejí.
+194	Transaustralská železnice
+195	Přes pustou Nullarborskou planinu, s nejdelším přímým úsekem železnice na světě (478 km).
+196	První vysokorychlostní trať světa, otevřená před olympiádou v Tokiu (210 km/h).
+197	První evropská vysokorychlostní trať, rychlost 260–300 km/h.
+198	TGV Středomoří: Lyon – Marseille
+199	Eurotunel: Londýn – Paříž
+200	Tunel pod kanálem La Manche (50 km), vlaky Eurostar.
+201	ICE: Hamburk – Hannover – Würzburg – Mnichov
+202	Německé vysokorychlostní vlaky ICE vyjely roku 1991 na nových tratích Hannover – Würzburg a Mannheim – Stuttgart.
+203	Peking – Šanghaj
+204	Čína během 15 let postavila víc vysokorychlostních tratí (přes 45 000 km) než zbytek světa dohromady.
+205	Peking – Kanton
+206	Nejdelší vysokorychlostní trať světa (2 298 km).
+207	Madrid – Barcelona AVE

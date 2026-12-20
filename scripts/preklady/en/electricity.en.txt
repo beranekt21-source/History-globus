@@ -1,0 +1,43 @@
+0	Electricity
+1	From the first experiments to electric street lighting and rural electrification. Yellow areas show where electricity had reached.
+2	Wikipedia: Timeline of electrical and electronic engineering, Electrification, Pearl Street Station
+3	Discoveries and inventions
+4	First power stations and city lighting
+5	Electrification of whole countries
+6	Voltaic pile
+7	Alessandro Volta built the first battery and produced a continuous electric current for the first time.
+8	Faraday's electromagnetic induction
+9	The principle on which all generators and power stations still work.
+10	Morse telegraph Washington – Baltimore
+11	The first message: 'What hath God wrought'.
+12	Transatlantic telegraph cable
+13	Messages between Europe and America now took minutes instead of weeks.
+14	Edison's light bulb (Menlo Park)
+15	Godalming – first public electricity supply
+16	Kimberley – electric street lighting
+17	The first city in the Southern Hemisphere with electric street lighting.
+18	New York – Pearl Street Station
+19	Edison's first commercial power station lit up part of Manhattan.
+20	London – Holborn Viaduct
+21	Shanghai – arc lamps
+22	Milan – Santa Radegonda power station
+23	St Petersburg – lighting of Nevsky Prospect
+24	Berlin – first municipal power station
+25	Tokyo
+26	Tamworth – first in Australia
+27	Vienna
+28	Prague – Křižík's electric railway
+29	František Křižík showed an electric tram and an illuminated fountain at the Jubilee Exhibition.
+30	Niagara Falls – alternating current
+31	A hydroelectric plant using the Tesla–Westinghouse system supplied power to Buffalo, 40 km away.
+32	Calcutta
+33	=
+34	GOELRO plan – electrification of Russia
+35	Lenin: 'Communism is Soviet power plus the electrification of the whole country.'
+36	Rural USA (Rural Electrification Act)
+37	In 1935 only about 10% of American farms had electricity; 15 years later 90% did.
+38	Rural electrification in Czechoslovakia
+39	Electrification of rural China
+40	India: electricity in every village
+41	Sub-Saharan Africa – still only about half of the people
+42	Around 2020 about half the population of sub-Saharan Africa lived without electricity.

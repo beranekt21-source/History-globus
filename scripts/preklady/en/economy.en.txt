@@ -1,0 +1,369 @@
+0	Economy
+1	What each country mainly lived on: the colour shows the most typical sector of the economy. This is a simplification – an economy always has more parts.
+2	Wikipedia: Economy of …, Economic history of …; GDP shares from 1960: World Bank (via Gapminder)
+3	Hunting, gathering and fishing
+4	People lived by hunting, gathering and fishing; there were (as yet) no permanent fields or towns.
+5	Herding and nomads
+6	The main wealth was herds of cattle, sheep, horses or camels; many people moved with their pastures.
+7	Agriculture
+8	Most people worked in the fields and lived on what they grew; industry and services were small.
+9	Plantations and export crops
+10	The economy rested on growing crops for export – sugar cane, coffee, cocoa, cotton, tea or rubber – often on plantations and with forced labour.
+11	Trade, finance and services
+12	Wealth came from trade, shipping, banking and other services.
+13	Mining
+14	Mining and exporting metals, gems or other minerals was decisive.
+15	Oil and natural gas
+16	Oil and natural gas make up most of the exports and state revenue.
+17	Industry and manufacturing
+18	Industry drove the country – textiles, coal, steel, engineering or cheap factory production.
+19	Automotive industry
+20	The most important sector and export is the production of cars and car parts.
+21	Electronics and technology
+22	The economy is driven by electronics, chips and advanced technology.
+23	Tourism
+24	A large part of the income comes from tourists.
+25	Tobacco.
+26	The Copperbelt – copper makes up most exports.
+27	The port of Mocha exported coffee all over the world.
+28	Samsung makes half of its phones here.
+29	Cocoa.
+30	Around 1930 the world's largest oil exporter.
+31	Cotton – the "white gold" of Central Asia, grown at the expense of the Aral Sea.
+32	Steel, oil, cars and assembly-line production – the world's largest industry since the 1890s.
+33	Silicon Valley – computers, software and the internet; the financial sector is also huge.
+34	Maritime trade and colonies made England a commercial power.
+35	The cradle of the Industrial Revolution – textile mills, coal, iron and steam.
+36	The City of London is one of the world's financial centres; industry has given way to services.
+37	Pearl diving.
+38	Coal and steel of the Donbas.
+39	The breadbasket of Europe – wheat, maize, sunflowers.
+40	Coffee and cotton.
+41	Cotton for the Soviet Union.
+42	Natural gas – the fourth largest reserves in the world.
+43	Textiles, cars, appliances and construction.
+44	Sugar.
+45	Cars (Toyota, Isuzu) and electronics – the "Detroit of Asia".
+46	Zanzibar – cloves and Indian Ocean trade.
+47	Sisal, coffee, cotton.
+48	Sugar cane and rice for Japan.
+49	TSMC makes most of the world's most advanced chips.
+50	Watches, textiles, engineering and chemicals.
+51	Swiss banks and insurers are among the world's best.
+52	Iron ore, timber and engineering (Volvo, Ericsson, SKF).
+53	Bauxite and gold.
+54	Cotton from the Gezira.
+55	Coffee and, from 1870, Ceylon tea.
+56	Garment making.
+57	One of the world's tourism powers since the 1960s.
+58	Shipyards, steel and chemicals.
+59	Samsung, SK Hynix, LG – chips, displays and phones.
+60	Diamonds from Kimberley and gold from the Witwatersrand.
+61	Slovakia makes the most cars per person in the world (VW, Kia, Stellantis, Jaguar Land Rover).
+62	A British port at the crossroads of trade routes.
+63	Electronics and petrochemicals.
+64	The financial and transport hub of Southeast Asia.
+65	Diamonds.
+66	Groundnuts (peanuts).
+67	Bedouins and caravan trade.
+68	The world's largest oil exporter.
+69	Soviet industrialisation – coal, steel, weapons and heavy engineering.
+70	Oil and gas make up most of Russia's exports.
+71	Dacia and Ford; cars and car parts are the main export.
+72	Maritime trade in spices and gold from Africa, India and Brazil.
+73	Silesian coal, steelworks and shipyards.
+74	Sugar and abacá.
+75	Call centres and money from workers abroad.
+76	Silver from Potosí and the Andean mines.
+77	Guano – bird droppings as fertiliser for Europe.
+78	Copper and gold.
+79	Copper, gold and liquefied gas.
+80	The Panama Canal.
+81	Cotton textiles.
+82	The Omani maritime empire controlled Indian Ocean trade as far as Zanzibar.
+83	North Sea oil made Norway one of the richest countries in the world.
+84	Palm oil.
+85	Uranium for French power stations.
+86	Coffee.
+87	Sheep and later dairy products.
+88	The Golden Age: Amsterdam was the centre of world trade, shipping and banking.
+89	Rotterdam is Europe's largest port; services and trade are strong.
+90	Phosphates.
+91	Diamonds and uranium.
+92	Coal and aluminium.
+93	Phosphates – Morocco has most of the world's reserves.
+94	Renault and Stellantis; cars are the largest export.
+95	Steppe nomads – horses, sheep and yaks.
+96	Coal and copper (Oyu Tolgoi).
+97	Silver from Zacatecas and Guanajuato.
+98	After NAFTA, large-scale car production for the USA.
+99	Sugar cane.
+100	Iron ore.
+101	The gold of the Ghana and Mali empires – Mansa Musa was the richest man of his time.
+102	Gold.
+103	Rubber and tin from British Malaya.
+104	Semiconductors and electronics.
+105	Steelworks (Arbed).
+106	One of Europe's largest financial centres.
+107	Firestone rubber plantations.
+108	The Phoenicians – seafarers and traders of the Mediterranean.
+109	Beirut was the banking centre of the Middle East.
+110	Port, pearls and caravan trade.
+111	Tea and coffee from the White Highlands.
+112	Rapid industrialisation of the Meiji era – silk, textiles, shipyards.
+113	Toyota, Honda, Nissan – Japan is the world's largest car exporter.
+114	Bauxite.
+115	Economic miracle – engineering, fashion, cars (Fiat).
+116	"Start-up nation" – software, cybersecurity, chips.
+117	"Celtic Tiger": European headquarters of Apple, Google, Intel and pharmaceutical firms.
+118	Spices from the Moluccas – the Dutch VOC; later sugar, coffee and rubber.
+119	Coal, nickel and palm oil.
+120	IT services and outsourcing (Bengaluru), today the largest part of the economy.
+121	Fishing was long the island's main livelihood.
+122	Audi, Mercedes-Benz, Suzuki and BMW.
+123	Bananas (United Fruit Company).
+124	Saint-Domingue – the world's richest colony (sugar and coffee) thanks to slave labour.
+125	Islands and ancient monuments; tourism makes up about a fifth of the economy.
+126	The Gold Coast – Akan gold attracted the Portuguese and the British.
+127	The world's largest cocoa exporter.
+128	Gold and oil.
+129	Ruhr coal and steel, chemicals and engineering.
+130	Volkswagen, Mercedes-Benz, BMW: cars are Germany's largest export.
+131	Groundnuts.
+132	Services, tourism (the world's most visited country) and aerospace.
+133	Timber, paper and engineering.
+134	Nokia was the world's largest mobile phone maker.
+135	Cocoa from Bioko.
+136	Long-staple cotton for British textile mills.
+137	The pyramids and the Red Sea; the Suez Canal is also a source of income.
+138	Cocoa and, from the 1950s, bananas.
+139	The Czech lands were the industrial heart of Austria-Hungary – textiles, sugar mills, glass, the Škoda Works.
+140	Škoda Auto, Hyundai and Toyota – cars are the largest Czech export.
+141	Copper from Cyprus was exported all over the Mediterranean; the Latin cuprum (copper) comes from the island's name.
+142	Sugar cane – Cuba was the world's largest sugar producer.
+143	The Adriatic coast is among the most visited in Europe.
+144	The world's largest cocoa grower.
+145	Coffee and bananas.
+146	Rubber from the Congo Free State – collection enforced by brutal violence.
+147	Copper, cobalt, diamonds.
+148	"Workshop of the world" – the world's fastest growing industry since the 1980s.
+149	A free port through which trade with China passed.
+150	Textiles, toys and electronics.
+151	One of Asia's largest financial centres.
+152	Saltpetre and then copper – Chile is the world's largest copper miner.
+153	The fur trade (beavers) for Europe.
+154	The Alberta oil sands.
+155	Sugar cane grown with slave labour.
+156	The gold rush in Minas Gerais.
+157	Coffee – Brazil grew most of the world's coffee.
+158	Soybeans, beef, coffee and iron ore.
+159	Diamonds turned one of the poorest countries into a rich one.
+160	Potosí – the largest silver mine in the world.
+161	Tin.
+162	Natural gas.
+163	The first industrial country on the continent – coal, iron and textiles of Wallonia and Flanders.
+164	Garment making – the second largest clothing exporter after China.
+165	The first oil in the Persian Gulf.
+166	Banking.
+167	Around 1900 Baku produced half of the world's oil.
+168	Sheep and wool.
+169	Gold rush.
+170	Iron ore, coal and gas for Asia.
+171	Cattle on the pampas.
+172	Beef and wheat for Europe.
+173	Zimbabwe
+174	Zambia
+175	Yemen
+176	Vietnam
+177	Venezuela
+178	Vatican City
+179	Vanuatu
+180	Uzbekistan
+181	Uruguay
+182	Micronesia
+183	Marshall Islands
+184	United States
+185	United Kingdom
+186	United Arab Emirates
+187	Ukraine
+188	Uganda
+189	Turkmenistan
+190	Turkey
+191	Tunisia
+192	Trinidad and Tobago
+193	Tonga
+194	Togo
+195	East Timor
+196	Thailand
+197	Tanzania
+198	Tajikistan
+199	Taiwan
+200	Syria
+201	Switzerland
+202	Sweden
+203	Eswatini
+204	Suriname
+205	South Sudan
+206	Sudan
+207	Sri Lanka
+208	Spain
+209	South Korea
+210	South Africa
+211	Somalia
+212	Solomon Islands
+213	Slovakia
+214	Slovenia
+215	Singapore
+216	Sierra Leone
+217	Seychelles
+218	Serbia
+219	Senegal
+220	Saudi Arabia
+221	São Tomé and Príncipe
+222	San Marino
+223	Samoa
+224	Saint Vincent and the Grenadines
+225	Saint Lucia
+226	Saint Kitts and Nevis
+227	Rwanda
+228	Russia
+229	Romania
+230	Qatar
+231	Portugal
+232	Poland
+233	Philippines
+234	Peru
+235	Paraguay
+236	Papua New Guinea
+237	Panama
+238	Palau
+239	Pakistan
+240	Oman
+241	Norway
+242	North Korea
+243	Nigeria
+244	Niger
+245	Nicaragua
+246	New Zealand
+247	Netherlands
+248	Nepal
+249	Nauru
+250	Namibia
+251	Mozambique
+252	Morocco
+253	Montenegro
+254	Mongolia
+255	Moldova
+256	Monaco
+257	Mexico
+258	Mauritius
+259	Mauritania
+260	Malta
+261	Mali
+262	Maldives
+263	Malaysia
+264	Malawi
+265	Madagascar
+266	North Macedonia
+267	Luxembourg
+268	Lithuania
+269	Liechtenstein
+270	Libya
+271	Liberia
+272	Lesotho
+273	Lebanon
+274	Latvia
+275	Laos
+276	Kyrgyzstan
+277	Kuwait
+278	Kiribati
+279	Kenya
+280	Kazakhstan
+281	Jordan
+282	Japan
+283	Jamaica
+284	Italy
+285	Israel
+286	Palestine
+287	Ireland
+288	Iraq
+289	Iran
+290	Indonesia
+291	India
+292	Iceland
+293	Hungary
+294	Honduras
+295	Haiti
+296	Guyana
+297	Guinea-Bissau
+298	Guinea
+299	Guatemala
+300	Grenada
+301	Greece
+302	Ghana
+303	Germany
+304	Georgia
+305	Gambia
+306	Gabon
+307	France
+308	Finland
+309	Fiji
+310	Ethiopia
+311	Estonia
+312	Eritrea
+313	Equatorial Guinea
+314	El Salvador
+315	Egypt
+316	Ecuador
+317	Dominican Republic
+318	Dominica
+319	Djibouti
+320	Denmark
+321	Czechia
+322	Cyprus
+323	Cuba
+324	Croatia
+325	Ivory Coast
+326	Costa Rica
+327	DR Congo
+328	Republic of the Congo
+329	Comoros
+330	Colombia
+331	China
+332	Hong Kong
+333	Chile
+334	Chad
+335	Central African Republic
+336	Cape Verde
+337	Canada
+338	Cameroon
+339	Cambodia
+340	Myanmar
+341	Burundi
+342	Burkina Faso
+343	Bulgaria
+344	Brunei
+345	Brazil
+346	Botswana
+347	Bosnia and Herzegovina
+348	Bolivia
+349	Bhutan
+350	Benin
+351	Belize
+352	Belgium
+353	Belarus
+354	Barbados
+355	Bangladesh
+356	Bahrain
+357	Bahamas
+358	Azerbaijan
+359	Austria
+360	Australia
+361	Armenia
+362	Argentina
+363	Antigua and Barbuda
+364	Angola
+365	Andorra
+366	Algeria
+367	Albania
+368	Afghanistan

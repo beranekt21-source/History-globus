@@ -1,0 +1,76 @@
+0	Currency
+1	What people paid with: from silver by weight and shells to coins, paper money and the euro.
+2	Wikipedia: History of money, List of historical currencies
+3	Commodity money (metal by weight, shells, cocoa)
+4	Coins
+5	Paper money
+6	Modern currencies
+7	No money
+8	Silver shekel (by weight)
+9	In Mesopotamia people paid with weighed silver and barley; the shekel was a unit of weight, about 8.3 g.
+10	Deben (copper by weight), grain
+11	Egyptians valued goods in debens of copper but paid mostly by barter and with grain.
+12	Cowrie shells
+13	Under the Shang dynasty cowrie shells served as money; the character for money (貝) still depicts a shell.
+14	Spade and knife money
+15	Bronze money shaped like tools from the Warring States period.
+16	Lydian stater (electrum)
+17	The world's oldest struck coins, made of a gold-silver alloy, Sardis in Lydia.
+18	Punch-marked karshapana coins
+19	Persian daric
+20	Athenian drachma (owls)
+21	Silver tetradrachms with the owl were the 'dollar' of the ancient Mediterranean.
+22	Bronze ban liang
+23	The first Chinese emperor unified the currency: the round coin with a square hole lasted 2,000 years.
+24	Roman denarius
+25	Wu zhu coins
+26	Byzantine solidus (bezant)
+27	A gold coin that kept its value for 700 years.
+28	Islamic dinar and dirham
+29	The Umayyad caliph Abd al-Malik introduced coins with inscriptions only, without images.
+30	Japanese wadōkaichin
+31	Carolingian denier (pfennig, penny)
+32	Charlemagne introduced the system 1 pound = 20 shillings = 240 pence, which Britain used until 1971.
+33	Prague denarius
+34	The first Czech coins were struck by Boleslaus I.
+35	Cowrie shells in West Africa
+36	Cowries imported from the Maldives were currency from Mali to Nigeria.
+37	Jiaozi – the first paper money
+38	In Sichuan under the Song dynasty the state issued the world's first banknotes.
+39	Salt bars (amole)
+40	Florentine florin
+41	A gold coin that became the model for 'guilders' throughout Europe.
+42	Mongol banknotes (chao)
+43	Marco Polo marvelled that in China people paid with paper.
+44	Venetian ducat
+45	Prague groschen
+46	Struck in Kutná Hora from local silver, one of the most widespread coins of Central Europe.
+47	Cocoa beans and cloth
+48	The Aztecs paid with cocoa beans; 100 beans could buy a turkey.
+49	The Inca Empire without money
+50	The empire worked without money: people paid in labour (mit'a) and the state redistributed supplies from storehouses.
+51	Silver ingots (tael)
+52	China paid in silver by weight; much of it was American silver arriving via Manila.
+53	Spanish real de a ocho
+54	The silver 'piece of eight' was the first world currency, accepted from the Americas to China.
+55	Pieces of eight from the mints of Mexico and Potosí
+56	Manillas (copper bracelets)
+57	Joachimsthaler
+58	The 'thaler' struck in Joachimsthal (Jáchymov) gave us the word dollar.
+59	Sher Shah's rupee
+60	Wampum (shell beads)
+61	Stockholms Banco – the first European banknotes
+62	Pound – Bank of England notes
+63	Peter the Great's decimal rouble
+64	US dollar
+65	Japanese yen
+66	Austro-Hungarian krone
+67	Czechoslovak koruna
+68	Chinese yuan
+69	Bretton Woods system (dollar pegged to gold)
+70	After the war the world's currencies were pegged to the dollar and the dollar to gold.
+71	Czech koruna
+72	Euro
+73	Cashless from 1999, coins and banknotes from 2002.
+74	M-Pesa – mobile money
+75	In Kenya paying by mobile phone spread earlier than in Europe.

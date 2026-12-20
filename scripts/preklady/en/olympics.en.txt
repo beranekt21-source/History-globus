@@ -1,0 +1,268 @@
+0	Olympic Games
+1	Host cities of the Summer and Winter Olympic Games with the key moments and the medal table of nations.
+2	IOC medal tables from Wikipedia (each Games' medal table), country codes from Wikidata
+3	Athens
+4	Paris
+5	=
+6	London
+7	=
+8	Berlin
+9	Antwerp
+10	=
+11	=
+12	Tokyo
+13	Helsinki
+14	=
+15	Rome
+16	Mexico City
+17	Munich
+18	Montreal
+19	Moscow
+20	Seoul
+21	=
+22	=
+23	=
+24	Beijing
+25	=
+26	=
+27	St. Moritz
+28	=
+29	=
+30	=
+31	Cortina d'Ampezzo
+32	=
+33	=
+34	=
+35	=
+36	=
+37	=
+38	=
+39	=
+40	=
+41	=
+42	Turin
+43	=
+44	Sochi
+45	Pyeongchang
+46	Milan and Cortina
+47	Afghanistan
+48	Netherlands Antilles
+49	Neutral Athletes
+50	Albania
+51	Algeria
+52	Australasia
+53	=
+54	Armenia
+55	Australia
+56	Austria
+57	Azerbaijan
+58	Bahamas
+59	=
+60	=
+61	Belgium
+62	Bermuda
+63	Belarus
+64	Bohemia
+65	=
+66	Brazil
+67	Bahrain
+68	Bulgaria
+69	=
+70	British West Indies
+71	Canada
+72	Ceylon
+73	=
+74	China
+75	Ivory Coast
+76	Cameroon
+77	Colombia
+78	Cape Verde
+79	Costa Rica
+80	Croatia
+81	Cuba
+82	Cyprus
+83	Czech Republic
+84	Denmark
+85	Djibouti
+86	=
+87	Dominican Republic
+88	Ecuador
+89	=
+90	Refugee Olympic Team
+91	=
+92	Spain
+93	Estonia
+94	Ethiopia
+95	United Team of Germany
+96	Unified Team (former USSR)
+97	Fiji
+98	Finland
+99	France
+100	West Germany (FRG)
+101	=
+102	Great Britain
+103	East Germany (GDR)
+104	Georgia
+105	Germany
+106	=
+107	Greece
+108	=
+109	=
+110	=
+111	=
+112	Hong Kong
+113	Hungary
+114	Indonesia
+115	India
+116	Independent Olympic Athletes
+117	Independent Olympic Participants (Yugoslavia)
+118	Iran
+119	Ireland
+120	Iraq
+121	Iceland
+122	Israel
+123	US Virgin Islands
+124	Italy
+125	Jamaica
+126	Jordan
+127	Japan
+128	Kazakhstan
+129	Kenya
+130	Kyrgyzstan
+131	South Korea
+132	=
+133	Saudi Arabia
+134	Kuwait
+135	Latvia
+136	Saint Lucia
+137	Lebanon
+138	Liechtenstein
+139	Lithuania
+140	Luxembourg
+141	Morocco
+142	Malaysia
+143	Moldova
+144	Mexico
+145	Mongolia
+146	North Macedonia
+147	Montenegro
+148	Mozambique
+149	Mauritius
+150	=
+151	Netherlands
+152	Nigeria
+153	=
+154	Norway
+155	New Zealand
+156	Olympic Athletes from Russia
+157	Pakistan
+158	=
+159	=
+160	=
+161	Philippines
+162	Poland
+163	=
+164	North Korea
+165	=
+166	Qatar
+167	United Arab Republic
+168	Russia (ROC)
+169	Romania
+170	South Africa
+171	Russia
+172	=
+173	Serbia and Montenegro
+174	=
+175	=
+176	Slovenia
+177	=
+178	Serbia
+179	=
+180	=
+181	Switzerland
+182	Suriname
+183	Slovakia
+184	Sweden
+185	Syria
+186	Tanzania
+187	Czechoslovakia
+188	=
+189	Thailand
+190	Tajikistan
+191	=
+192	=
+193	Taiwan
+194	=
+195	Tunisia
+196	Turkey
+197	United Arab Emirates
+198	=
+199	Ukraine
+200	=
+201	Uzbekistan
+202	=
+203	=
+204	Yugoslavia
+205	=
+206	=
+207	Mixed teams
+208	The first modern Olympic Games, revived by Pierre de Coubertin. 241 athletes from 14 nations took part, all of them men; the marathon was won by the Greek shepherd Spyridon Louis.
+209	The Games were part of the World's Fair and dragged on for five months. Women competed for the first time; tennis player Charlotte Cooper became the first female Olympic champion.
+210	The first Games in the Americas, tied to the World's Fair. Because of the long ocean voyage almost only Americans competed. Gold, silver and bronze medals were awarded for the first time.
+211	London took over the Games from Rome after Vesuvius erupted. The marathon was 42.195 km for the first time so that it could start below the windows of Windsor Castle. Bohemia competed under its own name.
+212	Electronic timing and photo finish for the first time. Jim Thorpe won both the pentathlon and the decathlon. The last gold medals made of solid gold were awarded.
+213	The Berlin Games were cancelled because of the First World War.
+214	The first Games after the First World War; the defeated nations were not invited. The Olympic flag with five rings flew for the first time and athletes took the oath. Czechoslovakia competed for the first time.
+215	The last Games run by Coubertin. The first Olympic village and the motto Citius, altius, fortius. Finnish runner Paavo Nurmi won five golds, Bedřich Šupčík the first gold for Czechoslovakia (rope climbing).
+216	A "Winter Sports Week" in the Alps, later recognised as the first Winter Olympics. Norway and Finland were the most successful.
+217	The Olympic flame burned for the first time. Women were allowed to compete in athletics and gymnastics for the first time.
+218	The first separately organised Winter Games. Fifteen-year-old figure skater Sonja Henie won the first of her three golds.
+219	During the Great Depression only half as many athletes came as in 1928. The first victory podium and flag raising, the first Olympic village for men.
+220	During the Great Depression only 17 nations came; most athletes were from the USA and Canada.
+221	The Nazi regime used the Games for propaganda. The first torch relay from Olympia and the first television broadcast. African-American athlete Jesse Owens won four golds.
+222	Alpine skiing for the first time. The Games took place under the eye of the Nazi regime.
+223	The Games were to be held in Tokyo; after the Japanese invasion of China they went to Helsinki, but were cancelled because of the Second World War.
+224	The Games were to be held in Sapporo, then in Garmisch-Partenkirchen; they were cancelled because of the Second World War.
+225	The London Games were cancelled because of the Second World War.
+226	The Cortina d'Ampezzo Games were cancelled because of the war.
+227	The post-war "Austerity Games": teams brought their own food, Germany and Japan were not invited. Emil Zátopek won the 10,000 m, Dutch athlete Fanny Blankers-Koen four golds.
+228	The first Winter Games after the war, in neutral Switzerland. Germany and Japan were not invited; Czechoslovak ice hockey won silver.
+229	The Soviet Union competed for the first time. Emil Zátopek won the 5,000 m, the 10,000 m and his first marathon; his wife Dana Zátopková won the javelin – on the same day.
+230	The Olympic flame burned at the Winter Games for the first time too (lit in Morgedal, the cradle of skiing). Host Norway topped the table.
+231	The first Games in the Southern Hemisphere. Because of horse quarantine the equestrian events were held in Stockholm. Some nations boycotted over the Suez Crisis and the Soviet invasion of Hungary.
+232	The Soviet Union competed for the first time and the Games were televised for the first time. Austrian skier Toni Sailer won all three alpine events.
+233	The first Games broadcast on television across Europe. Ethiopian Abebe Bikila won the marathon barefoot; young Cassius Clay (Muhammad Ali) won boxing gold.
+234	Biathlon and women's speed skating for the first time. The US ice hockey team unexpectedly won the tournament.
+235	The first Games in Asia, broadcast by satellite to America. Věra Čáslavská won three golds. For the Games Japan opened the Shinkansen bullet train.
+236	Luge for the first time. Because of a lack of snow the Austrian army brought it to the courses.
+237	Games at high altitude: Bob Beamon long-jumped 890 cm. Tommie Smith and John Carlos protested on the podium with raised fists. After the invasion of Czechoslovakia Věra Čáslavská won four golds.
+238	Jean-Claude Killy won all three alpine events. Jiří Raška won gold on the normal hill, the first Winter gold for Czechoslovakia.
+239	Palestinian terrorists attacked the Israeli team; 11 athletes were killed. Swimmer Mark Spitz won seven golds.
+240	The first Winter Games in Asia. Ondrej Nepela won figure skating.
+241	Fourteen-year-old Nadia Comăneci scored the first "perfect 10" in gymnastics. Most African nations boycotted the Games; the city paid off its stadium debt for 30 years.
+242	Innsbruck took over the Games from Denver, whose residents rejected them in a referendum.
+243	The first Games in the Eastern Bloc. The USA and dozens of other countries boycotted them over the Soviet invasion of Afghanistan.
+244	The "Miracle on Ice": American college hockey players beat the Soviet team. Speed skater Eric Heiden won five golds.
+245	A retaliatory boycott by the Soviet Union and its allies including Czechoslovakia. The first commercially profitable Games; Carl Lewis won four golds.
+246	Winter Games in socialist Yugoslavia; eight years later the Olympic venues were destroyed in the war.
+247	The end of the great boycotts. Sprinter Ben Johnson lost his gold for doping. The last appearance of the Soviet Union and East Germany.
+248	Made famous by the Jamaican bobsleigh team and British ski jumper Eddie "the Eagle" Edwards. The last Winter Games for the USSR and East Germany.
+249	The first reunified Germany, the former USSR as the Unified Team and the American basketball Dream Team. Czechoslovakia's last appearance.
+250	The last Winter Games in the same year as the Summer Games. The first reunified Germany, the former USSR as the Unified Team.
+251	The Winter Games moved two years off the Summer cycle. The Czech Republic and Slovakia competed separately for the first time.
+252	The centenary Games of the modern Olympics, overshadowed by a bombing in the Olympic park. The Czech Republic's first separate appearance: golds included Jan Železný and Štěpánka Hilgertová.
+253	NHL players took part in ice hockey for the first time; the Czech team with Dominik Hašek and Jaromír Jágr won the "tournament of the century".
+254	Aboriginal athlete Cathy Freeman lit the flame and won the 400 m. The two Koreas marched together at the opening ceremony.
+255	The Games were marked by a bribery scandal over the host selection and a figure skating judging controversy.
+256	The Games returned to Greece; shot putters competed in ancient Olympia. Roman Šebrle won the decathlon with an Olympic record.
+257	Kateřina Neumannová won the 30 km race and ended her career with gold.
+258	China won the most golds for the first time. Michael Phelps won eight golds, Usain Bolt the sprints in world records. Golds for the Czech Republic went to Barbora Špotáková, Kateřina Emmons and David Kostelecký.
+259	Host Canada won the most golds. Martina Sáblíková won the 3,000 and 5,000 m speed skating.
+260	London became the first city to host the Summer Games three times. For the first time every team included women.
+261	The most expensive Olympic Games in history. Russia's state doping programme later came to light.
+262	The first Games in South America and the first appearance of the Refugee Olympic Team. Overshadowed by the Russian state doping scandal.
+263	Ester Ledecká became the first to win in both skiing and snowboarding at one Games. Russians competed as "Olympic Athletes from Russia".
+264	Because of the COVID-19 pandemic the Games were held only in summer 2021 and almost without spectators. Russia competed as ROC because of doping.
+265	Beijing became the first city to host both Summer and Winter Games. Held without foreign spectators because of COVID.
+266	The opening ceremony took place on boats on the Seine. For the first time equal numbers of men and women competed; breaking was a new sport.
+267	Winter Games spread across Milan, Cortina d'Ampezzo and other resorts in northern Italy.

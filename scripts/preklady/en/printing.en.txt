@@ -1,0 +1,43 @@
+0	Printing
+1	The spread of printing: first woodblock printing in East Asia, then Gutenberg's press, which spread across Europe within 30 years.
+2	Wikipedia: Woodblock printing, Movable type, Spread of the printing press, Global spread of the printing press
+3	Woodblock printing
+4	Movable type in Asia
+5	Gutenberg's printing press
+6	Woodblock printing in China
+7	Printing from carved wooden blocks. The oldest dated printed book is the Diamond Sutra of 868.
+8	=
+9	Japan
+10	Empress Shōtoku had a million Buddhist prayers printed.
+11	Diamond Sutra (Dunhuang)
+12	Bi Sheng: clay movable type
+13	The world's first movable type, 400 years before Gutenberg.
+14	Korea: metal type
+15	Jikji – the oldest surviving book printed with metal type
+16	Mainz – Gutenberg
+17	The Gutenberg Bible (c. 1455) started the book revolution in Europe.
+18	Strasbourg and Bamberg
+19	Cologne
+20	Subiaco and Rome
+21	Plzeň – Trojan Chronicle
+22	The first book printed in Bohemia and in the Czech language (c. 1468).
+23	Venice
+24	By 1500 Venice had become Europe's largest printing centre.
+25	Paris
+26	Kraków and Buda
+27	Valencia
+28	Westminster – William Caxton
+29	Prague
+30	=
+31	Lisbon
+32	Cetinje (Cyrillic)
+33	Mexico City – first printing press in the Americas
+34	=
+35	Moscow – Ivan Fyodorov
+36	=
+37	Nagasaki (Jesuit press)
+38	=
+39	Istanbul – first Turkish prints
+40	İbrahim Müteferrika opened the first press for Arabic script in the Ottoman Empire.
+41	=
+42	Cairo (Bulaq)

@@ -1,0 +1,69 @@
+0	Writing
+1	Where and when each writing system appeared and where it spread. Most of the world's alphabets descend from a single ancestor, the Phoenician alphabet.
+2	Wikipedia: History of writing, List of writing systems, Phoenician alphabet
+3	Cuneiform
+4	Hieroglyphs and pictographic scripts
+5	Alphabets (descendants of Phoenician)
+6	Chinese characters
+7	Indian scripts
+8	Scripts and records of the Americas
+9	Other scripts
+10	Uruk – birth of cuneiform
+11	The world's oldest writing grew out of accounting marks on clay tablets. The last cuneiform text dates from AD 75.
+12	Akkad and Mesopotamia
+13	Hittites (Hattusa)
+14	Persia (Old Persian cuneiform)
+15	Egyptian hieroglyphs
+16	The last known hieroglyphic inscription comes from the temple on Philae (394). Champollion deciphered them in 1822 thanks to the Rosetta Stone.
+17	Indus script (still undeciphered)
+18	Linear A (Crete)
+19	The Minoan script, still undeciphered.
+20	Linear B (Mycenae)
+21	The oldest written Greek, deciphered in 1952.
+22	Phoenician alphabet (Byblos)
+23	Phoenician merchants spread an alphabet of 22 consonants around the Mediterranean – the ancestor of the Greek, Latin, Arabic and Hebrew alphabets.
+24	Aramaic alphabet
+25	The official script of the Persian Empire; the Hebrew and Arabic scripts grew out of it.
+26	Greek alphabet
+27	The Greeks were the first to add letters for vowels.
+28	Etruscan alphabet
+29	Latin alphabet (Rome)
+30	Latin alphabet in the Roman provinces
+31	Hebrew square script
+32	Arabic script
+33	Arabic script with Islam
+34	With Islam the Arabic script spread from Spain to India; it was also used for Persian, Ottoman Turkish and Urdu.
+35	Runes
+36	Ogham (Ireland)
+37	Glagolitic (Great Moravia)
+38	Constantine (Cyril) created the first script for the Slavs; in Moravia it was used until the end of the 11th century.
+39	Cyrillic (Preslav)
+40	Disciples of Cyril and Methodius created Cyrillic in Bulgaria, today the script of Russian, Ukrainian, Serbian and other languages.
+41	Cyrillic in Rus'
+42	Armenian alphabet
+43	Georgian script
+44	Latin alphabet in the Americas
+45	Turkey switches to the Latin alphabet
+46	Oracle bones (Anyang)
+47	The oldest Chinese characters, carved into turtle shells and bones. Chinese script has been in continuous use for over 3,000 years.
+48	Chinese characters throughout China
+49	The First Emperor standardised the form of the characters.
+50	Vietnam (chữ Hán)
+51	Korea (hanja)
+52	Japan (kanji)
+53	Brahmi (Edicts of Ashoka)
+54	The ancestor of almost all the scripts of India and Southeast Asia.
+55	Scripts of Southeast Asia
+56	Tibetan script
+57	Devanagari
+58	Zapotec script
+59	Maya script
+60	The only fully developed writing system of pre-Columbian America; most books were burned by Spanish missionaries.
+61	Quipu – Inca knot records
+62	The Incas recorded numbers (and perhaps text) with knots on cords.
+63	Cherokee syllabary
+64	It was created by Sequoyah, who could not read or write before.
+65	Ethiopic script (Ge'ez)
+66	Mongolian script
+67	Hangul (Korea)
+68	King Sejong had a simple phonetic alphabet created so that anyone could learn to read.

@@ -1,0 +1,254 @@
+0	Počet obyvatel
+1	Barva státu ukazuje hustotu zalidnění (obyvatel na km²), kroužky jsou největší města. Počty obyvatel států jsou odhady, před rokem 1800 jen hrubé.
+2	Wikipedie: Estimates of historical world population, List of largest cities throughout history; McEvedy & Jones: Atlas of World Population History; Chandler: Four Thousand Years of Urban Growth; OSN: World Population Prospects 2024; státy: Gapminder Population (1800–2100) rozpočítané podle plochy na historické hranice
+3	Čína
+4	Po většinu dějin nejlidnatější země světa. Počet obyvatel prudce kolísal – války, mory a pády dynastií ho opakovaně snížily o třetinu i víc (např. mongolské výboje, konec dynastie Ming).
+5	Indický subkontinent
+6	Dnešní Indie, Pákistán, Bangladéš, Nepál a Srí Lanka. Indie v roce 2023 předstihla Čínu jako nejlidnatější zemi světa.
+7	Japonsko
+8	Za šógunátu Tokugawa (1603–1868) se počet obyvatel ustálil kolem 30 milionů. Dnes Japonsko patří k nejrychleji stárnoucím a ubývajícím zemím.
+9	Korea
+10	Pevninská jihovýchodní Asie
+11	Vietnam, Thajsko, Myanmar, Kambodža a Laos.
+12	Ostrovní jihovýchodní Asie
+13	Indonésie, Filipíny a Malajsie. Indonésie je se 280 miliony čtvrtou nejlidnatější zemí světa.
+14	Střední Asie a Afghánistán
+15	Írán
+16	Mongolské vpády ve 13. století zničily zavlažovací systémy a počet obyvatel na staletí snížily.
+17	Mezopotámie a Levanta
+18	Irák, Sýrie, Libanon, Izrael, Palestina a Jordánsko – kolébka měst a zemědělství.
+19	Arabský poloostrov
+20	Anatolie (Turecko)
+21	Kavkaz
+22	Gruzie, Arménie a Ázerbájdžán.
+23	Egypt
+24	Údolí Nilu uživilo jednu z nejhustěji osídlených oblastí starověku. Dnes má Egypt přes 110 milionů obyvatel – téměř všichni žijí na 5 % území podél Nilu.
+25	Maghreb a Libye
+26	Súdán a Čad
+27	Západní Afrika
+28	Nigérie je s více než 220 miliony obyvatel nejlidnatější zemí Afriky. Obchod s otroky (16.–19. století) zdejší populační růst na staletí zbrzdil.
+29	Etiopie a Africký roh
+30	Střední Afrika
+31	Kongo, Kamerun, Angola a sousední země.
+32	Východní Afrika
+33	Keňa, Tanzanie, Uganda, Rwanda a Burundi.
+34	Jižní Afrika a Madagaskar
+35	Itálie
+36	V římské době asi 7–8 milionů obyvatel, po pádu říše a morových ranách sotva polovina.
+37	Francie
+38	Kolem roku 1700 nejlidnatější země Evropy – jeden z důvodů francouzské převahy za Ludvíka XIV.
+39	Pyrenejský poloostrov
+40	Britské ostrovy
+41	Průmyslová revoluce: mezi lety 1750 a 1900 se počet obyvatel Británie zpětinásobil. Irsko naopak po hladomoru (1845–1849) ztratilo čtvrtinu lidí.
+42	Německo, Rakousko, Švýcarsko a Benelux
+43	Třicetiletá válka (1618–1648) připravila německé země o třetinu obyvatel.
+44	České země
+45	Kolem roku 1400 asi 2,5–3 miliony obyvatel. Husitské války a zejména třicetiletá válka počet obyvatel výrazně snížily (z asi 4 milionů v roce 1618 na zhruba 2,5 milionu). Po roce 1945 zemi opustilo téměř 3 miliony vysídlených Němců.
+46	Polsko
+47	Uhersko (Maďarsko a Slovensko)
+48	Balkán a Řecko
+49	Řecko a Balkán dnes patří k nejrychleji vylidňujícím se oblastem Evropy – vysoké vystěhovalectví a málo dětí.
+50	Skandinávie a Finsko
+51	Evropské Rusko, Ukrajina, Bělorusko a Pobaltí
+52	V 19. století rostla populace Ruska nejrychleji v Evropě. Hladomory, války a represe 20. století si vyžádaly desítky milionů obětí.
+53	Sibiř a ruský Dálný východ
+54	Severní Amerika (USA a Kanada)
+55	Po příchodu Evropanů původní obyvatelstvo zdecimovaly nemoci a války. Přistěhovalectví pak udělalo z USA třetí nejlidnatější zemi světa.
+56	Mexiko, Střední Amerika a Karibik
+57	Po španělském dobytí klesl počet obyvatel Mexika vlivem neštovic a dalších nemocí za necelé století asi o 80–90 %.
+58	Andy
+59	Incká říše měla kolem roku 1500 asi 10 milionů obyvatel; epidemie po příchodu Španělů ji zdecimovaly.
+60	Brazílie a východ Jižní Ameriky
+61	Austrálie a Oceánie
+62	Uruk
+63	Jedno z prvních skutečných měst světa; kolem roku 2800 př. n. l. snad 80 tisíc obyvatel. Opuštěno ve 3.–4. století.
+64	Memfis
+65	Ur
+66	Babylón
+67	Za Nebukadnesara II. (asi 600 př. n. l.) pravděpodobně největší město světa.
+68	Ninive
+69	Athény
+70	Alexandrie
+71	Za Ptolemaiovců a v římské době druhé největší město Středomoří, sídlo slavné knihovny.
+72	Kartágo
+73	Pátaliputra
+74	Hlavní město Maurjovské říše, ve 3. století př. n. l. snad největší město světa. Dnes Patna.
+75	Řím
+76	Za císařství první město s milionem obyvatel. Po pádu Západořímské říše se scvrklo na pár desítek tisíc lidí žijících mezi ruinami.
+77	Čchang-an (Si-an)
+78	Hlavní město dynastie Tchang, kolem roku 750 největší město světa s asi milionem obyvatel.
+79	Luo-jang
+80	Teotihuacán
+81	Největší město předkolumbovské Ameriky, kolem roku 500 asi 125 tisíc obyvatel.
+82	Konstantinopol (Istanbul)
+83	Za Justiniána i za Sulejmana Nádherného jedno z největších měst světa. Po dobytí roku 1453 ho Osmané znovu zalidnili.
+84	Bagdád
+85	Hlavní město Abbásovců, kolem roku 900 největší město světa. Roku 1258 ho vyplenili Mongolové.
+86	Córdoba
+87	Hlavní město Córdobského chalífátu, kolem roku 1000 největší město Evropy.
+88	Kaifeng
+89	Chang-čou (Hangzhou)
+90	Hlavní město dynastie Jižní Sung. Marco Polo ho popsal jako „nejvznešenější město světa“.
+91	Angkor
+92	Rozlehlé hlavní město Khmerské říše se zavlažovacím systémem; možná největší předindustriální městská aglomerace.
+93	Káhira
+94	Vidžajanagar
+95	Hlavní město jihoindické říše; po porážce roku 1565 bylo zničeno a opuštěno.
+96	Tenočtitlán (Mexiko)
+97	Aztécké hlavní město na jezeře Texcoco; po dobytí Cortésem na jeho troskách vyrostlo Mexiko.
+98	Peking
+99	V letech 1500–1800 většinou největší město světa.
+100	Edo (Tokio)
+101	Tokio je dnes s asi 37 miliony obyvatel v aglomeraci největším městem světa.
+102	Paříž
+103	Kolem roku 1300 největší město latinské Evropy.
+104	Londýn
+105	V 19. století největší město světa a centrum Britského impéria.
+106	Praha
+107	Za Karla IV. jedno z největších měst střední Evropy. Kolem roku 1600 sídlo císaře Rudolfa II.
+108	Moskva
+109	Vídeň
+110	New York
+111	Šanghaj
+112	Bombaj (Mumbai)
+113	Dillí
+114	Dnes druhá největší aglomerace světa.
+115	Lagos
+116	Kinshasa
+117	Dháka
+118	São Paulo
+119	Mohendžodáro
+120	Jedno z největších měst harappské civilizace v údolí Indu, s promyšlenou sítí ulic a kanalizací.
+121	Harappa
+122	Théby (Luxor)
+123	Hlavní město Nové říše, kolem roku 1500 př. n. l. možná největší město světa.
+124	Mari
+125	Chattušaš
+126	Hlavní město Chetitské říše.
+127	Mykény
+128	Jeruzalém
+129	Tyros
+130	Persepolis
+131	Susy
+132	Sparta
+133	Syrakusy
+134	Antiochie
+135	Jedno z největších měst římského Východu; roku 540 ji vyplenili Peršané.
+136	Seleukeia na Tigridu
+137	Ktésifón
+138	Hlavní město Parthů a Sásánovců; kolem roku 600 jedno z největších měst světa.
+139	Anurádhapura
+140	Meroe
+141	Aksúm
+142	Kanauj
+143	Tikal
+144	Jedno z největších mayských měst.
+145	Cahokia
+146	Největší sídlo indiánů severně od Mexika, s hliněnými pyramidami.
+147	Cuzco
+148	Hlavní město Incké říše.
+149	Chan Chan
+150	Hlavní město říše Čimú, největší město z nepálených cihel na světě.
+151	Benátky
+152	Florencie
+153	Milán
+154	Neapol
+155	Sevilla
+156	Madrid
+157	Lisabon
+158	Brugy
+159	Antverpy
+160	Amsterdam
+161	V 17. století centrum světového obchodu.
+162	Kolín nad Rýnem
+163	Norimberk
+164	Berlín
+165	Krakov
+166	Budapešť
+167	Kyjev
+168	Hlavní město Kyjevské Rusi; roku 1240 ho zpustošili Mongolové.
+169	Novgorod
+170	Petrohrad
+171	Založen roku 1703 Petrem Velikým jako nové hlavní město Ruska.
+172	Damašek
+173	Jedno z nejdéle nepřetržitě obývaných měst světa; hlavní město Umajjovců.
+174	Isfahán
+175	Hlavní město Safíovců; Peršané říkali „Isfahán je půl světa“.
+176	Samarkand
+177	Timurovo hlavní město na Hedvábné stezce.
+178	Buchara
+179	Herát
+180	Mekka
+181	Káhira – Fustát
+182	Předchůdce Káhiry; roku 1168 byl záměrně vypálen.
+183	Fès
+184	Marrákeš
+185	Timbuktu
+186	Středisko obchodu se zlatem a solí a islámské vzdělanosti v říši Mali a Songhaj.
+187	Gao
+188	Velké Zimbabwe
+189	Kamenné město, centrum obchodu se zlatem; dalo jméno dnešnímu Zimbabwe.
+190	Kilwa
+191	Ifé a Benin
+192	Nara
+193	Kjóto
+194	Sídlo japonského císaře v letech 794–1868.
+195	Ósaka
+196	Soul
+197	Nanking
+198	Za prvních císařů dynastie Ming (1368–1421) hlavní město a snad největší město světa.
+199	Kanton (Kuang-čou)
+200	Su-čou
+201	Pagan
+202	Ajutthaja
+203	Hlavní město Siamu; roku 1767 ho zničila barmská vojska.
+204	Bangkok
+205	Malakka
+206	Ágra
+207	Hlavní město Mughalů za Akbara; Tádž Mahal.
+208	Kalkata (Kolkata)
+209	Hlavní město Britské Indie do roku 1911.
+210	Potosí
+211	Stříbrné doly z Potosí financovaly španělské impérium; kolem roku 1600 jedno z největších měst Ameriky.
+212	Salvador da Bahia
+213	Rio de Janeiro
+214	Buenos Aires
+215	Lima
+216	Bogotá
+217	Havana
+218	Filadelfie
+219	Chicago
+220	Nejrychleji rostoucí město 19. století.
+221	Los Angeles
+222	Toronto
+223	Manchester
+224	První průmyslové město světa.
+225	Glasgow
+226	Hamburk
+227	Kodaň
+228	Stockholm
+229	Varšava
+230	Za druhé světové války téměř úplně zničena; roku 1945 v ní žila jen malá část předválečných obyvatel.
+231	Brno
+232	Ostrava
+233	Ankara
+234	Teherán
+235	Rijád
+236	Dubaj
+237	Karáčí
+238	Jakarta (Batávie)
+239	Manila
+240	Singapur
+241	Hongkong
+242	Ho Či Minovo Město (Saigon)
+243	Čchung-čching
+244	Šen-čen
+245	Z rybářské vesnice se po roce 1980 stalo jedno z největších měst světa.
+246	Sydney
+247	Johannesburg
+248	Vyrostl po objevu zlata roku 1886.
+249	Nairobi
+250	Addis Abeba
+251	Luanda
+252	Chartúm
+253	Abidžan

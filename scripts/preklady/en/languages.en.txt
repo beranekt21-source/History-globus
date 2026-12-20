@@ -1,0 +1,468 @@
+0	Languages
+1	Where the major languages and language families are spoken and how they spread. Colour shows the language family; areas grow as languages expand and disappear where a language died out or was displaced.
+2	Wikipedia: List of languages by number of native speakers, Language family, Indo-European migrations, Bantu expansion, Austronesian peoples, Spread of the Arabic language, History of the English language; Ethnologue
+3	Germanic (English, German…)
+4	Latin and Romance languages
+5	Slavic
+6	Indo-Iranian (Hindi, Persian…)
+7	Other Indo-European (Greek, Celtic…)
+8	Afro-Asiatic (Arabic, Hebrew…)
+9	Sino-Tibetan (Chinese…)
+10	Turkic, Mongolic and Tungusic
+11	Uralic (Hungarian, Finnish…)
+12	Dravidian
+13	Austronesian, Austroasiatic and other Southeast Asian languages
+14	Niger-Congo (Bantu…)
+15	Other and isolated languages
+16	Sumerian
+17	The world's oldest written language (cuneiform). An isolate with no known relatives; it died out as a spoken language around 1800 BC but was used in temples for another 1,700 years.
+18	Egyptian
+19	The language of the pharaohs, written in hieroglyphs. Its last form is Coptic, which Arabic displaced in everyday speech.
+20	Akkadian
+21	The Semitic language of Babylon and Assyria, long the diplomatic language of the whole Near East.
+22	Hittite
+23	The oldest attested Indo-European language, spoken in Anatolia.
+24	Greek
+25	Mycenaean Greek was written in Linear B. Greek has been spoken continuously for over 3,400 years, today by about 13 million people.
+26	Greek in the East (Hellenism)
+27	After the conquests of Alexander the Great, Greek (Koine) became the language of scholars and trade from Egypt to India; in Byzantium it lasted until 1453.
+28	Aramaic
+29	The lingua franca of the Assyrian and Persian empires and the language of Jesus. Arabic displaced it; small communities still speak Neo-Aramaic.
+30	Hebrew
+31	The language of the Bible. As a spoken language it gave way to Aramaic but was revived in the 19th–20th centuries and is the official language of Israel (about 9 million speakers).
+32	Phoenician and Punic
+33	The language of Mediterranean traders; its alphabet is the ancestor of both the Greek and Latin alphabets. In Carthage it survived as Punic.
+34	Celtic languages
+35	Gaulish, Celtiberian and other Celtic languages covered much of Europe, including Bohemia (the Boii). The Romans and Germanic peoples pushed them to the margins.
+36	Celtic languages today
+37	Irish, Welsh, Scottish Gaelic and Breton – remnants of a once vast Celtic Europe.
+38	Etruscan
+39	The isolated language of the Etruscans, who influenced early Rome. We can read it but understand it only partly.
+40	Sanskrit and Vedic languages
+41	The language of the Vedas and classical Indian literature. From it and related dialects came Hindi, Bengali and other modern languages of India.
+42	Old Persian and Persian languages
+43	The language of the Achaemenids; through the Middle Persian of the Sasanians the line leads to today's Persian (Farsi, Dari, Tajik) – about 80 million native speakers.
+44	Iranian languages of the steppe (Scythians)
+45	The Scythians, Sarmatians and Alans spoke Iranian languages from the Danube to the Altai. Today's Ossetian is their descendant.
+46	Old Chinese
+47	The oldest Chinese texts are oracle-bone inscriptions from the Shang period. Chinese script has been used continuously for over 3,000 years.
+48	Tamil and Dravidian languages
+49	The Dravidian languages (Tamil, Telugu, Kannada, Malayalam) predate the arrival of Indo-European languages in India. About 250 million people speak them.
+50	Brahui
+51	A Dravidian language isolated far to the north-west in Pakistan – a remnant of the earlier spread of Dravidian languages.
+52	Mayan languages
+53	The Maya developed the only fully developed writing system of pre-Columbian America. About 6 million people in Guatemala and Mexico speak Mayan languages today.
+54	Quechua
+55	The language of the Incas, who spread it throughout the Andes. Today about 8–10 million speakers in Peru, Bolivia and Ecuador – the most widespread indigenous language of the Americas.
+56	Nahuatl
+57	The language of the Aztecs, the lingua franca of Mesoamerica. Words like chocolate, tomato and avocado come from Nahuatl. Today about 1.7 million speakers.
+58	Guaraní
+59	One of the few indigenous languages of the Americas spoken by most of a country's population – in Paraguay it is an official language alongside Spanish.
+60	Native North American languages
+61	Hundreds of languages of many families (Algonquian, Iroquoian, Siouan, Na-Dene…). After colonisation most gave way to English; about 170,000 people speak Navajo.
+62	Eskimo–Aleut languages
+63	Inuit and related languages spread across all of Arctic America as far as Greenland around 1000–1300.
+64	Basque
+65	The only pre-Indo-European language of Western Europe to survive. It has no known relatives; about 750,000 speakers.
+66	Japanese
+67	The Japonic family; its script was borrowed from China. About 125 million speakers.
+68	Korean
+69	An isolate with its own Hangul script (1443). About 80 million speakers.
+70	Georgian and Caucasian languages
+71	The Caucasus is the most linguistically diverse region of Europe – three separate language families. Georgian has had its own script since the 5th century.
+72	Armenian
+73	An independent branch of the Indo-European languages with its own alphabet from 405.
+74	Australian Aboriginal languages
+75	About 250 languages before Europeans arrived. Today only about 20 of them are still actively passed on to children.
+76	Papuan languages
+77	New Guinea is the most linguistically diverse place on the planet – over 800 languages on one island and many unrelated families.
+78	Khoisan languages
+79	The click languages of southern Africa; once spread much further north, before the Bantu expansion displaced them.
+80	Latin in Latium
+81	Originally the speech of a small tribe around Rome.
+82	Latin in Italy
+83	With Roman expansion Latin displaced the Oscan, Umbrian and Etruscan languages.
+84	Latin in the Western Empire
+85	Soldiers, colonists and officials spread Latin through Gaul, Hispania and Dacia. The Romance languages grew out of spoken Latin.
+86	Italian
+87	The standard language is based on Dante's Florentine. About 65 million native speakers.
+88	French
+89	The Oaths of Strasbourg (842) are the oldest French text. From the 17th to the 20th century the language of European diplomacy; today about 320 million speakers.
+90	Spanish
+91	It arose in Castile and spread south with the Reconquista.
+92	Portuguese
+93	About 260 million speakers, most of them in Brazil.
+94	Romanian
+95	The eastern outpost of the Romance languages in a Slavic environment.
+96	Spanish in the Americas
+97	After the conquest of Mexico and Peru, Spanish became the main language of Latin America. Today about 490 million native speakers – the second most widespread mother tongue in the world.
+98	Portuguese in Brazil
+99	With about 215 million people Brazil is today the largest Portuguese-speaking country.
+100	French in Canada
+101	Quebec, founded in 1608, kept French even after the British conquest.
+102	French in Africa
+103	The colonial language of West and Central Africa; most of the world's French speakers now live here.
+104	Creole languages of the Caribbean
+105	Haitian Creole (about 12 million speakers) arose from French and the West African languages of enslaved people.
+106	Proto-Germanic
+107	Southern Scandinavia and northern Germany – the cradle of the Germanic languages.
+108	Germanic peoples in Central Europe
+109	Germanic tribes spread to the Rhine and the Danube; Gothic is the oldest well-attested Germanic language (Wulfila's Bible, 4th century).
+110	German
+111	About 95 million native speakers in Germany, Austria and Switzerland; the largest mother tongue in the European Union.
+112	German in the East (Ostsiedlung)
+113	German colonisation brought German to the towns and borderlands of Bohemia, Silesia, Prussia and the Baltic. After 1945 most German speakers were expelled from there.
+114	North Germanic languages
+115	Swedish, Danish, Norwegian, Icelandic and Faroese. The Vikings also carried them to Iceland, Greenland and the British Isles.
+116	Dutch
+117	About 25 million speakers; its descendant is Afrikaans in South Africa.
+118	English in England
+119	The Angles, Saxons and Jutes brought Germanic dialects to Britain. After 1066 English absorbed thousands of French words.
+120	English in the British Isles
+121	English displaced much of the Celtic languages in Scotland, Wales and Ireland.
+122	English in North America
+123	From the founding of Jamestown (1607) English spread west with the settlers. The USA today has over 240 million native speakers.
+124	English in Australia and New Zealand
+125	English in India and Africa
+126	The language of the British Empire; today an official language in dozens of countries. About 1.5 billion speakers in total including second-language speakers – the most widely spoken language in the world.
+127	English as a world language
+128	After the Second World War English became the main language of science, aviation, business and the internet.
+129	Yiddish
+130	The Germanic language of Ashkenazi Jews, written in Hebrew script. About 11 million speakers before the Holocaust, today roughly 600,000.
+131	Afrikaans
+132	It arose from the Dutch of Boer settlers in the Cape; about 7 million native speakers.
+133	Proto-Slavic
+134	The original homeland of the Slavs probably lay between the Vistula and the Dnieper.
+135	Slavs in Central and Southern Europe
+136	In the 6th–7th centuries the Slavs spread into Bohemia, Pannonia and the Balkans. The Old Church Slavonic of Cyril and Methodius (863) was the first literary Slavic language.
+137	Czech and Slovak
+138	About 10.5 million native speakers of Czech and 5 million of Slovak. The National Revival of the 19th century restored Czech as a literary language.
+139	Polish
+140	About 40 million speakers – the most widespread Slavic language after Russian.
+141	South Slavic languages
+142	Slovene, Croatian, Serbian, Bosnian, Montenegrin, Macedonian and Bulgarian.
+143	East Slavic languages (Rus')
+144	The Old East Slavic of Kievan Rus' gave rise to Russian, Ukrainian and Belarusian.
+145	Russian beyond the Urals
+146	Cossacks and settlers pushed through Siberia to the Pacific (Okhotsk 1647). Russian became the language of northern Asia.
+147	Russian in Central Asia and the Caucasus
+148	In the Russian Empire and the Soviet Union Russian was the common language; today about 255 million speakers in total.
+149	Hindustani (Hindi and Urdu)
+150	It arose around Delhi; Hindi is written in Devanagari, Urdu in Arabic script. Together about 600 million speakers – the third most widely spoken language in the world.
+151	Bengali
+152	About 270 million speakers in Bangladesh and West Bengal. International Mother Language Day (21 February) commemorates the struggle for Bengali in 1952.
+153	Punjabi, Marathi, Gujarati…
+154	Dozens of other Indo-Aryan languages with tens of millions of speakers.
+155	Romani
+156	The Indo-Aryan language of the Roma, who left India around the 10th century and reached Europe in the 14th–15th centuries.
+157	Pashto and Kurdish
+158	Other Iranian languages – about 50 million people speak Pashto in Afghanistan and Pakistan, about 30 million speak Kurdish.
+159	Arabic in the Arabian Peninsula
+160	The language of the Quran. Before Islam it was spoken mainly in Arabia.
+161	Arabic in the Middle East
+162	The Arab conquests of the 7th century brought Arabic to Syria, Iraq and Egypt, where it displaced Aramaic and Coptic.
+163	Arabic in North Africa
+164	The Arabisation of the Maghreb took centuries; today Arabic, with about 380 million native speakers, is the most widespread Afro-Asiatic language.
+165	Berber languages
+166	The original languages of North Africa (Tamazight, Tuareg); today about 30 million speakers, mainly in Morocco and Algeria.
+167	Amharic and Ethiopian languages
+168	The Semitic languages of Ethiopia with their own Ge'ez script. About 60 million people speak Amharic.
+169	Hausa
+170	A Chadic language and the lingua franca of West Africa – over 80 million speakers including second-language speakers.
+171	Somali and Cushitic languages
+172	Chinese in southern China
+173	Under the Qin and Han dynasties Chinese spread south of the Yangtze. Distinct languages such as Cantonese, Wu and Min arose.
+174	Mandarin Chinese
+175	The northern dialect around Beijing is the basis of standard Chinese (Putonghua). About 940 million native speakers – the most widespread mother tongue in the world.
+176	Chinese in Manchuria and the west
+177	In the 18th–20th centuries Chinese spread with settlement into Manchuria, Inner Mongolia and Xinjiang.
+178	Tibetan
+179	The Tibetan Empire of the 7th–9th centuries; its own script derived from an Indian one. About 6 million speakers.
+180	Burmese
+181	About 33 million native speakers in Myanmar.
+182	Early Turkic languages
+183	The Orkhon inscriptions (8th century) in Mongolia are the oldest Turkic texts.
+184	Turkic languages of Central Asia
+185	Turkic tribes moved west and Turkified Iranian Central Asia – Uzbek, Kazakh, Turkmen, Kyrgyz.
+186	Turkish in Anatolia
+187	After the Battle of Manzikert (1071) the Seljuks came to Anatolia; Turkish gradually displaced Greek. About 80 million speakers.
+188	Turkic languages of the Volga and Siberia
+189	Tatar, Bashkir, Chuvash, Yakut.
+190	Mongolian
+191	The language of Genghis Khan's empire. About 6 million speakers in Mongolia and China.
+192	Azerbaijani
+193	Uralic languages of the north
+194	The homeland of the Uralic languages lies in the Urals; today they are spoken by small northern peoples (Komi, Nenets, Khanty).
+195	Finnish and Estonian
+196	Hungarian
+197	The Magyars arrived in the Pannonian Basin in 896. About 13 million speakers – an island of Uralic speech in the middle of Europe.
+198	Sámi languages
+199	Austronesian languages in Taiwan
+200	The largest language expansion before the colonial era began here.
+201	Philippines and Indonesia
+202	Tagalog, Javanese, Malay… Indonesian (standardised Malay) has about 200 million speakers including second-language speakers.
+203	Malagasy in Madagascar
+204	Austronesian seafarers from Borneo sailed across the Indian Ocean – the language of Madagascar is related to the languages of Indonesia.
+205	Polynesian languages
+206	Polynesians settled the Pacific: Hawaii (about 1000), Easter Island and New Zealand (about 1280). Māori, Hawaiian, Samoan, Tongan.
+207	Vietnamese and Khmer
+208	Austroasiatic languages of Southeast Asia; about 85 million people speak Vietnamese.
+209	Thai and Lao
+210	Tai–Kadai languages that spread south from southern China; about 60 million people speak Thai.
+211	Bantu homeland
+212	The Bantu languages originate from the border of Nigeria and Cameroon.
+213	Bantu expansion into Central Africa
+214	Farmers and smiths carried the Bantu languages through the rainforests.
+215	Bantu in East and Southern Africa
+216	By around 300 the Bantu languages reached southern Africa. Today there are over 500 of them – Zulu, Xhosa, Shona, Kikuyu…
+217	Swahili
+218	The Bantu language of East African coastal traders, with many Arabic words; today the lingua franca of East Africa with about 100 million speakers.
+219	Yoruba, Igbo and West African languages
+220	About 45 million people speak Yoruba and about 30 million Igbo. West Africa is one of the most linguistically diverse regions in the world.
+221	Mande and Fula
+222	The languages of Mali; Fula spread across the whole Sahel with Fulani herders.
+223	Nilo-Saharan languages
+224	Luo, Kanuri, Dinka, Maasai – languages of the Sahel and the upper Nile.
+225	Sorbian
+226	The smallest Slavic language – Upper and Lower Sorbian in Saxony and Brandenburg. Today about 20–30 thousand speakers; Lower Sorbian is seriously endangered.
+227	Polabian
+228	The language of the Polabian Slavs on the Elbe. The last speakers died around 1750; only a short dictionary survives.
+229	Kashubian
+230	A West Slavic language on the coast near Gdańsk, about 100,000 active speakers.
+231	Rusyn
+232	An East Slavic language of Carpathian Ruthenia and eastern Slovakia; recognised in Slovakia as a literary language in 1995.
+233	Ukrainian
+234	About 35 million native speakers; standard Ukrainian took shape in the 19th century.
+235	Belarusian
+236	The official language of the Grand Duchy of Lithuania; today Russian strongly displaces it in everyday life.
+237	Catalan
+238	About 10 million speakers in Catalonia, Valencia, the Balearic Islands and Andorra.
+239	Galician
+240	A close relative of Portuguese in north-western Spain; about 2.4 million speakers.
+241	Occitan
+242	The language of the troubadours of southern France (langue d'oc). French displaced it; today only a few hundred thousand people speak it fluently.
+243	Romansh
+244	The fourth national language of Switzerland, about 60,000 speakers in Graubünden.
+245	Sardinian
+246	The Romance language closest to Latin; about a million speakers, but young people are switching to Italian.
+247	Dalmatian
+248	A Romance language of the Adriatic coast. Its last speaker, Tuone Udaina, died in 1898 on the island of Krk.
+249	Aromanian
+250	A Romance language of shepherds in the Balkans (Greece, Albania, North Macedonia), about 250,000 speakers.
+251	Ladino (Judaeo-Spanish)
+252	The language of the Sephardic Jews expelled from Spain in 1492, who settled mainly in the Ottoman Empire. Today seriously endangered.
+253	Papiamento
+254	The creole language of Aruba, Bonaire and Curaçao, from Spanish, Portuguese and Dutch.
+255	Frisian
+256	The closest relative of English; about 450,000 speakers in Dutch Friesland and northern Germany.
+257	Luxembourgish
+258	A Moselle Franconian dialect, the national language of Luxembourg since 1984.
+259	Icelandic
+260	Icelandic has changed so little since the Viking age that Icelanders read the medieval sagas without translation. About 350,000 speakers.
+261	Faroese
+262	About 70,000 speakers in the Faroe Islands.
+263	Crimean Gothic
+264	The last remnants of Gothic were recorded by a Flemish diplomat in Crimea in the 16th century.
+265	Irish
+266	The oldest vernacular literature in Western Europe. It declined sharply after the Famine (1845–1849); today about 70,000 daily speakers.
+267	Welsh
+268	The most vital Celtic language – about 900,000 speakers, compulsory in schools in Wales.
+269	Scottish Gaelic
+270	About 60,000 speakers in the Hebrides and the Highlands.
+271	Breton
+272	Brought by British Celts fleeing the Anglo-Saxons; about 200,000 speakers in French Brittany.
+273	Cornish
+274	The Celtic language of Cornwall; it died out in the 18th century, was revived in the 20th and today has a few hundred fluent speakers.
+275	Manx
+276	The Celtic language of the Isle of Man. The last native speaker, Ned Maddrell, died in 1974; the language is now being revived.
+277	Albanian
+278	An independent branch of the Indo-European languages; about 7.5 million speakers. The oldest continuous text dates from 1555.
+279	Lithuanian
+280	One of the most archaic living Indo-European languages, in many ways close to Sanskrit. About 3 million speakers.
+281	Latvian
+282	About 1.5 million speakers; together with Lithuanian it forms the Baltic branch.
+283	Old Prussian
+284	The Baltic language of the Prussians, who were subjugated by the Teutonic Order. It died out around 1700.
+285	Tocharian
+286	The easternmost Indo-European language – spoken in the oases of today's Xinjiang. Attested in Buddhist manuscripts.
+287	Maltese
+288	The only Semitic language written in Latin script and an official language of the European Union; it derives from Sicilian Arabic.
+289	Karelian and Veps
+290	Finnic languages of Russian Karelia, now endangered.
+291	Livonian
+292	A Finno-Ugric language on the Latvian coast. Its last native speaker, Grizelda Kristiņa, died in 2013.
+293	Mari, Mordvin and Udmurt
+294	Finno-Ugric languages of the Volga region, each spoken by hundreds of thousands of people.
+295	Khanty and Mansi
+296	Ob-Ugric languages of western Siberia – the closest relatives of Hungarian.
+297	Nenets and Samoyedic languages
+298	Languages of reindeer herders of the Arctic tundra.
+299	Gagauz
+300	The Turkic language of the Orthodox Gagauz in Moldova.
+301	Crimean Tatar
+302	The Crimean Tatars were deported en masse to Central Asia in 1944; the language is now endangered.
+303	Chuvash
+304	The only living member of the Bulgar (Oghur) branch of the Turkic languages.
+305	Uyghur
+306	The Turkic language of Xinjiang, about 10 million speakers.
+307	Yakut
+308	The northernmost Turkic language, the language of Yakutia.
+309	Manchu
+310	The language of the Qing dynasty, which ruled China (1644–1912). Today only a few dozen elderly people speak it.
+311	Evenki and Tungusic languages
+312	Tungusic languages of the hunters and herders of eastern Siberia.
+313	Chechen and Ingush
+314	Nakh-Dagestanian languages of the North Caucasus; about 1.7 million people speak Chechen.
+315	Dagestanian languages
+316	In Dagestan, an area smaller than the Czech Republic, over 30 languages are spoken – Avar, Lezgian, Dargin, Lak…
+317	Abkhaz and Circassian
+318	Northwest Caucasian languages with unusually many consonants. Ubykh, whose last speaker died in 1992, had over 80.
+319	Ossetian
+320	The last descendant of the language of the Scythians and Alans, in the North Caucasus.
+321	Neo-Aramaic languages
+322	Assyrians and Chaldeans in the borderlands of Turkey, Iraq and Iran still speak Aramaic – the language of the time of Jesus.
+323	Sogdian
+324	The language of Silk Road merchants from Samarkand; its only descendant is Yaghnobi in Tajikistan.
+325	Pamir languages
+326	A dozen small Iranian languages of the mountain valleys of the Pamirs (Shughni, Wakhi…).
+327	Balochi
+328	About 8 million speakers in Pakistan, Iran and Afghanistan.
+329	Burushaski
+330	An isolated language of the Hunza valley in the mountains of Pakistan with no known relatives.
+331	Nepali
+332	The official language of Nepal, about 25 million speakers.
+333	Newar
+334	The language of the Newars of the Kathmandu Valley, with a rich literature since the 14th century.
+335	Sinhala
+336	An Indo-Aryan language that reached Sri Lanka from the mainland in the second half of the 1st millennium BC.
+337	Dhivehi (Maldivian)
+338	The language of the Maldives, with its own Thaana script written right to left.
+339	Santali and Munda languages
+340	Austroasiatic languages of eastern India; about 7 million people speak Santali.
+341	Khasi
+342	An Austroasiatic language of the Indian state of Meghalaya.
+343	Tibeto-Burman languages of Northeast India
+344	Dozens of languages in Nagaland, Manipur and Mizoram.
+345	Hmong and Mien languages
+346	The Hmong moved from southern China to Vietnam, Laos and Thailand, and after the Vietnam War also to the USA.
+347	Cham
+348	The language of the Kingdom of Champa – an Austronesian language on the Southeast Asian mainland.
+349	Ainu
+350	The isolated language of the indigenous people of Hokkaido and Sakhalin. Japanese assimilation nearly wiped it out; only a handful of people speak it fluently.
+351	Ryukyuan languages
+352	The languages of Okinawa and the Ryukyu Islands, related to Japanese; all are endangered.
+353	Ket
+354	The last Yeniseian language of central Siberia; only a few dozen speakers remain. It may be distantly related to the Na-Dene languages of America.
+355	Chukchi and Koryak
+356	Chukotko-Kamchatkan languages on the easternmost tip of Asia.
+357	Nivkh
+358	An isolated language of the Amur estuary and Sakhalin.
+359	Yukaghir
+360	A small language family of north-eastern Siberia, nearly extinct.
+361	Coptic
+362	The last stage of Egyptian, written in the Greek alphabet. It died out as a spoken language around the 17th century but lives on in the liturgy of the Coptic Church.
+363	Tigrinya and Tigre
+364	Semitic languages of Eritrea and northern Ethiopia.
+365	Oromo
+366	A Cushitic language, the mother tongue of about 40 million people – the largest language of Ethiopia.
+367	Nubian languages
+368	Old Nubian was written by the Christian Nubian kingdoms; Nubian is still spoken along the Nile in Sudan and Egypt.
+369	Wolof
+370	The lingua franca of Senegal.
+371	Akan (Twi)
+372	The language of the Ashanti and the main language of Ghana.
+373	Ewe
+374	Zulu and Xhosa
+375	Nguni Bantu languages of South Africa; Xhosa has click sounds borrowed from Khoisan languages.
+376	Kinyarwanda and Kirundi
+377	Lingala
+378	The trade language of the Congo River, spread by the army and by music.
+379	Hadza and Sandawe
+380	Small click languages of Tanzania – Hadza is an isolate spoken by about 1,000 hunter-gatherers.
+381	Navajo
+382	An Athabaskan language used in the Second World War by the US Army's "code talkers" – the Japanese never broke the code.
+383	Cherokee
+384	Sequoyah created a syllabary for it in 1821. After the "Trail of Tears" (1838) most speakers live in Oklahoma.
+385	Lakota
+386	A Siouan language of the Great Plains.
+387	Cree and Ojibwe
+388	Algonquian languages of Canada; about 100,000 people speak Cree.
+389	Iroquoian languages (Mohawk)
+390	Yucatec Maya
+391	About 800,000 speakers in Yucatán.
+392	K'iche'
+393	A Mayan language of Guatemala in which the sacred book Popol Vuh was written.
+394	Zapotec and Mixtec
+395	Oto-Manguean languages of Oaxaca; the Zapotec inscriptions of Monte Albán are among the oldest in the Americas.
+396	Aymara
+397	About 2 million speakers around Lake Titicaca.
+398	Mapudungun
+399	The language of the Mapuche, who resisted both the Incas and the Spanish until the 19th century.
+400	Taíno
+401	The language of the Caribbean people Columbus met. It died out by the mid-16th century but left words such as hammock, canoe and hurricane.
+402	Tupi and Língua Geral
+403	The Jesuits built a "general language" (língua geral) on Tupi, which was spoken in Brazil more than Portuguese until the 18th century. Nheengatu is still used in the Amazon.
+404	Garifuna
+405	An Arawakan language of the descendants of Caribs and escaped Africans on the coast of Honduras and Belize.
+406	Yaghan
+407	The language of Tierra del Fuego. Its last native speaker, Cristina Calderón, died in 2022.
+408	Tok Pisin
+409	An English-based creole, today the most widespread language of Papua New Guinea.
+410	Bislama
+411	The creole of Vanuatu, which arose on plantations in the 19th century.
+412	Fijian
+413	Chamorro
+414	The Austronesian language of Guam and the Northern Mariana Islands.
+415	Māori
+416	It nearly disappeared in the 20th century; since the 1970s it has been revived thanks to language "nests" for small children.
+417	Hawaiian
+418	Banned in schools in 1896; today it is being revived through immersion schools.
+419	Pitjantjatjara and Warlpiri
+420	Among the few Australian languages still passed on to children.
+421	Tasmanian languages
+422	The languages of the Aboriginal Tasmanians died out after colonisation; the last speakers died at the end of the 19th century.
+423	Chinese (all varieties)
+424	English
+425	Arabic
+426	Hindi
+427	Russian
+428	Punjabi
+429	Vietnamese
+430	Turkish
+431	Marathi
+432	Telugu
+433	Malay and Indonesian
+434	Tamil
+435	Persian
+436	Urdu
+437	Javanese
+438	Gujarati
+439	Pashto
+440	Yoruba
+441	Kannada
+442	Malayalam
+443	Odia
+444	Amharic
+445	Uzbek
+446	Sundanese
+447	Igbo
+448	Tagalog (Filipino)
+449	Kurdish
+450	Malagasy
+451	Somali
+452	Thai
+453	Khmer
+454	Serbo-Croatian
+455	Kazakh
+456	Zulu
+457	Czech
+458	Swedish
+459	Bulgarian
+460	Danish
+461	Finnish
+462	Slovak
+463	Norwegian
+464	Latin
+465	Egyptian and Coptic
+466	Prakrits and Sanskrit (Old Indic languages)
+467	Rough estimate of native speakers: share of speakers in today's countries × estimated population; living languages matched to today's figures (Ethnologue, Wikipedia). Very uncertain before 1800.

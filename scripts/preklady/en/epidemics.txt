@@ -1,0 +1,101 @@
+0	Epidemie
+1	Velké epidemie a jak se šířily. Skvrna se objeví v roce, kdy nemoc do místa dorazila, a slábne, když odezní.
+2	Wikipedie: List of epidemics, Black Death, Plague of Justinian, Cholera pandemics
+3	Athénský mor (430 př. n. l.)
+4	Antoninovský mor (165–180)
+5	Justiniánský mor (541–549)
+6	Černá smrt (1346–1353)
+7	Morové rány raného novověku
+8	Neštovice a cocoliztli v Americe
+9	Pandemie cholery
+10	Třetí morová pandemie
+11	Španělská chřipka (1918–1920)
+12	HIV/AIDS
+13	Nové nákazy 21. století
+14	Španělská chřipka
+15	Nakazila asi třetinu lidstva, zemřelo 17–50 milionů lidí.
+16	Pandemie covidu-19
+17	Pandemie nemoci covid-19 zasáhla všechny kontinenty.
+18	Athény
+19	Během peloponéské války zemřela asi čtvrtina obyvatel včetně Perikla.
+20	Seleukeia, Mezopotámie
+21	Římská vojska se nakazila při tažení proti Parthům.
+22	Řím
+23	Galie a Germánie
+24	Pelusion, Egypt
+25	Konstantinopol
+26	V nejhorších dnech umíralo podle Prokopia až 10 000 lidí denně.
+27	Antiochie a Sýrie
+28	Itálie
+29	Galie
+30	Kaffa (Feodosija), Krym
+31	Mor se dostal do janovské kolonie při mongolském obléhání; odtud ho lodě odvezly do Středomoří.
+32	Messina, Sicílie
+33	Janovské galéry přivezly mor do Evropy v říjnu 1347.
+34	Alexandrie a Káhira
+35	Marseille
+36	Benátky, Janov, Florencie
+37	Damašek a Levanta
+38	Tunis
+39	Paříž
+40	Barcelona a Aragonie
+41	Londýn
+42	Vídeň
+43	Kolín nad Rýnem
+44	Bergen, Norsko
+45	Mekka
+46	Čechy (relativně ušetřeny)
+47	Čechy zasáhla první vlna mnohem méně než okolí; tvrdě je postihla až další vlna roku 1380.
+48	Novgorod
+49	Moskva
+50	Morová rána v Miláně
+51	Sevilla
+52	Velký mor v Londýně
+53	Zemřelo asi 100 000 lidí, čtvrtina obyvatel Londýna.
+54	Praha a Čechy
+55	Připomínkou jsou morové sloupy v mnoha českých městech.
+56	Poslední velký výskyt moru v západní Evropě.
+57	Hispaniola
+58	První doložená epidemie neštovic v Americe.
+59	Tenochtitlán
+60	Neštovice oslabily Aztéky během obléhání Cortésem; zemřel i panovník Cuitláhuac.
+61	Incká říše
+62	Epidemie zabila inku Huaynu Capaca a rozpoutala občanskou válku ještě před příchodem Pizarra.
+63	Cocoliztli v Mexiku
+64	Hemoragická horečka zabila snad 5–15 milionů lidí.
+65	Nová Anglie
+66	Bengálsko (1. pandemie)
+67	Jáva
+68	Moskva (2. pandemie)
+69	Praha
+70	Paříž a Londýn
+71	New York a Québec
+72	Londýn – Broad Street
+73	John Snow dokázal, že se cholera šíří vodou – zrod moderní epidemiologie.
+74	Hamburk
+75	Jün-nan, Čína
+76	Hongkong
+77	Alexandre Yersin zde objevil původce moru.
+78	Bombaj a Indie
+79	V Indii zemřelo přes 10 milionů lidí.
+80	San Francisco
+81	Sydney
+82	Mandžusko (plicní mor)
+83	Fort Riley, Kansas
+84	Jedno z prvních doložených ohnisek.
+85	Západní fronta a Brest
+86	Indie
+87	Nejvíce obětí ze všech zemí, snad 12–17 milionů.
+88	Kapské Město
+89	Západní Samoa
+90	Zemřelo asi 22 % obyvatel.
+91	Aljaška
+92	V českých zemích si vyžádala desítky tisíc obětí; ve Vídni na ni zemřel malíř Egon Schiele.
+93	Kinshasa (pravděpodobný původ)
+94	Genetické studie kladou počátek šíření viru HIV do Kinshasy kolem roku 1920.
+95	USA – první popsané případy
+96	Jižní Afrika
+97	Region nejvíce zasažený epidemií AIDS.
+98	SARS, Kanton a Hongkong
+99	Ebola v západní Africe
+100	Covid-19, Wu-chan

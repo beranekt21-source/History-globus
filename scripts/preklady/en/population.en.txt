@@ -1,0 +1,254 @@
+0	Population
+1	Country colour shows population density (people per km²); circles are the largest cities. Country populations are estimates, only rough before 1800.
+2	Wikipedia: Estimates of historical world population, List of largest cities throughout history; McEvedy & Jones: Atlas of World Population History; Chandler: Four Thousand Years of Urban Growth; UN: World Population Prospects 2024; countries: Gapminder Population (1800–2100) apportioned by area to historical borders
+3	China
+4	The most populous country in the world for most of history. Its population fluctuated sharply – wars, plagues and the fall of dynasties repeatedly cut it by a third or more (e.g. the Mongol conquests, the end of the Ming dynasty).
+5	Indian subcontinent
+6	Today's India, Pakistan, Bangladesh, Nepal and Sri Lanka. In 2023 India overtook China as the world's most populous country.
+7	Japan
+8	Under the Tokugawa shogunate (1603–1868) the population levelled off at around 30 million. Today Japan is one of the fastest ageing and shrinking countries.
+9	Korea
+10	Mainland Southeast Asia
+11	Vietnam, Thailand, Myanmar, Cambodia and Laos.
+12	Maritime Southeast Asia
+13	Indonesia, the Philippines and Malaysia. With 280 million people Indonesia is the world's fourth most populous country.
+14	Central Asia and Afghanistan
+15	Iran
+16	The Mongol invasions of the 13th century destroyed irrigation systems and reduced the population for centuries.
+17	Mesopotamia and the Levant
+18	Iraq, Syria, Lebanon, Israel, Palestine and Jordan – the cradle of cities and agriculture.
+19	Arabian Peninsula
+20	Anatolia (Turkey)
+21	Caucasus
+22	Georgia, Armenia and Azerbaijan.
+23	Egypt
+24	The Nile valley supported one of the most densely populated regions of antiquity. Today Egypt has over 110 million people – almost all living on 5% of its territory along the Nile.
+25	Maghreb and Libya
+26	Sudan and Chad
+27	West Africa
+28	With more than 220 million people Nigeria is Africa's most populous country. The slave trade (16th–19th centuries) held back population growth here for centuries.
+29	Ethiopia and the Horn of Africa
+30	Central Africa
+31	Congo, Cameroon, Angola and neighbouring countries.
+32	East Africa
+33	Kenya, Tanzania, Uganda, Rwanda and Burundi.
+34	Southern Africa and Madagascar
+35	Italy
+36	About 7–8 million people in Roman times, barely half that after the fall of the empire and the plagues.
+37	France
+38	Around 1700 the most populous country in Europe – one reason for French dominance under Louis XIV.
+39	Iberian Peninsula
+40	British Isles
+41	Industrial Revolution: between 1750 and 1900 Britain's population grew fivefold. Ireland, by contrast, lost a quarter of its people after the famine (1845–1849).
+42	Germany, Austria, Switzerland and the Low Countries
+43	The Thirty Years' War (1618–1648) cost the German lands a third of their population.
+44	Czech lands
+45	Around 1400 about 2.5–3 million people. The Hussite Wars and especially the Thirty Years' War sharply reduced the population (from about 4 million in 1618 to roughly 2.5 million). After 1945 almost 3 million expelled Germans left the country.
+46	Poland
+47	Hungary (Hungary and Slovakia)
+48	Balkans and Greece
+49	Greece and the Balkans are now among the fastest depopulating regions of Europe – high emigration and few children.
+50	Scandinavia and Finland
+51	European Russia, Ukraine, Belarus and the Baltics
+52	In the 19th century Russia's population grew faster than any other in Europe. Famines, wars and repression in the 20th century claimed tens of millions of lives.
+53	Siberia and the Russian Far East
+54	North America (USA and Canada)
+55	After the arrival of Europeans, disease and war decimated the native population. Immigration then made the USA the third most populous country in the world.
+56	Mexico, Central America and the Caribbean
+57	After the Spanish conquest Mexico's population fell by about 80–90% in less than a century because of smallpox and other diseases.
+58	Andes
+59	Around 1500 the Inca Empire had about 10 million people; epidemics after the Spanish arrived decimated it.
+60	Brazil and eastern South America
+61	Australia and Oceania
+62	=
+63	One of the world's first true cities; around 2800 BC perhaps 80,000 people. Abandoned in the 3rd–4th century.
+64	Memphis
+65	=
+66	Babylon
+67	Under Nebuchadnezzar II (c. 600 BC) probably the largest city in the world.
+68	Nineveh
+69	Athens
+70	Alexandria
+71	Under the Ptolemies and in Roman times the second largest city of the Mediterranean, home of the famous library.
+72	Carthage
+73	Pataliputra
+74	Capital of the Maurya Empire, in the 3rd century BC perhaps the largest city in the world. Today Patna.
+75	Rome
+76	Under the empire the first city with a million people. After the fall of the Western Roman Empire it shrank to a few tens of thousands living among the ruins.
+77	Chang'an (Xi'an)
+78	Capital of the Tang dynasty, around 750 the largest city in the world with about a million people.
+79	Luoyang
+80	Teotihuacan
+81	The largest city of pre-Columbian America, about 125,000 people around 500.
+82	Constantinople (Istanbul)
+83	Under Justinian and under Suleiman the Magnificent one of the largest cities in the world. After the conquest of 1453 the Ottomans repopulated it.
+84	Baghdad
+85	Capital of the Abbasids, around 900 the largest city in the world. In 1258 it was sacked by the Mongols.
+86	Córdoba
+87	Capital of the Caliphate of Córdoba, around 1000 the largest city in Europe.
+88	=
+89	Hangzhou
+90	Capital of the Southern Song dynasty. Marco Polo described it as "the finest and noblest city in the world".
+91	=
+92	The sprawling capital of the Khmer Empire with its irrigation system; possibly the largest pre-industrial urban area.
+93	Cairo
+94	Vijayanagara
+95	Capital of a South Indian empire; after its defeat in 1565 it was destroyed and abandoned.
+96	Tenochtitlan (Mexico City)
+97	The Aztec capital on Lake Texcoco; after Cortés's conquest Mexico City grew on its ruins.
+98	Beijing
+99	For most of 1500–1800 the largest city in the world.
+100	Edo (Tokyo)
+101	With about 37 million people in its metropolitan area Tokyo is today the largest city in the world.
+102	Paris
+103	Around 1300 the largest city of Latin Europe.
+104	London
+105	In the 19th century the largest city in the world and the centre of the British Empire.
+106	Prague
+107	Under Charles IV one of the largest cities of Central Europe. Around 1600 the seat of Emperor Rudolf II.
+108	Moscow
+109	Vienna
+110	=
+111	Shanghai
+112	Bombay (Mumbai)
+113	Delhi
+114	Today the second largest metropolitan area in the world.
+115	=
+116	=
+117	Dhaka
+118	=
+119	Mohenjo-daro
+120	One of the largest cities of the Harappan civilisation in the Indus valley, with a planned street grid and drainage.
+121	=
+122	Thebes (Luxor)
+123	Capital of the New Kingdom, around 1500 BC possibly the largest city in the world.
+124	=
+125	Hattusa
+126	Capital of the Hittite Empire.
+127	Mycenae
+128	Jerusalem
+129	Tyre
+130	=
+131	Susa
+132	=
+133	Syracuse
+134	Antioch
+135	One of the largest cities of the Roman East; in 540 it was sacked by the Persians.
+136	Seleucia on the Tigris
+137	Ctesiphon
+138	Capital of the Parthians and Sasanians; around 600 one of the largest cities in the world.
+139	Anuradhapura
+140	=
+141	Aksum
+142	Kannauj
+143	=
+144	One of the largest Maya cities.
+145	=
+146	The largest Native American settlement north of Mexico, with earthen pyramids.
+147	Cusco
+148	Capital of the Inca Empire.
+149	=
+150	Capital of the Chimú Empire, the largest adobe city in the world.
+151	Venice
+152	Florence
+153	Milan
+154	Naples
+155	Seville
+156	=
+157	Lisbon
+158	Bruges
+159	Antwerp
+160	=
+161	In the 17th century the centre of world trade.
+162	Cologne
+163	Nuremberg
+164	Berlin
+165	Kraków
+166	Budapest
+167	Kyiv
+168	Capital of Kievan Rus'; in 1240 it was devastated by the Mongols.
+169	=
+170	St Petersburg
+171	Founded in 1703 by Peter the Great as Russia's new capital.
+172	Damascus
+173	One of the longest continuously inhabited cities in the world; capital of the Umayyads.
+174	Isfahan
+175	Capital of the Safavids; the Persians said "Isfahan is half the world".
+176	=
+177	Timur's capital on the Silk Road.
+178	Bukhara
+179	Herat
+180	Mecca
+181	Cairo – Fustat
+182	The predecessor of Cairo; deliberately burned in 1168.
+183	Fez
+184	Marrakesh
+185	=
+186	A centre of the gold and salt trade and of Islamic learning in the Mali and Songhai empires.
+187	=
+188	Great Zimbabwe
+189	A stone city, centre of the gold trade; it gave its name to today's Zimbabwe.
+190	=
+191	Ife and Benin
+192	=
+193	Kyoto
+194	Seat of the Japanese emperor from 794 to 1868.
+195	Osaka
+196	Seoul
+197	Nanjing
+198	Under the first Ming emperors (1368–1421) the capital and perhaps the largest city in the world.
+199	Canton (Guangzhou)
+200	Suzhou
+201	=
+202	Ayutthaya
+203	Capital of Siam; destroyed by Burmese armies in 1767.
+204	=
+205	Malacca
+206	Agra
+207	Capital of the Mughals under Akbar; the Taj Mahal.
+208	Calcutta (Kolkata)
+209	Capital of British India until 1911.
+210	=
+211	The silver mines of Potosí financed the Spanish Empire; around 1600 one of the largest cities in the Americas.
+212	=
+213	=
+214	=
+215	=
+216	=
+217	=
+218	Philadelphia
+219	=
+220	The fastest growing city of the 19th century.
+221	=
+222	=
+223	=
+224	The world's first industrial city.
+225	=
+226	Hamburg
+227	Copenhagen
+228	=
+229	Warsaw
+230	Almost completely destroyed in the Second World War; in 1945 only a small part of its pre-war population lived there.
+231	=
+232	=
+233	=
+234	Tehran
+235	Riyadh
+236	Dubai
+237	Karachi
+238	Jakarta (Batavia)
+239	=
+240	Singapore
+241	Hong Kong
+242	Ho Chi Minh City (Saigon)
+243	Chongqing
+244	Shenzhen
+245	From a fishing village it became one of the largest cities in the world after 1980.
+246	=
+247	=
+248	It grew after gold was discovered in 1886.
+249	=
+250	Addis Ababa
+251	=
+252	Khartoum
+253	Abidjan

@@ -1,0 +1,42 @@
+0	Genocidy a etnické čistky
+1	Teroristické útoky
+2	Atentáty a politické vraždy
+3	Masakry a válečné zločiny
+4	Nepokoje a pogromy
+5	Námořní bitvy
+6	Obléhání a dobytí měst
+7	Nálety a bombardování
+8	Bitvy
+9	Občanské války
+10	Války za nezávislost
+11	Náboženské války
+12	Války o dědictví a trůn
+13	Tažení, invaze a okupace
+14	Rolnická povstání
+15	Vzpoury otroků
+16	Revoluce
+17	Státní převraty
+18	Povstání a vzpoury
+19	Války
+20	Protesty a stávky
+21	Mírové smlouvy a příměří
+22	Mezinárodní smlouvy a spojenectví
+23	Zemětřesení a tsunami
+24	Sopečné erupce
+25	Epidemie a pandemie
+26	Hladomory
+27	Katastrofy a neštěstí
+28	Koncily, synody a církevní rozkoly
+29	Soudní procesy
+30	Krize a skandály
+31	Založení univerzit a škol
+32	Výpravy a objevy
+33	Stavby a památky
+34	Kolonie, protektoráty a loutkové státy
+35	Zánik říší a států
+36	Vznik říší, království a států
+37	Komunikace a média
+38	Doprava
+39	Počítače, internet a umělá inteligence
+40	Energie, stroje a výroba
+41	Nástroje, přístroje a materiály

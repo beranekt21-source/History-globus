@@ -1,0 +1,56 @@
+0	Voyages and expeditions of discovery
+1	Routes of great voyages and expeditions. Arrows show the direction of travel.
+2	Wikipedia: Age of Discovery, Polynesian navigation, Treasure voyages, Magellan expedition, Voyages of James Cook
+3	Campaigns of Alexander the Great
+4	Alexander the Great
+5	In 11 years he conquered the Persian Empire and reached the Indus. Greek culture spread across the Middle East.
+6	Polynesian settlement of Hawaii
+7	Polynesian navigators
+8	Polynesians sailed thousands of kilometres in double-hulled canoes, navigating by stars, waves and birds.
+9	Settlement of Rapa Nui
+10	The most remote inhabited island of Polynesia, later famous for its moai statues.
+11	Settlement of New Zealand
+12	ancestors of the Māori
+13	New Zealand was one of the last large land masses reached by humans.
+14	Vikings to America
+15	Erik the Red, Leif Erikson
+16	Around 1000 Leif Erikson sailed to Vinland; the settlement at L'Anse aux Meadows in Newfoundland is the oldest European trace in the Americas.
+17	Travels of Marco Polo
+18	=
+19	The Venetian merchant spent 17 years at the court of Kublai Khan; his travel account brought China closer to Europe.
+20	Travels of Ibn Battuta
+21	Ibn Battuta
+22	The Moroccan traveller covered more than 100,000 km, more than anyone before him.
+23	Voyages of Zheng He
+24	Admiral Zheng He
+25	The Chinese treasure fleet, with tens of thousands of men and ships up to 100 m long, sailed to Arabia and East Africa. Then China stopped its naval expeditions.
+26	Bartolomeu Dias rounds the Cape of Good Hope
+27	=
+28	He proved that Africa could be rounded and the Indian Ocean reached by sea.
+29	First voyage of Columbus
+30	Christopher Columbus
+31	Columbus looked for a western route to India and found America. Lasting contact between the Old and New Worlds began.
+32	Vasco da Gama to India
+33	=
+34	The first sea route from Europe to India opened the spice trade to Portugal.
+35	Cabral discovers Brazil
+36	=
+37	A Portuguese fleet bound for India veered west and landed in Brazil.
+38	Magellan's circumnavigation
+39	Ferdinand Magellan, Juan Sebastián Elcano
+40	The first circumnavigation of the Earth. Of five ships and about 270 men, one ship with 18 men returned; Magellan was killed in the Philippines.
+41	Xuanzang's journey to India
+42	the monk Xuanzang
+43	The Chinese monk travelled to the Nalanda monastery for Buddhist texts; his travel account is still a valuable source.
+44	First voyage of James Cook
+45	=
+46	Cook mapped New Zealand and the east coast of Australia.
+47	Lewis and Clark Expedition
+48	=
+49	Exploration of western North America all the way to the Pacific.
+50	Darwin's voyage on the Beagle
+51	=
+52	Observations from the voyage, especially on the Galápagos, led Darwin to the theory of evolution.
+53	Amundsen at the South Pole
+54	=
+55	On 14 December 1911 he was the first to reach the South Pole, five weeks ahead of Scott.

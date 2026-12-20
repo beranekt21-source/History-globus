@@ -1,0 +1,154 @@
+0	Spaceflight
+1	Spaceports and the most important flights into space. The dot is the launch site, with missions from the selected period listed next to it; tap it to see all missions from that spaceport.
+2	Wikipedia and Wikidata: Timeline of spaceflight and articles on individual missions
+3	Baikonur
+4	A spaceport in the Kazakh steppe from which Sputnik, Gagarin, Remek and the crews to Mir and the ISS were launched. Russia still leases it from Kazakhstan.
+5	Cape Canaveral (Florida)
+6	The main American spaceport with the Kennedy Space Center: Mercury and Apollo flights, the Space Shuttle and SpaceX rockets.
+7	=
+8	The Nazi rocket research centre on the Baltic where Wernher von Braun developed the V-2 rocket.
+9	Jiuquan
+10	China's oldest spaceport in the Gobi Desert, from which Chinese crewed spacecraft are launched.
+11	Xichang
+12	A Chinese spaceport in Sichuan province from which the Chang'e lunar probes are launched.
+13	Wenchang
+14	China's newest spaceport on Hainan Island; the Tiangong station is being built from here.
+15	Sriharikota
+16	India's Satish Dhawan spaceport on the coast of the Bay of Bengal.
+17	=
+18	The European spaceport in French Guiana near the equator, home of the Ariane rockets.
+19	MW 18014 – the first rocket in space
+20	A test launch of the German V-2 rocket, the first human-made object to cross the boundary of space (altitude 176 km).
+21	=
+22	=
+23	The first artificial Earth satellite. The whole world heard its beeping – the space age and the space race between the USSR and the USA began.
+24	=
+25	Sputnik 2 and the dog Laika
+26	Laika was the first living creature in orbit; a return was not possible and she died after a few hours.
+27	=
+28	=
+29	The first American satellite; it discovered the Van Allen radiation belts around Earth.
+30	=
+31	=
+32	The first probe to reach the surface of the Moon (by impact).
+33	=
+34	=
+35	It took the first pictures of the far side of the Moon.
+36	=
+37	Vostok 1 – Gagarin, the first human in space
+38	On 12 April 1961 Yuri Gagarin orbited Earth in 108 minutes.
+39	=
+40	Freedom 7 – the first American in space
+41	Alan Shepard's suborbital flight (Mercury-Redstone 3 mission).
+42	=
+43	Friendship 7 – John Glenn in orbit
+44	The first American orbital flight (Mercury-Atlas 6 mission).
+45	=
+46	Vostok 6 – the first woman in space
+47	Valentina Tereshkova spent almost three days in orbit.
+48	=
+49	Voskhod 2 – the first spacewalk
+50	Alexei Leonov became the first person to float outside a spacecraft.
+51	=
+52	Mariner 4 – the first pictures of Mars
+53	The first successful flyby of Mars and the first close-up photographs of another planet.
+54	=
+55	Luna 9 – the first soft landing on the Moon
+56	It sent back the first pictures from the surface of the Moon.
+57	=
+58	Apollo 8 – the first people at the Moon
+59	The first crew in lunar orbit; the famous Earthrise photograph.
+60	=
+61	Apollo 11 – the first people on the Moon
+62	Neil Armstrong and Buzz Aldrin stepped onto the Moon on 20 July 1969: “That's one small step for man, one giant leap for mankind.”
+63	=
+64	=
+65	“Houston, we've had a problem.” After an oxygen tank exploded, the crew made it safely back to Earth.
+66	=
+67	Venera 7 – the first landing on Venus
+68	The first probe to transmit data from the surface of another planet.
+69	=
+70	Luna 17 and Lunokhod 1
+71	The first remote-controlled rover on another world.
+72	=
+73	Salyut 1 – the first space station
+74	A Soviet orbital station; its first crew died during re-entry.
+75	=
+76	=
+77	The first probe to fly through the asteroid belt and past Jupiter.
+78	=
+79	Apollo 17 – the last people on the Moon so far
+80	The last flight of the Apollo programme; still the last time people walked on the Moon.
+81	=
+82	=
+83	The first American space station.
+84	=
+85	Apollo–Soyuz – a meeting in orbit
+86	The first joint flight of the USSR and the USA, a symbol of détente in the Cold War.
+87	=
+88	Viking 1 – the first successful landing on Mars
+89	The American probe searched for signs of life on Mars.
+90	=
+91	=
+92	The only probe to have visited Uranus and Neptune.
+93	=
+94	=
+95	The most distant human-made object; since 2012 it has been flying through interstellar space.
+96	=
+97	Soyuz 28 – Vladimír Remek in space
+98	Vladimír Remek became the first Czechoslovak and the first person from outside the USSR and the USA in space.
+99	=
+100	STS-1 – the first Space Shuttle flight
+101	The shuttle Columbia began the era of reusable spacecraft.
+102	=
+103	Space Shuttle Challenger disaster
+104	The shuttle broke apart 73 seconds after launch, killing all seven crew members.
+105	=
+106	Mir space station
+107	A Soviet and Russian orbital station, continuously inhabited for almost 10 years.
+108	=
+109	Hubble Space Telescope
+110	A telescope in orbit that changed our view of the universe.
+111	=
+112	=
+113	A lander with the first rover on Mars (Sojourner).
+114	=
+115	International Space Station (ISS)
+116	A joint station of 15 countries, continuously inhabited since 2000.
+117	=
+118	Space Shuttle Columbia disaster
+119	The shuttle broke apart during re-entry, killing seven astronauts.
+120	=
+121	Shenzhou 5 – the first Chinese astronaut
+122	China became the third country to send a person into space on its own (Yang Liwei).
+123	=
+124	Curiosity rover on Mars
+125	A nuclear-powered laboratory exploring Gale Crater and searching for signs that Mars was once habitable.
+126	=
+127	Rosetta and the landing on a comet
+128	The Philae lander was the first to land on the nucleus of a comet.
+129	=
+130	New Horizons at Pluto
+131	The first flyby of the dwarf planet Pluto.
+132	=
+133	First landing of a Falcon 9 rocket
+134	The first stage of an orbital rocket landed for the first time – the era of reusable rockets began.
+135	=
+136	Chang'e 4 – landing on the far side of the Moon
+137	The first soft landing on the far side of the Moon.
+138	=
+139	=
+140	The first crewed flight of a private spacecraft to the ISS.
+141	=
+142	Tiangong space station
+143	The Chinese space station, inhabited since 2021.
+144	=
+145	James Webb Space Telescope
+146	The largest space telescope; it observes the most distant galaxies in infrared light.
+147	=
+148	Artemis I – return to the Moon
+149	An uncrewed test flight of the Orion spacecraft around the Moon, the first step towards returning people to the Moon.
+150	=
+151	Chandrayaan-3 – India near the Moon's south pole
+152	India became the fourth country to land on the Moon, the first near its south pole.
+153	=

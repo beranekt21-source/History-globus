@@ -1,0 +1,143 @@
+0	Náboženství
+1	Kde se které náboženství rozšířilo a kdy převládlo. Skvrny přibývají, jak se víra šíří, a mizí, kde ji vystřídala jiná.
+2	Wikipedie: Spread of Christianity, Spread of Islam, Silk Road transmission of Buddhism, History of Hinduism
+3	Judaismus
+4	Hinduismus a védské náboženství
+5	Zoroastrismus
+6	Buddhismus
+7	Křesťanství
+8	Reformace a protestantismus
+9	Islám
+10	Izrael a Judsko
+11	Jeruzalémský chrám, centrum židovského náboženství až do jeho zničení roku 70 a povstání Bar Kochby (135).
+12	Babylonská diaspora
+13	Po dobytí Jeruzaléma Babyloňany vzniklo jedno z nejdůležitějších center judaismu; zde sepsán Babylonský talmud.
+14	Alexandrie
+15	Sefarad (Pyrenejský poloostrov)
+16	Rozkvět židovské kultury v muslimské i křesťanské Hispánii až do vyhnání 1492.
+17	Aškenáz: Porýní
+18	Praha
+19	Jedna z nejvýznamnějších židovských obcí Evropy; Staronová synagoga z 13. století.
+20	Polsko-litevský stát
+21	Největší židovská populace světa až do holocaustu.
+22	New York
+23	Stát Izrael
+24	Védská kultura v Paňdžábu
+25	Vznik Véd, nejstarších posvátných textů hinduismu.
+26	Gangská nížina
+27	Jižní Indie
+28	Champa (Vietnam)
+29	Funan a Angkor (Kambodža)
+30	Angkor Vat byl původně zasvěcen bohu Višnuovi.
+31	Jáva
+32	Chrám Prambanan; říše Majapahit byla posledním velkým hinduistickým státem Indonésie.
+33	Bali
+34	Nepál
+35	Írán
+36	Státní náboženství Achaimenovců i Sásánovců; po arabském dobytí postupně vytlačeno islámem.
+37	Sogdiana a Baktrie
+38	Pársové v Gudžarátu
+39	Zoroastriáni, kteří uprchli do Indie, dodnes žijí hlavně v Bombaji.
+40	Bódhgaja – Buddhovo osvícení
+41	Mauryjská říše (Ašóka)
+42	Král Ašóka buddhismus podporoval a rozeslal misionáře do celé Asie. V Indii pak buddhismus kolem 12. století téměř zanikl.
+43	Srí Lanka
+44	Gandhára
+45	Zde vznikly první sochy Buddhy v lidské podobě, ovlivněné řeckým uměním.
+46	Střední Asie a Tarimská pánev
+47	Čína
+48	Podle tradice první buddhistický chrám v Luoyangu (Chrám bílého koně).
+49	Korea
+50	Japonsko
+51	Tibet
+52	Jáva – Borobudur
+53	Barma (Pagan)
+54	Siam a Laos
+55	Kambodža
+56	Mongolsko
+57	Jeruzalém – první křesťané
+58	Antiochie
+59	Zde se Ježíšovi následovníci poprvé nazývali křesťané.
+60	Malá Asie a Řecko (Pavlovy cesty)
+61	Řím
+62	Alexandrie a Egypt
+63	Koptská církev zde přežívá dodnes jako menšina.
+64	Severní Afrika (Kartágo)
+65	Domov sv. Augustina; po arabském dobytí křesťanství postupně zaniklo.
+66	Arménie – první křesťanský stát
+67	Aksúm (Etiopie)
+68	Gruzie
+69	Římská říše – státní náboženství
+70	Ediktem soluňským se křesťanství stalo státním náboženstvím.
+71	Irsko (sv. Patrik)
+72	Frankové (křest Chlodvíka)
+73	Núbie
+74	Anglie
+75	Germánie (sv. Bonifác)
+76	Velká Morava (Cyril a Metoděj)
+77	Byzantská mise přinesla slovanské písmo hlaholici a slovanskou liturgii.
+78	Čechy (křest Bořivoje)
+79	Polsko (křest Měška I.)
+80	Kyjevská Rus
+81	Kníže Vladimír přijal pravoslaví z Byzance.
+82	Uhry (Štěpán I.)
+83	Skandinávie a Island
+84	Litva
+85	Poslední pohanský stát Evropy.
+86	Království Kongo
+87	Mexiko a Střední Amerika
+88	Andy (Peru)
+89	Filipíny
+90	Brazílie
+91	Severní Amerika
+92	Subsaharská Afrika – misie
+93	Jižní Korea
+94	Husitství (Čechy)
+95	Po upálení Jana Husa vzniklo hnutí, které o sto let předběhlo reformaci. Skončilo po Bílé hoře.
+96	Wittenberg – Lutherových 95 tezí
+97	Curych (Zwingli)
+98	Severní Německo
+99	Švédsko a Finsko
+100	Dánsko a Norsko
+101	Anglie (anglikánská církev)
+102	Ženeva (Kalvín)
+103	Skotsko
+104	Nizozemsko
+105	Nová Anglie a USA
+106	Mekka – počátek islámu
+107	Medína – hidžra
+108	Arabský poloostrov
+109	Sýrie a Palestina
+110	Irák
+111	Egypt
+112	Persie
+113	Maghreb
+114	Al-Andalus
+115	Muslimská vláda na Pyrenejském poloostrově skončila pádem Granady roku 1492.
+116	Sindh
+117	Střední Asie
+118	Somálsko a východoafrické pobřeží
+119	Kilwa a Svahilské pobřeží
+120	Kanem (Čad)
+121	Anatolie
+122	Po bitvě u Mantzikertu pronikají Seldžukové do Malé Asie.
+123	Dillíský sultanát
+124	Bengálsko
+125	Mali a Timbuktu
+126	Mansa Músa vykonal roku 1324 slavnou pouť do Mekky.
+127	Sumatra (Aceh)
+128	Malakka a Malajsie
+129	Bosna a Balkán
+130	Ujgurové (Sin-ťiang)
+131	Bez vyznání
+132	Hinduismus
+133	Čínská lidová náboženství (taoismus, konfucianismus)
+134	Tradiční africká a domorodá náboženství
+135	Sikhismus
+136	Bahá'í
+137	Šintoismus
+138	Džinismus
+139	Staroegyptské náboženství
+140	Mezopotámská náboženství
+141	Řecké a římské náboženství
+142	Evropské pohanství (keltské, germánské, slovanské…)

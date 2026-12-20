@@ -1,0 +1,268 @@
+0	Olympijské hry
+1	Pořadatelská města letních a zimních olympijských her s nejdůležitějšími okamžiky a medailovým pořadím zemí.
+2	Medailová pořadí podle MOV z Wikipedie (Medals table jednotlivých her), kódy zemí z Wikidat
+3	Athény
+4	Paříž
+5	St. Louis
+6	Londýn
+7	Stockholm
+8	Berlín
+9	Antverpy
+10	Amsterdam
+11	Los Angeles
+12	Tokio
+13	Helsinky
+14	Melbourne
+15	Řím
+16	Ciudad de México
+17	Mnichov
+18	Montréal
+19	Moskva
+20	Soul
+21	Barcelona
+22	Atlanta
+23	Sydney
+24	Peking
+25	Rio de Janeiro
+26	Chamonix
+27	Svatý Mořic
+28	Lake Placid
+29	Garmisch-Partenkirchen
+30	Oslo
+31	Cortina d'Ampezzo
+32	Squaw Valley
+33	Innsbruck
+34	Grenoble
+35	Sapporo
+36	Sarajevo
+37	Calgary
+38	Albertville
+39	Lillehammer
+40	Nagano
+41	Salt Lake City
+42	Turín
+43	Vancouver
+44	Soči
+45	Pchjongčchang
+46	Milán a Cortina
+47	Afghánistán
+48	Nizozemské Antily
+49	Neutrální sportovci
+50	Albánie
+51	Alžírsko
+52	Australasie
+53	Argentina
+54	Arménie
+55	Austrálie
+56	Rakousko
+57	Ázerbájdžán
+58	Bahamy
+59	Barbados
+60	Burundi
+61	Belgie
+62	Bermudy
+63	Bělorusko
+64	Čechy
+65	Botswana
+66	Brazílie
+67	Bahrajn
+68	Bulharsko
+69	Burkina Faso
+70	Západní Indie
+71	Kanada
+72	Cejlon
+73	Chile
+74	Čína
+75	Pobřeží slonoviny
+76	Kamerun
+77	Kolumbie
+78	Kapverdy
+79	Kostarika
+80	Chorvatsko
+81	Kuba
+82	Kypr
+83	Česko
+84	Dánsko
+85	Džibutsko
+86	Dominika
+87	Dominikánská republika
+88	Ekvádor
+89	Egypt
+90	Uprchlický tým
+91	Eritrea
+92	Španělsko
+93	Estonsko
+94	Etiopie
+95	Společné německé družstvo
+96	Společný tým (bývalý SSSR)
+97	Fidži
+98	Finsko
+99	Francie
+100	SRN (Západní Německo)
+101	Gabon
+102	Velká Británie
+103	NDR (Východní Německo)
+104	Gruzie
+105	Německo
+106	Ghana
+107	Řecko
+108	Grenada
+109	Guatemala
+110	Guyana
+111	Haiti
+112	Hongkong
+113	Maďarsko
+114	Indonésie
+115	Indie
+116	Nezávislí sportovci
+117	Nezávislí účastníci (Jugoslávie)
+118	Írán
+119	Irsko
+120	Irák
+121	Island
+122	Izrael
+123	Americké Panenské ostrovy
+124	Itálie
+125	Jamajka
+126	Jordánsko
+127	Japonsko
+128	Kazachstán
+129	Keňa
+130	Kyrgyzstán
+131	Jižní Korea
+132	Kosovo
+133	Saúdská Arábie
+134	Kuvajt
+135	Lotyšsko
+136	Svatá Lucie
+137	Libanon
+138	Lichtenštejnsko
+139	Litva
+140	Lucembursko
+141	Maroko
+142	Malajsie
+143	Moldavsko
+144	Mexiko
+145	Mongolsko
+146	Severní Makedonie
+147	Černá Hora
+148	Mosambik
+149	Mauricius
+150	Namibie
+151	Nizozemsko
+152	Nigérie
+153	Niger
+154	Norsko
+155	Nový Zéland
+156	Olympijští sportovci z Ruska
+157	Pákistán
+158	Panama
+159	Paraguay
+160	Peru
+161	Filipíny
+162	Polsko
+163	Portugalsko
+164	Severní Korea
+165	Portoriko
+166	Katar
+167	Sjednocená arabská republika
+168	Rusko (ROC)
+169	Rumunsko
+170	Jihoafrická republika
+171	Rusko
+172	Samoa
+173	Srbsko a Černá Hora
+174	Senegal
+175	Singapur
+176	Slovinsko
+177	San Marino
+178	Srbsko
+179	Srí Lanka
+180	Súdán
+181	Švýcarsko
+182	Surinam
+183	Slovensko
+184	Švédsko
+185	Sýrie
+186	Tanzanie
+187	Československo
+188	Tonga
+189	Thajsko
+190	Tádžikistán
+191	Turkmenistán
+192	Togo
+193	Tchaj-wan
+194	Trinidad a Tobago
+195	Tunisko
+196	Turecko
+197	Spojené arabské emiráty
+198	Uganda
+199	Ukrajina
+200	Uruguay
+201	Uzbekistán
+202	Venezuela
+203	Vietnam
+204	Jugoslávie
+205	Zambie
+206	Zimbabwe
+207	Smíšené týmy
+208	První novodobé olympijské hry, které obnovil Pierre de Coubertin. Přijelo 241 sportovců ze 14 zemí, samí muži; maraton vyhrál řecký pastevec Spyridon Luis.
+209	Hry byly součástí světové výstavy a táhly se pět měsíců. Poprvé startovaly ženy; první olympijskou vítězkou se stala tenistka Charlotte Cooperová.
+210	První hry v Americe, spojené se světovou výstavou. Kvůli dlouhé cestě přes oceán soutěžili skoro jen Američané. Poprvé se rozdávaly zlaté, stříbrné a bronzové medaile.
+211	Londýn hry převzal za Řím po výbuchu Vesuvu. Maraton měl poprvé 42,195 km, aby začínal pod okny Windsorského hradu. Čechy startovaly pod vlastním jménem.
+212	Poprvé elektronické měření času a fotofiniš. Jim Thorpe vyhrál pětiboj i desetiboj. Naposledy se udělovaly zlaté medaile z ryzího zlata.
+213	Hry v Berlíně se kvůli první světové válce nekonaly.
+214	První hry po první světové válce, poražené státy nebyly pozvány. Poprvé zavlála olympijská vlajka s pěti kruhy a sportovci skládali slib. Poprvé startovalo Československo.
+215	Poslední hry, které řídil Coubertin. Poprvé olympijská vesnice a heslo Citius, altius, fortius. Finský běžec Paavo Nurmi získal pět zlatých, Bedřich Šupčík první zlato pro Československo (šplh).
+216	„Týden zimních sportů“ v Alpách, zpětně uznaný za první zimní olympijské hry. Nejúspěšnější byli Norové a Finové.
+217	Poprvé hořel olympijský oheň. Ženy mohly poprvé závodit v atletice a gymnastice.
+218	První samostatně pořádané zimní hry. Patnáctiletá krasobruslařka Sonja Henie získala první ze tří zlatých.
+219	Za hospodářské krize přijela jen polovina sportovců než v roce 1928. Poprvé stupně vítězů a vztyčování vlajek, poprvé olympijská vesnice pro muže.
+220	Za hospodářské krize přijelo jen 17 zemí, většina sportovců byla z USA a Kanady.
+221	Nacistický režim hry využil k propagandě. Poprvé štafeta s ohněm z Olympie a televizní přenos. Černošský atlet Jesse Owens získal čtyři zlaté.
+222	Poprvé alpské lyžování. Hry se konaly pod dohledem nacistického režimu.
+223	Hry měly být v Tokiu, po japonské invazi do Číny je dostaly Helsinky; kvůli druhé světové válce se nekonaly.
+224	Hry měly být v Sapporu, pak v Garmisch-Partenkirchenu; kvůli druhé světové válce se nekonaly.
+225	Hry v Londýně se kvůli druhé světové válce nekonaly.
+226	Hry v Cortině d'Ampezzo se kvůli válce nekonaly.
+227	„Hry úsporných opatření“ po válce: výpravy si vezly vlastní jídlo, Německo a Japonsko nebyly pozvány. Emil Zátopek vyhrál běh na 10 000 m, Nizozemka Fanny Blankersová-Koenová čtyři zlaté.
+228	První zimní hry po válce, v neutrálním Švýcarsku. Německo a Japonsko nebyly pozvány, československý hokej získal stříbro.
+229	Poprvé startoval Sovětský svaz. Emil Zátopek vyhrál 5 000 m, 10 000 m i svůj první maraton, jeho žena Dana Zátopková hod oštěpem – ve stejný den.
+230	Poprvé hořel olympijský oheň i na zimních hrách (zapálený v Morgedalu, kolébce lyžování). Domácí Norsko vyhrálo pořadí.
+231	První hry na jižní polokouli. Jezdecké soutěže se kvůli karanténě koní konaly ve Stockholmu. Část zemí hry bojkotovala kvůli Suezské krizi a sovětské invazi do Maďarska.
+232	Poprvé startoval Sovětský svaz a hry poprvé přenášela televize. Rakouský lyžař Toni Sailer vyhrál všechny tři alpské disciplíny.
+233	První hry vysílané televizí do celé Evropy. Etiopan Abebe Bikila vyhrál bos maraton, zlato v boxu získal mladý Cassius Clay (Muhammad Ali).
+234	Poprvé biatlon a rychlobruslení žen. Američtí hokejisté nečekaně vyhráli turnaj.
+235	První hry v Asii, přenos přes satelit do Ameriky. Věra Čáslavská vyhrála tři zlaté. Japonsko kvůli hrám otevřelo rychlovlak šinkansen.
+236	Poprvé saně. Kvůli nedostatku sněhu ho na tratě sváželo rakouské vojsko.
+237	Hry ve vysoké nadmořské výšce: Bob Beamon skočil do dálky 890 cm. Tommie Smith a John Carlos protestovali na stupních zdviženou pěstí. Věra Čáslavská po invazi do ČSSR vyhrála čtyři zlaté.
+238	Jean-Claude Killy vyhrál všechny tři alpské disciplíny. Jiří Raška získal zlato na středním můstku, první zimní zlato pro Československo.
+239	Palestinští teroristé přepadli izraelskou výpravu, zahynulo 11 sportovců. Plavec Mark Spitz vyhrál sedm zlatých.
+240	První zimní hry v Asii. Ondrej Nepela vyhrál krasobruslení.
+241	Čtrnáctiletá Nadia Comăneciová dostala první „desítku“ v gymnastice. Většina afrických zemí hry bojkotovala, město splácelo dluh za stadion 30 let.
+242	Innsbruck převzal hry od Denveru, jehož obyvatelé je v referendu odmítli.
+243	První hry ve východním bloku. USA a desítky dalších zemí je bojkotovaly kvůli sovětské invazi do Afghánistánu.
+244	„Zázrak na ledě“: američtí univerzitní hokejisté porazili sovětský tým. Rychlobruslař Eric Heiden vyhrál pět zlatých.
+245	Odvetný bojkot Sovětského svazu a jeho spojenců včetně Československa. První komerčně ziskové hry; Carl Lewis vyhrál čtyři zlaté.
+246	Zimní hry v socialistické Jugoslávii; o osm let později byla olympijská sportoviště zničena ve válce.
+247	Konec velkých bojkotů. Sprinter Ben Johnson přišel o zlato kvůli dopingu. Naposledy startovaly Sovětský svaz a NDR.
+248	Proslavil je jamajský bob a britský skokan Eddie „Orel“ Edwards. Naposledy startovaly na zimních hrách SSSR a NDR.
+249	Poprvé sjednocené Německo, bývalý SSSR jako Společný tým a americký basketbalový Dream Team. Naposledy startovalo Československo.
+250	Poslední zimní hry ve stejném roce jako letní. Poprvé sjednocené Německo, bývalý SSSR jako Společný tým.
+251	Zimní hry se posunuly o dva roky mimo letní. Česko a Slovensko startovaly poprvé samostatně.
+252	Hry ke stému výročí novodobé olympiády, zastíněné bombovým útokem v olympijském parku. Česko poprvé samostatně: zlato mj. Jan Železný a Štěpánka Hilgertová.
+253	Poprvé hráli v hokeji hráči NHL; čeští hokejisté s Dominikem Haškem a Jaromírem Jágrem vyhráli „turnaj století“.
+254	Domorodá atletka Cathy Freemanová zapálila oheň a vyhrála běh na 400 m. Obě Koreje nastoupily na zahájení společně.
+255	Hry provázel korupční skandál při volbě pořadatele a spor o rozhodování v krasobruslení.
+256	Návrat her do Řecka; koulaři soutěžili ve starověké Olympii. Roman Šebrle vyhrál desetiboj světovým olympijským rekordem.
+257	Kateřina Neumannová vyhrála závod na 30 km a ukončila kariéru zlatem.
+258	Čína poprvé získala nejvíc zlatých. Michael Phelps vyhrál osm zlatých, Usain Bolt sprinty se světovými rekordy. Zlato pro Česko získali Barbora Špotáková, Kateřina Emmons a David Kostelecký.
+259	Domácí Kanada získala nejvíc zlatých. Martina Sáblíková vyhrála rychlobruslení na 3 000 a 5 000 m.
+260	Londýn jako první město pořádal letní hry potřetí. Poprvé měly všechny výpravy v týmu i ženy.
+261	Nejdražší olympijské hry v historii. Později vyšel najevo ruský státní dopingový program.
+262	První hry v Jižní Americe a první start Uprchlického olympijského týmu. Zastínil je ruský státní dopingový skandál.
+263	Ester Ledecká jako první vyhrála na jedněch hrách v lyžování i na snowboardu. Rusové startovali jako „olympijští sportovci z Ruska“.
+264	Kvůli pandemii covidu-19 se hry konaly až v létě 2021 a skoro bez diváků. Rusko startovalo kvůli dopingu jako ROC.
+265	Peking se stal prvním městem s letními i zimními hrami. Konaly se bez zahraničních diváků kvůli covidu.
+266	Zahájení se konalo na lodích na Seině. Poprvé startovalo stejně mužů jako žen, novým sportem byl breaking.
+267	Zimní hry rozložené mezi Milán, Cortinu d’Ampezzo a další střediska severní Itálie.

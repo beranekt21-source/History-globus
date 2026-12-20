@@ -1,0 +1,56 @@
+0	Objevitelské plavby a výpravy
+1	Trasy velkých plaveb a výprav. Šipky ukazují směr cesty.
+2	Wikipedie: Age of Discovery, Polynesian navigation, Treasure voyages, Magellan expedition, Voyages of James Cook
+3	Tažení Alexandra Velikého
+4	Alexandr Veliký
+5	Za 11 let dobyl Perskou říši a došel až k řece Indus. Řecká kultura se rozšířila po celém Blízkém východě.
+6	Osídlení Havaje Polynésany
+7	polynéští mořeplavci
+8	Polynésané plavili na dvoutrupých kanoích tisíce kilometrů a navigovali podle hvězd, vln a ptáků.
+9	Osídlení Rapa Nui
+10	Nejvzdálenější obydlený ostrov Polynésie, později proslulý sochami moai.
+11	Osídlení Nového Zélandu
+12	předkové Maorů
+13	Nový Zéland byl jednou z posledních velkých pevnin, kam lidé dorazili.
+14	Vikingové do Ameriky
+15	Erik Rudý, Leif Eriksson
+16	Kolem roku 1000 doplul Leif Eriksson do Vinlandu; osada L'Anse aux Meadows na Newfoundlandu je nejstarší evropskou stopou v Americe.
+17	Cesta Marka Pola
+18	Marco Polo
+19	Benátský kupec strávil 17 let na dvoře Kublajchána; jeho cestopis přiblížil Evropě Čínu.
+20	Cesty Ibn Battúty
+21	Ibn Battúta
+22	Marocký cestovatel ušel přes 100 000 km, víc než kdokoli před ním.
+23	Plavby Čeng Chea
+24	admirál Čeng Che
+25	Čínské pokladové loďstvo s desítkami tisíc mužů a loděmi až 100 m dlouhými doplulo do Arábie a východní Afriky. Pak Čína námořní výpravy zastavila.
+26	Bartolomeu Dias obeplul mys Dobré naděje
+27	Bartolomeu Dias
+28	Dokázal, že se dá Afriku obeplout a doplout do Indického oceánu.
+29	Kolumbova první plavba
+30	Kryštof Kolumbus
+31	Kolumbus hledal západní cestu do Indie a narazil na Ameriku. Začala trvalá spojení mezi Starým a Novým světem.
+32	Vasco da Gama do Indie
+33	Vasco da Gama
+34	První námořní cesta z Evropy do Indie otevřela Portugalsku obchod s kořením.
+35	Cabral objevil Brazílii
+36	Pedro Álvares Cabral
+37	Portugalská flotila mířící do Indie se odchýlila na západ a přistála v Brazílii.
+38	Magalhãesova cesta kolem světa
+39	Fernão de Magalhães, Juan Sebastián Elcano
+40	První obeplutí Země. Z pěti lodí a asi 270 mužů se vrátila jedna loď s 18 muži; Magalhães zahynul na Filipínách.
+41	Cesta Süan-canga do Indie
+42	mnich Süan-cang
+43	Čínský mnich putoval pro buddhistické texty do kláštera Nálanda; jeho cestopis je dodnes cenným pramenem.
+44	První plavba Jamese Cooka
+45	James Cook
+46	Cook zmapoval Nový Zéland a východní pobřeží Austrálie.
+47	Výprava Lewise a Clarka
+48	Meriwether Lewis, William Clark
+49	Průzkum západu Severní Ameriky až k Tichému oceánu.
+50	Darwinova plavba na lodi Beagle
+51	Charles Darwin
+52	Pozorování z cesty, hlavně na Galapágách, vedla Darwina k teorii evoluce.
+53	Amundsen na jižním pólu
+54	Roald Amundsen
+55	14. prosince 1911 dosáhl jako první jižního pólu, o pět týdnů dřív než Scott.

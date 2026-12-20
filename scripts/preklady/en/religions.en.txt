@@ -1,0 +1,143 @@
+0	Religions
+1	Where each religion spread and when it became dominant. Areas grow as a faith spreads and disappear where another replaced it.
+2	Wikipedia: Spread of Christianity, Spread of Islam, Silk Road transmission of Buddhism, History of Hinduism
+3	Judaism
+4	Hinduism and Vedic religion
+5	Zoroastrianism
+6	Buddhism
+7	Christianity
+8	Reformation and Protestantism
+9	Islam
+10	Israel and Judah
+11	The Temple in Jerusalem, centre of Jewish religion until its destruction in 70 and the Bar Kokhba revolt (135).
+12	Babylonian diaspora
+13	After the Babylonian conquest of Jerusalem one of the most important centres of Judaism arose here; the Babylonian Talmud was written here.
+14	Alexandria
+15	Sepharad (Iberian Peninsula)
+16	Jewish culture flourished in both Muslim and Christian Hispania until the expulsion of 1492.
+17	Ashkenaz: the Rhineland
+18	Prague
+19	One of the most important Jewish communities in Europe; the Old-New Synagogue dates from the 13th century.
+20	Polish–Lithuanian state
+21	The largest Jewish population in the world until the Holocaust.
+22	=
+23	State of Israel
+24	Vedic culture in the Punjab
+25	The Vedas, the oldest sacred texts of Hinduism, were composed.
+26	Ganges plain
+27	South India
+28	Champa (Vietnam)
+29	Funan and Angkor (Cambodia)
+30	Angkor Wat was originally dedicated to the god Vishnu.
+31	Java
+32	The Prambanan temple; the Majapahit empire was the last great Hindu state of Indonesia.
+33	=
+34	Nepal
+35	Iran
+36	The state religion of the Achaemenids and the Sasanians; after the Arab conquest gradually displaced by Islam.
+37	Sogdiana and Bactria
+38	Parsis in Gujarat
+39	Zoroastrians who fled to India still live mainly in Mumbai.
+40	Bodh Gaya – the Buddha's enlightenment
+41	Maurya Empire (Ashoka)
+42	King Ashoka supported Buddhism and sent missionaries across Asia. In India Buddhism later almost disappeared around the 12th century.
+43	Sri Lanka
+44	Gandhara
+45	The first statues of the Buddha in human form were made here, influenced by Greek art.
+46	Central Asia and the Tarim Basin
+47	China
+48	According to tradition the first Buddhist temple was in Luoyang (White Horse Temple).
+49	=
+50	Japan
+51	=
+52	Java – Borobudur
+53	Burma (Pagan)
+54	Siam and Laos
+55	Cambodia
+56	Mongolia
+57	Jerusalem – the first Christians
+58	Antioch
+59	Here the followers of Jesus were first called Christians.
+60	Asia Minor and Greece (Paul's journeys)
+61	Rome
+62	Alexandria and Egypt
+63	The Coptic Church survives here as a minority to this day.
+64	North Africa (Carthage)
+65	Home of St Augustine; after the Arab conquest Christianity gradually disappeared.
+66	Armenia – the first Christian state
+67	Aksum (Ethiopia)
+68	Georgia
+69	Roman Empire – state religion
+70	With the Edict of Thessalonica Christianity became the state religion.
+71	Ireland (St Patrick)
+72	Franks (baptism of Clovis)
+73	Nubia
+74	England
+75	Germania (St Boniface)
+76	Great Moravia (Cyril and Methodius)
+77	The Byzantine mission brought the Slavic Glagolitic script and the Slavonic liturgy.
+78	Bohemia (baptism of Bořivoj)
+79	Poland (baptism of Mieszko I)
+80	Kievan Rus'
+81	Prince Vladimir adopted Orthodox Christianity from Byzantium.
+82	Hungary (Stephen I)
+83	Scandinavia and Iceland
+84	Lithuania
+85	The last pagan state in Europe.
+86	Kingdom of Kongo
+87	Mexico and Central America
+88	Andes (Peru)
+89	Philippines
+90	Brazil
+91	North America
+92	Sub-Saharan Africa – missions
+93	South Korea
+94	Hussites (Bohemia)
+95	After Jan Hus was burned at the stake, a movement arose that anticipated the Reformation by a hundred years. It ended after the Battle of White Mountain.
+96	Wittenberg – Luther's 95 Theses
+97	Zürich (Zwingli)
+98	Northern Germany
+99	Sweden and Finland
+100	Denmark and Norway
+101	England (Church of England)
+102	Geneva (Calvin)
+103	Scotland
+104	Netherlands
+105	New England and the USA
+106	Mecca – the beginning of Islam
+107	Medina – the Hijra
+108	Arabian Peninsula
+109	Syria and Palestine
+110	Iraq
+111	Egypt
+112	Persia
+113	=
+114	=
+115	Muslim rule on the Iberian Peninsula ended with the fall of Granada in 1492.
+116	=
+117	Central Asia
+118	Somalia and the East African coast
+119	Kilwa and the Swahili Coast
+120	Kanem (Chad)
+121	Anatolia
+122	After the Battle of Manzikert the Seljuks pushed into Asia Minor.
+123	Delhi Sultanate
+124	Bengal
+125	Mali and Timbuktu
+126	Mansa Musa made a famous pilgrimage to Mecca in 1324.
+127	Sumatra (Aceh)
+128	Malacca and Malaysia
+129	Bosnia and the Balkans
+130	Uyghurs (Xinjiang)
+131	No religion
+132	Hinduism
+133	Chinese folk religions (Taoism, Confucianism)
+134	Traditional African and indigenous religions
+135	Sikhism
+136	Baháʼí
+137	Shinto
+138	Jainism
+139	Ancient Egyptian religion
+140	Mesopotamian religions
+141	Greek and Roman religion
+142	European paganism (Celtic, Germanic, Slavic…)

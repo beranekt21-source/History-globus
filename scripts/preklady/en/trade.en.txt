@@ -1,0 +1,106 @@
+0	Trade
+1	Major trade routes. Arrows flow in the direction goods travelled; the thicker the line, the larger the trade (relative to its time).
+2	Wikipedia: Silk Road, Maritime Silk Road, Amber Road, Hanseatic League, Manila galleon, Triangular trade
+3	Lapis lazuli route
+4	lapis lazuli, tin
+5	textiles, grain
+6	The blue stone from Badakhshan (Afghanistan) decorated tombs in Ur and Egypt.
+7	Trade with Meluhha (Indus – Mesopotamia)
+8	carnelian, copper, timber, ivory
+9	wool, oil, silver
+10	The Harappan civilisation traded by sea via Dilmun (Bahrain) with the cities of Sumer.
+11	Amber Road
+12	amber, furs
+13	wine, glass, bronze, coins
+14	Baltic amber travelled through Moravia to Aquileia and Rome.
+15	Phoenician maritime trade network
+16	purple dye, cedar wood, glass
+17	silver, tin, copper
+18	From Tyre to Gadir (Cádiz). The Phoenicians also spread the alphabet around the Mediterranean.
+19	Tin route
+20	tin
+21	wine, pottery
+22	Tin from Cornwall, essential for making bronze, travelled through Gaul to Massalia.
+23	Incense Route
+24	frankincense, myrrh, spices
+25	silver, textiles
+26	Camel caravans from southern Arabia; the wealth of the Nabataeans and the city of Petra.
+27	Silk Road
+28	silk, porcelain, paper, tea
+29	horses, wool, glass, silver, gold
+30	A network of caravan routes between China and the Mediterranean. Besides goods, religions, inventions and diseases spread along it.
+31	Maritime Silk and Spice Route
+32	spices (pepper, cloves, cinnamon), silk, porcelain
+33	glass, wine, gold, horses
+34	Ships sailed with the monsoon winds. Tonnes of pepper flowed to Rome, Roman gold to India.
+35	Grain for Rome
+36	grain
+37	wine, oil, coins
+38	Egypt was Rome's granary; hundreds of thousands of tonnes of wheat shipped from there every year.
+39	Trans-Saharan trade
+40	gold, slaves, ivory
+41	salt, cloth, horses, books
+42	Camel caravans exchanged West African gold for Saharan salt. The wealth of Ghana, Mali and Songhai.
+43	Tea Horse Road
+44	tea
+45	horses
+46	Mountain trails from Sichuan and Yunnan to Tibet; tea for Tibetan horses.
+47	Indian Ocean trade (Swahili Coast)
+48	gold, ivory, slaves, timber
+49	cloth, porcelain, beads
+50	Kilwa, Mombasa and Zanzibar grew rich on trade with Arabia, India and China.
+51	Route from the Varangians to the Greeks
+52	furs, honey, wax, slaves
+53	silver, silk, wine
+54	Vikings (Varangians) sailed the rivers from Scandinavia all the way to Constantinople.
+55	Venice – Levant
+56	spices, silk, cotton
+57	woollen cloth, metals, silver
+58	Venice and Genoa controlled the import of Asian goods into Europe.
+59	Hanseatic League
+60	woollen cloth, salt, wine
+61	furs, wax, grain, herring, timber
+62	A league of trading towns from London to Novgorod controlled trade in the North and Baltic Seas.
+63	Portuguese route around Africa
+64	spices, silk, porcelain
+65	silver, weapons, cloth
+66	Vasco da Gama reached India in 1498. The Portuguese thereby bypassed both Venice and the Ottomans.
+67	Triangular trade
+68	enslaved people from Africa
+69	sugar, tobacco, cotton, rum
+70	European goods to Africa, from there about 12.5 million enslaved people across the Atlantic, and plantation crops back to Europe.
+71	Manila galleon
+72	American silver
+73	silk, porcelain, spices
+74	The first regular route linking the Americas and Asia. American silver flooded China.
+75	Spanish treasure fleet
+76	silver, gold, cocoa
+77	wine, cloth, weapons
+78	Convoys brought silver from Potosí and Zacatecas to Seville.
+79	Dutch East India Company (VOC)
+80	spices, tea, porcelain, coffee
+81	silver, cloth
+82	The world's first joint-stock company; from Batavia it ran trade with Asia and traded with Japan through the islet of Dejima.
+83	Tea and opium (Canton – London – Calcutta)
+84	tea, silk, porcelain
+85	opium from India, silver
+86	Britain paid for Chinese tea with Indian opium, which led to the Opium Wars.
+87	Suez Canal route
+88	manufactured goods, coal
+89	cotton, tea, jute, oil
+90	The canal shortened the route from Europe to India by 7,000 km.
+91	Panama Canal
+92	manufactured goods
+93	raw materials, food
+94	A link between the Atlantic and the Pacific without sailing around South America.
+95	Oil from the Persian Gulf
+96	manufactured goods, weapons
+97	About a fifth of the world's oil still flows through the Strait of Hormuz.
+98	Asia – Europe container route
+99	electronics, clothing, machinery
+100	cars, food, scrap
+101	Containers made shipping so cheap that most manufacturing moved to Asia.
+102	Trans-Pacific trade
+103	electronics, consumer goods
+104	soybeans, aircraft, technology
+105	Trade between China and the USA became the largest trading relationship in the world.

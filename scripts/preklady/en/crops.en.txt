@@ -1,0 +1,54 @@
+0	Crop exchange
+1	Where the major crops were first grown and how they spread. After 1492 the great exchange between the Americas and the rest of the world began.
+2	Wikipedia: Neolithic founder crops, Columbian exchange, History of the potato, History of coffee, History of tea
+3	Origins of agriculture
+4	From the Americas to the world
+5	From the Old World to the Americas
+6	Coffee and tea
+7	Fertile Crescent: wheat and barley
+8	Here people first began growing grain and keeping sheep, goats and cattle.
+9	China: rice (Yangtze)
+10	China: millet (Yellow River)
+11	Mexico: maize
+12	Maize was bred from the wild grass teosinte in the Balsas River valley.
+13	Andes: potatoes
+14	New Guinea: taro and bananas
+15	Sahel: sorghum and millet
+16	Maize in Spain
+17	Maize and cassava in Africa
+18	American crops now feed a large part of Africa.
+19	Maize and sweet potatoes in China
+20	American crops allowed China's population to grow in the 18th century.
+21	Chilli peppers in India
+22	The Portuguese brought chillies to Goa; Indian cuisine had not known them before.
+23	Tomatoes in Italy
+24	Tobacco in Europe
+25	Chocolate in Spain
+26	Potatoes in Ireland
+27	Ireland became dependent on potatoes; potato blight caused the famine of 1845–1849.
+28	Potatoes in Prussia
+29	Frederick the Great ordered potatoes to be planted as protection against famine.
+30	Potatoes in Bohemia
+31	Potatoes spread widely in Bohemia after the famine of 1770–1772.
+32	Potatoes in Russia
+33	Sugar cane in Brazil
+34	Sugar cane plantations drove the trade in enslaved people from Africa.
+35	Wheat and cattle in Mexico
+36	Horses on the Great Plains
+37	Horses that escaped from the Spanish changed the lives of the Plains peoples: hunters on foot became riders.
+38	Sugar in the Caribbean
+39	Coffee in Brazil
+40	Brazil later became the world's largest coffee producer.
+41	Wild coffee in Ethiopia
+42	Coffee in Yemen (Mocha)
+43	Coffee houses in Istanbul
+44	Coffee in Venice
+45	Coffee in Java
+46	Coffee house in Vienna
+47	First coffee house in Prague
+48	It was opened by the Armenian Deodatus Damajan in the House at the Golden Serpent.
+49	Tea in China
+50	Tea in Japan
+51	Tea in the Netherlands and England
+52	Tea plantations in Assam
+53	Tea in Kenya
