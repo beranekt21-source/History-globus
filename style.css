@@ -317,3 +317,27 @@ h3 .cnt{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
 .medlist button:hover{background:var(--line)}.medlist button[data-none]{cursor:default}
 .rklist li.cz .rknm{font-weight:700}
 .desc .med{vertical-align:middle;margin-left:4px}
+
+/* kontextové okno: video nebo graf */
+#ctxw{position:absolute;left:262px;top:104px;width:min(520px,calc(100% - 640px));min-width:340px;max-height:calc(100% - 104px - var(--timeH,170px) - 26px);overflow:auto;padding:10px 14px 12px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.18);z-index:5}
+#ctxw[hidden]{display:none}
+#ctxw audio{display:block;width:100%;margin:10px 0 4px}
+#ctxw video{display:block;width:100%;max-height:52vh;margin:8px 0 4px;border-radius:6px;background:#000}
+#ctxw .rknote a,.cxfail a{color:var(--accent);font-weight:600}
+.cxfail{margin:10px 0;padding:10px;border-radius:6px;background:var(--line)}
+.cxchart{display:block;width:100%;height:auto;margin:6px 0 2px;cursor:crosshair}
+.cxchart text{font:500 10px Inter,sans-serif;fill:var(--mute)}
+.cxchart .grid{stroke:var(--line);stroke-width:1}
+.cxchart .now{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 3}
+.cxchart .nowt{font:700 12px Inter,sans-serif;fill:var(--accent)}
+.cxchart .ms{font:600 9.5px Inter,sans-serif;fill:var(--ink)}
+.mediabtn{display:inline-flex;align-items:center;gap:4px;margin:4px 0 10px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:600 13px Inter,sans-serif;color:var(--accent);cursor:pointer}
+.mediabtn:hover{border-color:var(--accent)}
+#sideWrap.hid~#ctxw{left:16px}
+@media (max-width:860px){
+  #ctxw{left:12px;right:12px;width:auto;min-width:0;top:128px;max-height:calc(100dvh - 128px - var(--timeH,170px) - 70px);z-index:7}
+  body.cx-open #legend{display:none}
+}
+@media (max-width:600px){#ctxw{left:8px;right:8px;top:calc(92px + env(safe-area-inset-top));max-height:calc(100dvh - 92px - var(--timeH,170px) - 64px)}}
+.cxnow{margin:8px 0 0;font-size:14px}
+.cxnow i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:6px;box-shadow:0 0 0 2px #fff}

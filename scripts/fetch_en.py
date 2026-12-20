@@ -4,10 +4,10 @@ import json, os, re, time, urllib.request, urllib.parse
 UA = {'User-Agent': 'history-globe-builder/1.0'}
 HERE = os.path.dirname(__file__); C = os.path.join(HERE, 'cache'); DATA = os.path.join(HERE, '..', 'data')
 def get(url):
-    for i in range(15):
+    for i in range(60):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r: return json.loads(r.read().decode())
-        except Exception as e: print("retry", e, flush=True); time.sleep(min(120, 20 * (i + 1)))
+        except Exception as e: print("retry", e, flush=True); time.sleep(min(90, 15 + 10 * i))
     raise SystemExit('failed')
 def load(p): return json.load(open(p)) if os.path.exists(p) else {}
 ev = json.load(open(os.path.join(DATA, 'events.json')))
@@ -44,7 +44,7 @@ for i in range(0, len(todo), 20):
         q = back.get(pg.get('title'))
         if q: out[q] = pg.get('extract', '')
     for q in b: out.setdefault(q, '')
-    if i % 400 == 0: print('ex', i, len(todo)); json.dump(out, open(p, 'w'))
+    if i % 100 == 0: print('ex', i, len(todo), flush=True); json.dump(out, open(p, 'w'))
     time.sleep(3)
 json.dump(out, open(p, 'w'))
 print('done', len(wd), len(out))

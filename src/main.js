@@ -74,7 +74,7 @@ const S = {
 /* ---------- data ---------- */
 const D = {
   land50: null, land110: null, borderYears: [], borders: new Map(), names: {},
-  events: [], layers: {}, extracts: {},
+  events: [], layers: {}, extracts: {}, media: { ev: {}, oly: {} },
 };
 
 /* ---------- pomocné funkce ---------- */
@@ -1514,8 +1514,8 @@ function renderPanel() {
       : `<h2>Svět v letech ${esc(fmtRange(w0, w1))}</h2><p class="lead">Nejvýznamnější události, které probíhaly současně v různých částech světa.</p>`;
     const pn = popNow();
     if (pn) {
-      h += EN ? `<h3>Population in ${esc(fmtYear(pn.y))}</h3><p class="lead">About <b>${esc(fmtPop(pn.world))}</b> people lived in the world.</p>`
-        : `<h3>Počet obyvatel v roce ${esc(fmtYear(pn.y))}</h3><p class="lead">Na světě žilo asi <b>${esc(fmtPop(pn.world))}</b> lidí.</p>`;
+      h += EN ? `<h3>Population in ${esc(fmtYear(pn.y))} <button class="link rk-inline" data-cxpop="w">growth chart ›</button></h3><p class="lead">About <b>${esc(fmtPop(pn.world))}</b> people lived in the world.</p>`
+        : `<h3>Počet obyvatel v roce ${esc(fmtYear(pn.y))} <button class="link rk-inline" data-cxpop="w">graf růstu ›</button></h3><p class="lead">Na světě žilo asi <b>${esc(fmtPop(pn.world))}</b> lidí.</p>`;
       if (PD) {
         const top = rankStates().sort((a, b) => b.mil - a.mil).slice(0, 5);
         if (top.length) h += `<h3>${tx('Nejlidnatější státy (odhad)', 'Most populous states (estimate)')} <button class="link rk-inline" data-rkopen="states">${tx('celý žebříček ›', 'full ranking ›')}</button></h3><ul class="list">${top.map((o) => `<li><button data-pol="${curBorders.indexOf(o.b)}"><span class="y">${esc(fmtPop(o.mil))}</span><span class="nm">${esc(o.name)}</span><span class="rg">${fmtDens(o.dens)} ${tx('ob./km²', '/km²')}</span></button></li>`).join('')}</ul>`;
@@ -1578,6 +1578,7 @@ function renderPanel() {
     if (e.glob) h += `<span class="chip" style="background:var(--accent)">${tx('Celosvětová událost', 'Global event')}</span>`;
     if (e.big) h += `<span class="chip" style="background:#f2b705;color:#3a2b00">★ ${tx('Průlomový vynález', 'Breakthrough invention')}</span>`;
     if (e.desc) h += `<p class="desc">${esc(e.desc)}</p>`;
+    if (D.media.ev[e.id]) h += `<button class="mediabtn" data-cxvid="e|${esc(e.id)}" data-title="${esc(e.name)}">▶ ${tx('Dobové video', 'Archive video')}${D.media.ev[e.id].length > 1 ? ` (${D.media.ev[e.id].length})` : ''}</button>`;
     if (EN) { if (ex) h += `<p class="extract">${esc(ex)}</p>`; }
     else if (ex && e.cs) h += `<p class="extract">${esc(ex)}</p>`;
     else if (ex && /[áčďéěíňóřšťúůýž]/i.test(ex)) h += `<p class="extract">${esc(ex)}</p><p class="extract-note after">Přeloženo z anglické Wikipedie (česká Wikipedie článek zatím nemá).</p>`;
@@ -1638,6 +1639,7 @@ function renderPanel() {
     if (!all.length) h += `<p class="lead">${EN ? `No Games had been held here by ${esc(fmtYear(w1))}.` : `Do roku ${esc(fmtYear(w1))} se tu žádné hry nekonaly.`}</p>`;
     for (const g of all) {
       h += `<h3>${esc(olyTitle(g))}${g.x ? tx(' – zrušeno', ' – cancelled') : ''}</h3><p class="extract">${esc(g.t)}</p>`;
+      if (!g.x && D.media.oly.anthem) h += `<button class="mediabtn" data-cxvid="o|${g.y}${g.s}" data-title="${esc(olyTitle(g))}">${D.media.oly[g.y + g.s] ? `▶ ${tx('Video a olympijská hymna', 'Video and Olympic Hymn')}` : `♪ ${tx('Olympijská hymna', 'Olympic Hymn')}`}</button>`;
       if (g.m) {
         const cz = g.m.findIndex((r) => CZ_NOC.includes(r[0]));
         h += `<ol class="medlist">${g.m.slice(0, 5).map((r, i) => `<li><button ${L.nocs[r[0]][1] != null ? `data-fly="${L.nocs[r[0]][1]},${L.nocs[r[0]][2]}"` : 'data-none'}><span class="rkn">${i + 1}.</span><span class="nm">${esc(L.nocs[r[0]][0])}</span>${medals(r[1], r[2], r[3])}</button></li>`).join('')}</ol>`;
@@ -1672,7 +1674,7 @@ function renderPanel() {
     else h += v != null && v > 0 ? `<p>V roce ${esc(fmtYear(S.year))} asi <b>${esc(fmtPop(v * k))}</b> obyvatel${sel.city ? '' : ` (${(v / popAt(L.world, S.year) * 100).toLocaleString(LOC, { maximumFractionDigits: 1 })} % světa)`}.</p>` : `<p>V roce ${esc(fmtYear(S.year))} město neexistovalo nebo bylo opuštěné.</p>`;
     if (o.t) h += `<p class="extract">${esc(o.t)}</p>`;
     const mx = Math.max(...o.p.map((q) => q[1]));
-    h += `<h3>${tx('Vývoj', 'Over time')}</h3><table class="poptab">${o.p.map(([y, q]) => `<tr${Math.abs(y - S.year) < 1 ? ' class="cur"' : ''}><td>${esc(fmtYear(y))}</td><td><i style="width:${(q / mx) * 100}%;background:${sel.city ? CITY_COL : POP_COL}"></i></td><td>${q > 0 ? esc(fmtPop(q * k)) : '–'}</td></tr>`).join('')}</table>`;
+    h += `<h3>${tx('Vývoj', 'Over time')} <button class="link rk-inline" data-cxpop="${sel.city ? 'c' : 'r'}|${esc(o.n)}">${tx('graf ›', 'chart ›')}</button></h3><table class="poptab">${o.p.map(([y, q]) => `<tr${Math.abs(y - S.year) < 1 ? ' class="cur"' : ''}><td>${esc(fmtYear(y))}</td><td><i style="width:${(q / mx) * 100}%;background:${sel.city ? CITY_COL : POP_COL}"></i></td><td>${q > 0 ? esc(fmtPop(q * k)) : '–'}</td></tr>`).join('')}</table>`;
     h += `<p class="desc">${EN ? `Figures before 1800 are rough estimates by historians and demographers; values between the listed years are interpolated. ${sel.city ? 'For cities the figure covers the whole metropolitan area.' : 'Regions correspond to today\'s countries.'}` : `Údaje před rokem 1800 jsou hrubé odhady historiků a demografů; mezi uvedenými roky se hodnota dopočítává. ${sel.city ? 'U měst jde o obyvatele celé aglomerace.' : 'Oblasti odpovídají dnešním státům.'}`} ${tx('Zdroj', 'Source')}: ${esc(L.source)}</p>`;
     if (sel.city) {
       const rows = [];
@@ -1801,6 +1803,8 @@ async function jumpTo(y0, y1) {
 panelBody.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) panelAction(b); });
 async function panelAction(b) {
   if (b.dataset.rkopen) { openRank(b.dataset.rkopen); return; }
+  if (b.dataset.cxvid) { const [k, id] = b.dataset.cxvid.split('|'); openCtx({ kind: 'video', list: k === 'o' ? [...(D.media.oly[id] || []), ...(D.media.oly.anthem || [])] : D.media.ev[id] || [], title: b.dataset.title || '' }); return; }
+  if (b.dataset.cxpop != null) { const [k, n] = b.dataset.cxpop.split('|'); openCtx({ kind: 'pop', k: k || 'w', n: n || '' }); return; }
   if (b.dataset.fly) { const [lo, la] = b.dataset.fly.split(',').map(Number); flyTo(lo, la, Math.max(S.zoom, 2.2)); return; }
   if (b.dataset.back != null) {
     if (S.themeBack && S.selected?.type !== 'theme') S.selected = S.themeBack;
@@ -2013,6 +2017,106 @@ function renderRank() {
   $('#rankBody').innerHTML = h;
   el.hidden = false;
 }
+/* ---------- kontextové okno: dobové video nebo graf počtu obyvatel ---------- */
+const CX = { open: false };
+function openCtx(o) {
+  Object.assign(CX, { log: false, i: 0 }, o, { open: true });
+  if (innerWidth <= 860) { RK.open = false; renderRank(); $('#sideWrap').classList.remove('open'); }
+  renderCtx();
+}
+// soubor z Wikimedia Commons: [název, md5 prefix "ab"]
+const commonsUrl = (f, ab, tc) => {
+  const e = encodeURIComponent(f.replace(/ /g, '_'));
+  return ab ? `https://upload.wikimedia.org/wikipedia/commons/${tc ? 'transcoded/' : ''}${ab[0]}/${ab}/${e}${tc ? `/${e}.${tc}` : ''}` : `https://commons.wikimedia.org/wiki/Special:FilePath/${e}`;
+};
+const vidTitle = (f) => f.replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ');
+function renderCtx() {
+  const el = $('#ctxw');
+  el.hidden = !CX.open;
+  document.body.classList.toggle('cx-open', CX.open);
+  if (!CX.open) { el.innerHTML = ''; return; }
+  let h = '';
+  if (CX.kind === 'video') {
+    const [f, ab] = CX.list[CX.i] || [];
+    const page = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent((f || '').replace(/ /g, '_'))}`;
+    const isAud = (x) => x?.[2] === 'a';
+    h += `<div class="rkhead"><h2>${esc(CX.title)}<span>${isAud(CX.list[CX.i]) ? tx('Nahrávka', 'Recording') : tx('Video', 'Video')} · Wikimedia Commons</span></h2><button class="rkx" data-cxclose aria-label="${tx('Zavřít', 'Close')}">×</button></div>`;
+    if (CX.list.length > 1) h += `<div class="rktabs">${CX.list.map((x, i) => `<button aria-selected="${i === CX.i}" data-cxi="${i}">${isAud(x) ? (/anthem/i.test(x[0]) ? tx('Hymna', 'Hymn') : tx('Zvuk', 'Audio')) : `${tx('Video', 'Video')} ${i + 1}`}</button>`).join('')}</div>`;
+    if (f && isAud(CX.list[CX.i])) {
+      h += `<audio controls preload="metadata">${ab ? `<source src="${commonsUrl(f, ab, 'mp3')}" type="audio/mpeg">` : ''}<source src="${commonsUrl(f, ab)}"></audio>`;
+      if (/anthem/i.test(f)) h += `<p class="rknote">${tx('Olympijská hymna (Spyros Samaras a Kostis Palamas, 1896) zní při zahájení a zakončení každých her.', 'The Olympic Hymn (Spyros Samaras and Kostis Palamas, 1896) is played at the opening and closing of every Games.')}</p>`;
+    } else if (f) {
+      const srcs = (ab && !/\.mp4$/i.test(f) ? [`<source src="${commonsUrl(f, ab, '480p.vp9.webm')}" type="video/webm">`, `<source src="${commonsUrl(f, ab, '360p.webm')}" type="video/webm">`] : []).concat(`<source src="${commonsUrl(f, ab)}">`);
+      h += `<video controls preload="metadata" playsinline>${srcs.join('')}</video>`;
+      h += `<p class="rknote">${esc(vidTitle(f))}. ${tx('Volně šiřitelné video, autor a licence na', 'Freely licensed video; author and licence on')} <a href="${page}" target="_blank" rel="noopener">${tx('stránce souboru', 'the file page')}</a>.</p>`;
+    }
+    if (f) h += `<p class="cxfail" hidden>${tx('Záznam se tady nepodařilo přehrát (některé prohlížeče a vložené stránky přehrávání z cizích webů blokují).', 'The recording could not be played here (some browsers and embedded pages block playback from other sites).')} <a href="${page}" target="_blank" rel="noopener">${tx('Přehrát na Wikimedia Commons ›', 'Play on Wikimedia Commons ›')}</a></p>`;
+  } else {
+    const L = D.layers[POP];
+    const o = CX.k === 'w' ? null : (CX.k === 'c' ? L.cities : L.regions).find((x) => x.n === CX.n);
+    const ser = o ? o.p.map(([y, v]) => [y, CX.k === 'c' ? v / 1000 : v]) : L.world;
+    const name = o ? o.n : tx('Svět', 'World');
+    h += `<div class="rkhead"><h2>${esc(name)}<span>${tx('Počet obyvatel v čase', 'Population over time')}${CX.k === 'c' ? tx(' (celá aglomerace)', ' (whole metro area)') : ''}</span></h2><button class="rkx" data-cxclose aria-label="${tx('Zavřít', 'Close')}">×</button></div>`;
+    h += `<div class="rktabs"><button aria-selected="${!CX.log}" data-cxlog="0">${tx('Lineárně', 'Linear')}</button><button aria-selected="${CX.log}" data-cxlog="1">${tx('Logaritmicky', 'Logarithmic')}</button></div>`;
+    const v = popAt(ser, S.year, false);
+    h += `<p class="cxnow"><i></i>${esc(fmtYear(S.year))}: ${v != null && v > 0 ? `${tx('asi', 'about')} <b>${esc(fmtPop(v))}</b> ${o ? tx('obyvatel', 'inhabitants') : tx('lidí', 'people')}` : tx('bez údajů', 'no data')}</p>`;
+    h += popChart(ser, CX.log, o ? (CX.k === 'c' ? CITY_COL : POP_COL) : POP_COL, !o);
+    h += `<p class="rknote">${tx('Časová osa je jako u posuvníku – novější dějiny mají víc místa. Klepnutím do grafu se přesunete do daného roku.', 'The time axis matches the slider – recent history gets more room. Click the chart to jump to that year.')}</p>`;
+  }
+  el.innerHTML = h;
+  const vid = el.querySelector('video, audio');
+  if (vid) {
+    const fail = () => { vid.hidden = true; el.querySelector('.cxfail').hidden = false; };
+    const last = vid.querySelector('source:last-of-type');
+    last.addEventListener('error', fail);
+    vid.addEventListener('error', fail);
+  }
+}
+function popChart(ser, log, col, world) {
+  const W = 480, H = 230, l = 58, r = 12, t = 14, b = 26;
+  const ys = ser.filter(([, v]) => v > 0);
+  const y0 = Math.max(MIN_Y, ys[0][0]), y1 = MAX_Y;
+  const p0 = yearToPos(y0), p1 = yearToPos(y1);
+  const X = (y) => l + ((yearToPos(y) - p0) / (p1 - p0)) * (W - l - r);
+  const mx = Math.max(...ys.map(([, v]) => v)), mn = Math.max(Math.min(...ys.map(([, v]) => v)), mx / 1e4);
+  const Y = log ? (v) => t + (1 - (Math.log10(Math.max(v, mn)) - Math.log10(mn)) / (Math.log10(mx) - Math.log10(mn))) * (H - t - b) : (v) => t + (1 - v / mx) * (H - t - b);
+  const pts = [];
+  for (let i = 0; i <= 240; i++) { const y = posToYear(p0 + ((p1 - p0) * i) / 240), v = popAt(ser, y, false); if (v != null && v > 0) pts.push(`${X(y).toFixed(1)},${Y(v).toFixed(1)}`); }
+  let s = `<svg class="cxchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tx('Graf počtu obyvatel', 'Population chart')}" data-p0="${p0}" data-p1="${p1}" data-l="${l}" data-r="${r}" data-w="${W}">`;
+  // osy a mřížka
+  const st = (() => { const raw = mx / 4, k = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].map((m) => m * k).find((m) => m >= raw); })();
+  const gy = log ? [1e-3, 1e-2, 0.1, 1, 10, 100, 1000, 1e4].filter((v) => v >= mn * 0.99 && v <= mx * 1.01) : [...Array(Math.floor(mx / st) + 1)].map((_, i) => i * st);
+  for (const v of gy) s += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${l - 5}" y="${Y(v) + 4}" text-anchor="end">${esc(v > 0 ? fmtPop(v) : '0')}</text>`;
+  for (const y of [-3000, -1000, 1, 1000, 1500, 1800, 1900, 2000].filter((y) => y >= y0)) s += `<line x1="${X(y)}" x2="${X(y)}" y1="${t}" y2="${H - b}" class="grid"/><text x="${X(y)}" y="${H - b + 15}" text-anchor="middle">${y === 1 ? '0' : y < 0 ? -y + tx(' př.', ' BC') : y}</text>`;
+  if (pts.length) s += `<polygon points="${pts[0].split(',')[0]},${H - b} ${pts.join(' ')} ${pts[pts.length - 1].split(',')[0]},${H - b}" fill="${col}" opacity=".13"/>`;
+  s += `<polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  // milníky: každá další miliarda lidí
+  if (world) for (let bn = 1; bn * 1000 <= mx; bn++) {
+    let yy = null; for (let y = 1500; y <= MAX_Y; y++) if (popAt(ser, y) >= bn * 1000) { yy = y; break; }
+    if (yy != null) s += `<circle cx="${X(yy)}" cy="${Y(bn * 1000)}" r="2.6" fill="${col}"/>${!log && bn <= 8 && (bn < 3 || bn % 2 === 0 || bn === 8) ? `<text x="${X(yy) - 5}" y="${Y(bn * 1000) + 3}" text-anchor="end" class="ms">${bn} ${tx('mld.', 'bn')} ${yy}</text>` : ''}`;
+  }
+  // kde právě jsme
+  const v = popAt(ser, S.year, false);
+  if (S.year >= y0) {
+    const x = X(S.year);
+    s += `<line x1="${x}" x2="${x}" y1="${t}" y2="${H - b}" class="now"/>`;
+    if (v != null && v > 0) s += `<circle cx="${x}" cy="${Y(v)}" r="5.5" fill="var(--accent)" stroke="#fff" stroke-width="2"/>`;
+  }
+  return s + '</svg>';
+}
+$('#ctxw').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button');
+  if (b?.dataset.cxclose != null) { CX.open = false; renderCtx(); return; }
+  if (b?.dataset.cxi) { CX.i = +b.dataset.cxi; renderCtx(); return; }
+  if (b?.dataset.cxlog) { CX.log = b.dataset.cxlog === '1'; renderCtx(); return; }
+  const svg = ev.target.closest('svg.cxchart');
+  if (svg) {
+    const rc = svg.getBoundingClientRect(), d = svg.dataset;
+    const px = ((ev.clientX - rc.left) / rc.width) * +d.w;
+    const f = (px - +d.l) / (+d.w - +d.l - +d.r);
+    if (f >= 0 && f <= 1) setYear(niceYear(posToYear(+d.p0 + f * (+d.p1 - +d.p0))));
+  }
+});
 function openRank(tab) {
   RK.open = true; if (tab) { RK.tab = tab; RK.n = 10; }
   if (innerWidth <= 860) { $('#sideWrap').classList.remove('open'); $('#btnLayers').setAttribute('aria-expanded', 'false'); }
@@ -2204,7 +2308,7 @@ function renderSide() {
     h += `<details class="grp" data-grp="${g.id}" ${S.closed.has(g.id) ? '' : 'open'}><summary>${esc(g.name)}</summary>${body}</details>`;
   }
   $('#groups').innerHTML = h;
-  renderLegend(); renderRank();
+  renderLegend(); renderRank(); if (CX.open && CX.kind === 'pop') renderCtx();
 }
 $('#groups').addEventListener('toggle', (ev) => {
   const d = ev.target.closest('details'); if (!d) return;
@@ -2515,6 +2619,7 @@ const ABOUT_EN = `<h2>About the data</h2>
     <p><b>Events</b> come from <a href="https://www.wikidata.org">Wikidata</a> (CC0): battles, wars, treaties, revolutions, disasters, epidemics, expeditions and more. Descriptions and excerpts are from the English <a href="https://en.wikipedia.org">Wikipedia</a> (CC BY-SA 4.0). The size of a bubble reflects how many language editions of Wikipedia have an article about the event.</p>
     <p><b>Borders of empires</b> up to 1885 come from the <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> project (André Ourednik and contributors, GPL-3.0). These are approximate maps for about 40 points in time; the nearest earlier map is always shown. <b>From 1886</b> the borders of states and colonies are exact for the given date, from the <a href="https://icr.ethz.ch/data/cshapes/">CShapes 2.0</a> dataset (Schvitz, Girardin, Rüegger, Weidmann, Cederman, Gleditsch 2022, CC BY-NC-SA 4.0). Territory colours are clipped to the coastlines from <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
     <p><b>Thematic layers</b> (trade, languages, religions, currency, epidemics, railways, spaceflight) were compiled by hand from Wikipedia articles. <b>Population</b> is based on estimates by McEvedy and Jones, T. Chandler, the UN (World Population Prospects 2024) and Gapminder; population density of states is an estimate in which the populations of today's countries are divided by area over the borders of the time, and figures before 1800 are only rough. <b>Economy</b> (dominant sector) was compiled by hand from Wikipedia articles on the economy and economic history of individual countries; shares of GDP from 1960 are from the World Bank. It is carried over to historical territories according to today's countries, so it is a simplification. <b>Olympic Games</b>: host cities and medal tables of all Summer (from 1896) and Winter Games (from 1924) according to the IOC, taken from Wikipedia. <b>Car industry</b>: vehicle production by country from 1950 and by manufacturer from 2001 comes from OICA data (via Wikipedia, sales from 2018); older figures are approximate. <b>Numbers of speakers and believers</b> (rankings) are rough estimates: the share of speakers in today's countries × estimated population, current values from Ethnologue, Wikipedia and the Pew Research Center. <b>Technology and inventions</b> are hand-picked milestones (gold ring = breakthrough invention), placed where the invention was made or first demonstrated. <b>Connections</b> (similar events in other times) are found by event type in Wikidata. This is a simplification: a patch marks an area, not an exact border.</p>
+    <p><b>Videos and the hymn</b> are freely licensed files from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, linked to events in Wikidata; the author and licence are given on each file's page. Some browsers and embedded pages block playback from other sites; a link then leads straight to Commons.</p>
     <p><b>Land map:</b> Natural Earth (public domain).</p>
     <p>The data are incomplete and cover Europe better than other parts of the world. Blurred edges mean uncertainty in place or time. The original version of this globe is Czech (Globus dějin); English translations of the layers were made for Globe in Time.</p>
     <form method="dialog"><button class="btn">Close</button></form>`;
@@ -2547,6 +2652,7 @@ function applyLang() {
   $('#panelToggle').setAttribute('aria-label', 'Collapse or expand the panel');
   $('#panelTab').title = 'Hide panel';
   $('#rank').setAttribute('aria-label', 'Ranking');
+  $('#ctxw').setAttribute('aria-label', 'Context window');
   $('#legend').setAttribute('aria-label', 'Legend');
   set('#legendHead', 'textContent', 'Legend');
   $('#btnPrev').setAttribute('aria-label', 'Step back');
@@ -2583,6 +2689,7 @@ async function init() {
     for (const e of D.events) { const x = en[e.id]; if (x) { e.name = x[0] || e.name; e.desc = x[1] || ''; } e.cs = ''; }
   }
   for (const e of D.events) byId.set(e.id, e);
+  getJSON('data/media.json').then((x) => { D.media = x; if (S.selected) renderPanel(); }).catch(() => {});
   const [ls, types] = await Promise.all([Promise.all(LAYER_FILES.map((f) => getJSON(`data/${EN ? 'en/' : ''}layers/${f}.json`))), getJSON(`data/${EN ? 'en/' : ''}types.json`).catch(() => null)]);
   D.types = types;
   LAYER_FILES.forEach((f, i) => { D.layers[f] = ls[i]; ls[i].key = f; });
