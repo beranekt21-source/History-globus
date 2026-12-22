@@ -37,6 +37,7 @@ const ECO = 'economy';
 const AUTO = 'automotive';
 const OLY = 'olympics', OLY_COL = '#0a7cc4';
 const LAYER_FILES = [...ROUTES, ...DIFF, POP, SPACE, ECO, AUTO, OLY];
+const PPL = 'people', PPL_COL = '#8e5cc8'; // osobnosti: jeden soubor s oběma jazyky, načítá se na pozadí
 // vrstvy, které barví státy – zapnutá může být vždy jen jedna
 const COLOR_LAYERS = [POP, ECO, AUTO];
 const SPACE_COL = '#5b2c83';
@@ -485,6 +486,43 @@ function olyNow() {
   return [...by.values()].filter((o) => o.all.some((g) => !g.x) || o.cur.length);
 }
 let olyHits = [];
+/* ---------- osobnosti ---------- */
+const PPL_OFF = new Set(); // obory skryté v legendě
+const pplOn = () => S.layers.has(PPL) && !!D.layers[PPL];
+function loadPeople(L) {
+  const ix = Object.fromEntries(L.cols.map((c, i) => [c, i]));
+  L.key = PPL;
+  L.list = L.people.map((r) => {
+    const v = (k) => r[ix[k]];
+    const p = { q: v('q'), n: EN ? v('n_en') : v('n'), b: v('b'), d: v('d'), lon: v('lon'), lat: v('lat'), sl: v('sl'), g: v('g'),
+      desc: EN ? v('desc_en') : v('desc') || '', wiki: EN ? v('en') : v('cs'), wikiEn: v('en'), img: v('img'), imgh: v('imgh'),
+      bp: EN ? v('bp_en') || v('bp') : v('bp'), dp: EN ? v('dp_en') || v('dp') : v('dp'), at: v('at') };
+    p.e = p.d ?? (p.b < 1930 ? p.b + 70 : MAX_Y); // bez data úmrtí: žije, u starších odhad
+    return p;
+  });
+  L.byQ = new Map(L.list.map((p) => [p.q, p]));
+  for (const g of Object.values(L.groups)) if (EN) g.name = g.name_en;
+  if (EN) { L.desc = L.desc_en; L.source = L.source_en; }
+  delete L.people;
+}
+const pplAge = (p, y) => y - p.b - (p.b < 0 && y > 0 ? 1 : 0);
+const pplLife = (p) => (p.d != null ? fmtRange(p.b, p.d).replace(' – ', '–') : `${tx('nar.', 'b.')} ${fmtYear(p.b)}`);
+// rok, kdy byl člověk v nejlepších letech (pro skok na časové ose)
+const pplYear = (p) => Math.min(MAX_Y, p.b + Math.max(20, Math.min(45, Math.round((p.e - p.b) * 0.65))));
+let pplCache = { k: '' };
+function pplNow() {
+  if (!pplOn()) return [];
+  const [w0, w1] = win(), k = `${w0}|${w1}|${[...PPL_OFF].join()}`;
+  if (pplCache.k !== k) pplCache = { k, list: D.layers[PPL].list.filter((p) => p.b + 15 <= w1 && p.e >= w0 && !PPL_OFF.has(p.g)) };
+  return pplCache.list;
+}
+let pplHits = [];
+function commonsThumb(f, h, w = 240) {
+  if (!f || /\.tiff?$/i.test(f)) return '';
+  const F = f.replace(/ /g, '_'), e = encodeURIComponent(F);
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h}/${e}/${w}px-${e}${/\.svg$/i.test(F) ? '.png' : ''}`;
+}
+const pplRow = (p) => row(`data-ppl="${p.q}"`, pplLife(p), p.n, D.layers[PPL].groups[p.g].name);
 function globalNow() {
   const [w0, w1] = win();
   const out = D.events.filter((e) => e.glob && e.y0 <= w1 && e.y1 >= w0).map((e) => ({ name: e.name, ev: e }));
@@ -1133,6 +1171,26 @@ function drawOver(t) {
     pointLabel(ctx, x, y, r, lines, dark ? '#9fd3ff' : OLY_COL);
   }
 
+  // osobnosti: puntík v místě narození po dobu dospělého života, nejznámější s popiskem
+  pplHits = [];
+  if (pplOn()) {
+    const G = D.layers[PPL].groups, N = Math.round(Math.min(150, 24 + 14 * S.zoom));
+    for (const p of pplNow()) {
+      if (pplHits.length >= N) break;
+      if (!visible(p.lon, p.lat)) continue;
+      const [x, y] = proj([p.lon, p.lat]);
+      const sel = S.selected?.type === 'person' && S.selected.p === p;
+      const r = 2.4 + Math.min(4.2, Math.max(0, (p.sl - 60) / 60));
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = G[p.g].color; ctx.fill();
+      ctx.lineWidth = sel ? 3 : 1.3; ctx.strokeStyle = sel ? '#111' : '#fff'; ctx.stroke();
+      pplHits.push({ x, y, r, p });
+    }
+    const sp = S.selected?.type === 'person' ? pplHits.find((h) => h.p === S.selected.p) : null;
+    const lab = pplHits.slice(0, MOB ? 5 : 14); if (sp && !lab.includes(sp)) lab.unshift(sp);
+    for (const h of lab) pointLabel(ctx, h.x, h.y, h.r, [[h.p.n, true]], dark ? shade(G[h.p.g].color, 1.5) : G[h.p.g].color);
+  }
+
   // popisky nejvýznamnějších bublin
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   let shown = 0;
@@ -1307,6 +1365,9 @@ function pick(x, y) {
   const pad = TOUCH ? 12 : 4;
   for (const h of spaceHits) if (Math.hypot(h.x - x, h.y - y) <= h.r + (TOUCH ? 8 : 0)) return { kind: 'space', site: h.site };
   for (const h of olyHits) if (Math.hypot(h.x - x, h.y - y) <= h.r + (TOUCH ? 8 : 0)) return { kind: 'oly', id: h.id };
+  { let pb = null, pd = Infinity;
+    for (const h of pplHits) { const d = Math.hypot(h.x - x, h.y - y) - h.r; if (d <= (TOUCH ? 9 : 3) && d < pd) { pd = d; pb = h; } }
+    if (pb) return { kind: 'person', p: pb.p }; }
   let mk = null, md = Infinity;
   for (const m of markers) { const d = Math.hypot(m.x - x, m.y - y) - m.r; if (d <= pad && d < md) { md = d; mk = m; } }
   if (mk) return { kind: 'marker', m: mk };
@@ -1348,6 +1409,7 @@ function click(x, y) {
   else if (h.kind === 'item') { S.selected = { type: 'item', it: h.h.it, L: h.h.L }; renderPanel(); }
   else if (h.kind === 'space') { S.selected = { type: 'space', site: h.site }; renderPanel(); openPanel(); dirty = true; }
   else if (h.kind === 'oly') { S.selected = { type: 'oly', cid: h.id }; renderPanel(); openPanel(); dirty = true; }
+  else if (h.kind === 'person') { S.selected = { type: 'person', p: h.p }; renderPanel(); openPanel(); }
   else if (h.kind === 'rail') { S.selected = { type: 'rail', l: h.l }; renderPanel(); dirty = true; }
   else if (h.kind === 'pop') { S.selected = { type: 'pop', x: h.h.o, city: !!h.h.city }; renderPanel(); dirty = true; }
   else if (h.kind === 'polity') { S.selected = { type: 'polity', b: h.b }; renderPanel(); }
@@ -1452,6 +1514,10 @@ function themeItems(th) {
     for (const [c, seq] of Object.entries(L.countries)) for (const e of seq) if (e[2] && e[0] > MIN_Y) out.push({ y: e[0], y1: e[0], w: (PD ? pdCountry(PD.codes.indexOf(c), e[0]) : 1) * (e[1] === 'agri' ? 0.3 : 1), html: row(`data-eco="${esc(c)}|${e[0]}"`, fmtYear(e[0]), `${L.names[c][0]}: ${EN ? L.sectors[e[1]].name : L.sectors[e[1]].name.toLowerCase()}`, e[2]) });
     return out;
   }
+  if (th.id === PPL) {
+    for (const p of L.list) out.push({ y: p.b, y1: p.e, w: p.sl, html: pplRow(p) });
+    return out;
+  }
   if (th.id === OLY) {
     for (const g of L.games) out.push({ y: g.y, y1: g.y, w: g.x ? 0.3 : 1, html: row(`data-olyg="${g.y}|${g.s}"`, String(g.y), `${L.cities[g.c].n}: ${g.x ? tx('zrušené hry', 'cancelled Games') : olySeason(g.s) + tx(' hry', ' Games')}`, g.m ? `${tx('vyhrálo', 'won by')} ${L.nocs[g.m[0][0]][0]}` : '') });
     return out;
@@ -1530,6 +1596,10 @@ function renderPanel() {
       if (world > 0) h += EN ? `<h3>Car industry in ${esc(fmtYear(S.year))}</h3><p class="lead">About <b>${esc(fmtUnits(world))}</b> motor vehicles were made worldwide.</p>`
         : `<h3>Automobilový průmysl v roce ${esc(fmtYear(S.year))}</h3><p class="lead">Na světě se vyrobilo asi <b>${esc(fmtUnits(world))}</b> motorových vozidel.</p>`;
       if (top.length) h += `<h3>${tx('Největší automobilky', 'Largest carmakers')} <button class="link rk-inline" data-rkopen="makers">${tx('celý žebříček ›', 'full ranking ›')}</button></h3><ul class="list">${top.map(({ m, v }) => `<li><button data-fly="${m.lon},${m.lat}"><span class="y">${esc(fmtUnits(v))}</span><span class="nm">${esc(m.n)}</span><span class="rg">${esc(N[m.c]?.[0] || '')}</span></button></li>`).join('')}</ul>`;
+    }
+    if (pplOn()) {
+      const top = pplNow().slice(0, 7);
+      if (top.length) h += `<h3>${tx('Osobnosti doby', 'People of the time')} <button class="link rk-inline" data-theme="layer|${PPL}">${tx('napříč dějinami ›', 'through history ›')}</button></h3><ul class="list">${top.map(pplRow).join('')}</ul>`;
     }
     if (S.layers.has(OLY) && D.layers[OLY]) {
       const L = D.layers[OLY];
@@ -1632,6 +1702,32 @@ function renderPanel() {
     const firsts = L.sites.filter((x) => x !== site).map((x) => L.missions.find((m) => m.s === x.id)).filter(Boolean);
     h += relBlock(tx('První starty z jiných kosmodromů', 'First launches from other spaceports'), firsts.map((m) => row(`data-mis="${esc(m.s)}|${esc(m.n)}"`, fmtYear(m.y), m.n, L.sites.find((x) => x.id === m.s).n)),
       `<p class="relfoot">${tx('Kosmonautika', 'Spaceflight')}: <button class="link" data-theme="layer|space">${tx('napříč dějinami ›', 'through history ›')}</button></p>`);
+  } else if (sel.type === 'person') {
+    const p = sel.p, L = D.layers[PPL], g = L.groups[p.g];
+    h += `${backBtn()}<h2>${esc(p.n)}</h2><div class="when">${esc(pplLife(p))}${p.d != null ? ` · ${EN ? `aged ${pplAge(p, p.d)}` : `${pplAge(p, p.d)} let`}` : ''}</div>`;
+    h += `<span class="chip" style="background:${g.color}">${esc(g.name)}</span>`;
+    const th = commonsThumb(p.img, p.imgh);
+    if (th) h += `<img class="pimg" src="${esc(th)}" alt="${esc(p.n)}" loading="lazy">`;
+    if (p.desc) h += `<p class="lead">${esc(p.desc[0].toUpperCase() + p.desc.slice(1))}</p>`;
+    const pl = [];
+    if (p.bp) pl.push(`${tx('Místo narození', 'Born in')}: <b>${esc(p.bp)}</b>`);
+    if (p.dp && p.d != null) pl.push(`${tx('místo úmrtí', 'died in')}: <b>${esc(p.dp)}</b>`);
+    if (pl.length) h += `<p>${pl.join(' · ')}</p>`;
+    if (p.at) h += `<p class="desc">${tx('Místo narození není známé, puntík je v místě úmrtí nebo působení.', 'The birthplace is unknown; the dot marks where they died or worked.')}</p>`;
+    const [pw0, pw1] = win();
+    if (S.year >= p.b && S.year <= p.e) h += `<p>${EN ? `In ${esc(fmtYear(S.year))}: aged ${pplAge(p, S.year)}.` : `V roce ${esc(fmtYear(S.year))}: ${pplAge(p, S.year)} let.`}</p>`;
+    else if (p.b + 15 > pw1 || p.e < pw0) h += `<p><button class="link" data-pplyr="${pplYear(p)}">${EN ? `Go to ${esc(fmtYear(pplYear(p)))} (during their lifetime) ›` : `Přejít do roku ${esc(fmtYear(pplYear(p)))} (za života) ›`}</button></p>`;
+    const wl = p.wiki || p.wikiEn, wlang = p.wiki ? WIKI : 'en';
+    h += `<p class="relfoot">${wl ? `<a href="https://${wlang}.wikipedia.org/wiki/${encodeURIComponent(wl.replace(/ /g, '_'))}" target="_blank" rel="noopener">${tx('Wikipedie', 'Wikipedia')}${wlang !== WIKI ? ' (EN)' : ''}</a> · ` : ''}<a href="https://www.wikidata.org/wiki/${p.q}" target="_blank" rel="noopener">Wikidata</a> · <a href="https://commons.wikimedia.org/wiki/Special:Search?search=${encodeURIComponent(p.n)}" target="_blank" rel="noopener">${tx('Obrázky na Commons', 'Images on Commons')}</a></p>`;
+    const ov = (o) => Math.min(o.e, p.e) - Math.max(o.b + 15, p.b + 15);
+    const cont = L.list.filter((o) => o !== p && ov(o) >= 10).slice(0, 8).sort((a, b) => a.b - b.b);
+    h += relBlock(tx('Současníci', 'Contemporaries'), cont.map((o) => pplRow(o)));
+    const near = D.events.filter((e) => e.y0 >= p.b && e.y0 <= p.e && geoDistance([e.lon, e.lat], [p.lon, p.lat]) < 0.33).sort((a, b) => b.sl - a.sl).slice(0, 6).sort((a, b) => a.y0 - b.y0);
+    h += relBlock(tx('Události v okolí za života', 'Nearby events during their lifetime'), near.map((e) => evRow(e)));
+    const same = spreadPick(L.list.filter((o) => o.g === p.g && o !== p && (o.e < p.b - 30 || o.b > p.e + 30)), 6, (o) => o.b);
+    h += relBlock(`${g.name}: ${tx('v jiných dobách', 'in other times')}`, withHere(same.map((o) => ({ y: o.b, html: pplRow(o) })), p.b, p.n),
+      `<p class="relfoot">${tx('Osobnosti', 'People')}: <button class="link" data-theme="layer|${PPL}">${tx('napříč dějinami ›', 'through history ›')}</button></p>`);
+    h += `<p class="desc">${tx('Zdroj', 'Source')}: ${esc(L.source)} ${EN ? `Articles in ${p.sl} languages.` : `Článek ve ${p.sl} jazycích.`}</p>`;
   } else if (sel.type === 'oly') {
     const L = D.layers[OLY], c = L.cities[sel.cid];
     const all = L.games.filter((g) => g.c === sel.cid && g.y <= w1).reverse();
@@ -1859,6 +1955,16 @@ async function panelAction(b) {
       S.selected = { type: 'item', it, L }; renderPanel(); openPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.8)); dirty = true;
     }
   }
+  if (b.dataset.ppl) {
+    const p = D.layers[PPL]?.byQ.get(b.dataset.ppl);
+    if (!p) return;
+    if (!S.layers.has(PPL)) { S.layers.add(PPL); S.seenLayers.add(PPL); renderSide(); }
+    const [w0, w1] = win();
+    if (p.b + 15 > w1 || p.e < w0) await setYear(pplYear(p));
+    S.selected = { type: 'person', p }; renderPanel(); openPanel(); flyTo(p.lon, p.lat, Math.max(S.zoom, 2)); dirty = true;
+    return;
+  }
+  if (b.dataset.pplyr) { const sp = S.selected; await setYear(+b.dataset.pplyr); if (sp?.type === 'person') { S.selected = sp; renderPanel(); } return; }
   if (b.dataset.olyg || b.dataset.olyrk) {
     const [y, se] = (b.dataset.olyg || b.dataset.olyrk).split('|'), g = D.layers[OLY]?.games.find((x) => x.y === +y && x.s === se);
     if (!g) return;
@@ -2211,10 +2317,12 @@ const LAYER_UI = [
   { id: 'space', name: tx('Kosmonautika', 'Spaceflight'), color: '#5b2c83' },
   { id: 'economy', name: tx('Ekonomika (hlavní odvětví)', 'Economy (main sector)'), color: '#e07b28' },
   { id: 'olympics', name: tx('Olympijské hry', 'Olympic Games'), color: OLY_COL },
+  { id: PPL, name: tx('Osobnosti', 'People'), color: PPL_COL },
 ];
 const GROUPS = [
   { id: 'map', name: tx('Mapa', 'Map'), layers: ['borders', 'events'] },
   { id: 'cats', name: tx('Události', 'Events'), cats: true },
+  { id: 'ppl', name: tx('Osobnosti', 'People'), layers: [PPL] },
   { id: 'culture', name: tx('Jazyky, víra, písmo a vzdělanost', 'Languages, faith, writing and learning'), layers: ['languages', 'religions', 'writing', 'printing'] },
   { id: 'money', name: tx('Obchod, peníze a ekonomika', 'Trade, money and economy'), layers: ['economy', 'automotive', 'trade', 'currency'] },
   { id: 'tech', name: tx('Objevy a technika', 'Discovery and technology'), layers: ['voyages', 'railways', 'electricity', 'space'] },
@@ -2261,6 +2369,9 @@ function legendItems() {
       if (!PD) h += `<span class="dlab">${tx('Načítám odhady pro státy…', 'Loading estimates for states…')}</span>`;
     } else if (ROUTES.includes(l.id)) {
       if (!routesNow().some((r) => r.L === L)) continue;
+    } else if (l.id === PPL) {
+      h = Object.entries(L.groups).map(([k, g]) => `<button type="button" class="lgt${PPL_OFF.has(k) ? ' off' : ''}" data-pplg="${k}" aria-pressed="${!PPL_OFF.has(k)}"><i style="background:${g.color}"></i>${esc(g.name)}</button>`).join('')
+        + `<span class="dlab">${tx('Velikost puntíku = známost (v kolika jazycích má článek). Klepnutím obor skryjete.', 'Dot size = fame (number of Wikipedia languages). Tap a field to hide it.')}</span>`;
     } else if (l.id === OLY) {
       const on = olyNow(); if (!on.length) continue;
       h = sw(OLY_COL, tx('Pořadatelské město; s popiskem poslední letní a zimní hry ke zvolenému roku', 'Host city; labelled with the latest Summer and Winter Games for the selected year'));
@@ -2289,7 +2400,11 @@ function renderLegend() {
   $('#legendHead').setAttribute('aria-expanded', String(!S.legendHid));
 }
 $('#legendHead').addEventListener('click', () => { S.legendHid = !S.legendHid; renderLegend(); save(); });
-$('#legendBody').addEventListener('click', (ev) => { const b = ev.target.closest('[data-rkopen]'); if (b) openRank(b.dataset.rkopen); });
+$('#legendBody').addEventListener('click', (ev) => {
+  const g = ev.target.closest('[data-pplg]');
+  if (g) { const k = g.dataset.pplg; PPL_OFF.has(k) ? PPL_OFF.delete(k) : PPL_OFF.add(k); renderLegend(); if (!S.selected) renderPanel(); dirty = true; return; }
+  const b = ev.target.closest('[data-rkopen]'); if (b) openRank(b.dataset.rkopen);
+});
 function renderSide() {
   const [w0, w1] = win();
   const cnt = {};
@@ -2365,7 +2480,7 @@ async function setYear(y, fromSlider) {
     curBorders = feats; curBorderYear = by;
   }
   computeEvents();
-  if (S.selected && !['event', 'space', 'oly', 'theme'].includes(S.selected.type)) S.selected = null; // u kosmodromu se seznam misí jen aktualizuje, přehled tématu zůstává
+  if (S.selected && !['event', 'space', 'oly', 'theme', 'person'].includes(S.selected.type)) S.selected = null; // u kosmodromu se seznam misí jen aktualizuje, přehled tématu zůstává
   if (!S.selected) S.themeBack = null;
   renderSide(); renderPanel();
   dirty = true;
@@ -2525,6 +2640,13 @@ async function goTo(x) {
     const c = D.layers[OLY].cities[x.g.c];
     S.selected = { type: 'oly', cid: x.g.c }; renderPanel(); openPanel();
     flyTo(c.lon, c.lat, 2.2);
+  } else if (x.kind === 'person') {
+    const p = x.p;
+    S.layers.add(PPL); S.seenLayers.add(PPL);
+    const [w0, w1] = win();
+    if (p.b + 15 > w1 || p.e < w0) await setYear(pplYear(p));
+    S.selected = { type: 'person', p }; renderSide(); renderPanel(); openPanel();
+    flyTo(p.lon, p.lat, 2.6);
   } else if (x.kind === 'space') {
     S.layers.add(SPACE); S.seenLayers.add(SPACE);
     await setYear(x.m.y);
@@ -2619,6 +2741,7 @@ const ABOUT_EN = `<h2>About the data</h2>
     <p><b>Events</b> come from <a href="https://www.wikidata.org">Wikidata</a> (CC0): battles, wars, treaties, revolutions, disasters, epidemics, expeditions and more. Descriptions and excerpts are from the English <a href="https://en.wikipedia.org">Wikipedia</a> (CC BY-SA 4.0). The size of a bubble reflects how many language editions of Wikipedia have an article about the event.</p>
     <p><b>Borders of empires</b> up to 1885 come from the <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> project (André Ourednik and contributors, GPL-3.0). These are approximate maps for about 40 points in time; the nearest earlier map is always shown. <b>From 1886</b> the borders of states and colonies are exact for the given date, from the <a href="https://icr.ethz.ch/data/cshapes/">CShapes 2.0</a> dataset (Schvitz, Girardin, Rüegger, Weidmann, Cederman, Gleditsch 2022, CC BY-NC-SA 4.0). Territory colours are clipped to the coastlines from <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
     <p><b>Thematic layers</b> (trade, languages, religions, currency, epidemics, railways, spaceflight) were compiled by hand from Wikipedia articles. <b>Population</b> is based on estimates by McEvedy and Jones, T. Chandler, the UN (World Population Prospects 2024) and Gapminder; population density of states is an estimate in which the populations of today's countries are divided by area over the borders of the time, and figures before 1800 are only rough. <b>Economy</b> (dominant sector) was compiled by hand from Wikipedia articles on the economy and economic history of individual countries; shares of GDP from 1960 are from the World Bank. It is carried over to historical territories according to today's countries, so it is a simplification. <b>Olympic Games</b>: host cities and medal tables of all Summer (from 1896) and Winter Games (from 1924) according to the IOC, taken from Wikipedia. <b>Car industry</b>: vehicle production by country from 1950 and by manufacturer from 2001 comes from OICA data (via Wikipedia, sales from 2018); older figures are approximate. <b>Numbers of speakers and believers</b> (rankings) are rough estimates: the share of speakers in today's countries × estimated population, current values from Ethnologue, Wikipedia and the Pew Research Center. <b>Technology and inventions</b> are hand-picked milestones (gold ring = breakthrough invention), placed where the invention was made or first demonstrated. <b>Connections</b> (similar events in other times) are found by event type in Wikidata. This is a simplification: a patch marks an area, not an exact border.</p>
+    <p><b>People</b> are those with an article in at least 60 Wikipedia language editions (about 6,700 people), with dates and birthplaces from Wikidata. The field is assigned in a simplified way from their description and occupation.</p>
     <p><b>Videos and the hymn</b> are freely licensed files from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, linked to events in Wikidata; the author and licence are given on each file's page. Some browsers and embedded pages block playback from other sites; a link then leads straight to Commons.</p>
     <p><b>Land map:</b> Natural Earth (public domain).</p>
     <p>The data are incomplete and cover Europe better than other parts of the world. Blurred edges mean uncertainty in place or time. The original version of this globe is Czech (Globus dějin); English translations of the layers were made for Globe in Time.</p>
@@ -2694,6 +2817,12 @@ async function init() {
   D.types = types;
   LAYER_FILES.forEach((f, i) => { D.layers[f] = ls[i]; ls[i].key = f; });
   buildSearch();
+  getJSON('data/layers/people.json').then((L) => {
+    loadPeople(L); D.layers[PPL] = L;
+    for (const p of L.list) searchIndex.push({ kind: 'person', p, name: p.n, y0: p.b, y1: p.e, color: L.groups[p.g].color, sub: `${tx('Osobnost', 'Person')}: ${L.groups[p.g].name}`,
+      hay: norm([p.n, p.desc, L.groups[p.g].name, p.bp, EN ? 'person biography' : 'osobnost člověk životopis'].join(' ')), nameN: norm(p.n), score: 36 + Math.min(12, p.sl / 25) });
+    renderSide(); if (!S.selected) renderPanel(); dirty = true;
+  }).catch(() => {});
   const y0 = readHash();
   await setYear(y0 ?? S.year);
   $('#loading').classList.add('done');

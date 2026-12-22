@@ -341,3 +341,9 @@ h3 .cnt{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
 @media (max-width:600px){#ctxw{left:8px;right:8px;top:calc(92px + env(safe-area-inset-top));max-height:calc(100dvh - 92px - var(--timeH,170px) - 64px)}}
 .cxnow{margin:8px 0 0;font-size:14px}
 .cxnow i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:6px;box-shadow:0 0 0 2px #fff}
+
+/* osobnosti */
+.pimg { display: block; max-width: 160px; max-height: 200px; margin: 8px 0; border-radius: 6px; object-fit: cover; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.legend .lgt { display: flex; align-items: center; gap: 5px; border: 0; background: none; padding: 1px 4px 1px 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.legend .lgt i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.legend .lgt.off { opacity: .4; text-decoration: line-through; }
