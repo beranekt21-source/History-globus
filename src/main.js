@@ -523,6 +523,106 @@ function commonsThumb(f, h, w = 240) {
   return `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h}/${e}/${w}px-${e}${/\.svg$/i.test(F) ? '.png' : ''}`;
 }
 const pplRow = (p) => row(`data-ppl="${p.q}"`, pplLife(p), p.n, D.layers[PPL].groups[p.g].name);
+/* ---------- sport: mistři nejvyšších lig, poháry a ocenění (fotbal, hokej) ---------- */
+const SPORTS = { football: { col: '#2e8b3a', n: tx('Fotbal', 'Football') }, hockey: { col: '#2f6fd0', n: tx('Hokej', 'Ice hockey') } };
+const SP_IDS = Object.keys(SPORTS);
+const spOn = (k) => S.layers.has(k) && !!D.layers[k];
+function loadSport(k, L) {
+  L.key = k;
+  L.byLeague = L.leagues.map(() => []);
+  for (const c of L.champs) L.byLeague[c[0]].push(c);
+  L.tabSet = new Set(L.withTab);
+  L.desc = k === 'football'
+    ? tx('Mistři nejvyšších evropských lig v daném roce, s tabulkou a nejlepším střelcem, kde jsou ve Wikidatech. K tomu Liga mistrů, Pohár UEFA, Zlatý míč a mistrovství světa a Evropy.', 'Champions of the top European leagues in the selected year, with the table and top scorer where Wikidata has them, plus the Champions League, UEFA Cup, Ballon d\'Or and the World and European Championships.')
+    : tx('Mistři nejvyšších hokejových lig v Evropě a vítěz NHL, k tomu mistrovství světa, olympijské turnaje a Liga mistrů.', 'Champions of the top ice hockey leagues in Europe and the NHL winner, plus World Championships, Olympic tournaments and the Champions Hockey League.');
+  L.source = tx('Wikidata (CC0): sezóny lig, vítězové, tabulky a střelci. U starších let a menších lig údaje chybějí.', 'Wikidata (CC0): league seasons, winners, tables and top scorers. Data are missing for early years and smaller leagues.');
+}
+const clubN = (L, q) => { const c = L.clubs[q] || L.people?.[q]; return c ? (EN ? c[1] : c[0]) : ''; };
+const spName = (L, c) => c[5] || clubN(L, c[2]); // u starších sezón historický název klubu
+const shortClub = (n) => n.replace(/\s+(A\.?F\.?C\.?|F\.?C\.?|C\.?F\.?|S\.?C\.?|FK|SK|HC|HK|BK|IF|FF|SV)$/, '').replace(/^(1\.\s?FC|FC|FK|SK|AC|AS|SL|HC|HK|SV|VfB|VfL|SSC|RSC|PFK|NK|MŠK|ŠK|BSC|TSV|SC|CF|CD|KS|GNK|HNK)\s+/, '');
+// mistr každé ligy ke zvolenému roku (sezóna skončila letos, nebo loni)
+function spNow(k) {
+  const L = D.layers[k], out = [];
+  for (const arr of L.byLeague) { let best = null; for (const c of arr) { if (c[1] <= S.year) best = c; else break; } if (best && S.year - best[1] <= 1) out.push(best); }
+  return out;
+}
+let spHits = [];
+function spTabs(k) {
+  const L = D.layers[k];
+  if (!L.tabs && !L.tabLoading) { L.tabLoading = true; getJSON(`data/layers/${k}_tab.json`).then((t) => { L.tabs = t; if (CX.open && CX.kind === 'sport') renderCtx(); }).catch(() => { L.tabs = {}; }); }
+  return L.tabs;
+}
+function openSport(k, c, tab) {
+  const L = D.layers[k];
+  if (c && L.tabSet.has(c[3])) spTabs(k);
+  openCtx({ kind: 'sport', sk: k, c, y: c ? c[1] : S.year, tab: tab || (c ? (L.tabSet.has(c[3]) || L.scorers[c[3]] ? 't' : 'h') : 'g') });
+  dirty = true;
+}
+const wdLink = (q, lang) => `https://www.wikidata.org/wiki/Special:GoToLinkedPage/${lang}wiki/${q}`;
+// souhrn mezinárodních soutěží a ocenění za rok
+function spGlobal(k, y) {
+  const L = D.layers[k], out = [];
+  for (const [ck, cu] of Object.entries(L.cups)) {
+    const e = cu.ed.find((x) => x[0] === y); if (!e) continue;
+    const nm = EN ? cu.n[1] : cu.n[0];
+    const top4 = ck === 'wc' || ck === 'euro' || ck === 'wch' || ck === 'oh';
+    out.push({ k: ck, nm, q: e[1], w: e[2], rest: e[3], top4 });
+  }
+  for (const a of Object.values(L.awards)) { const x = a.list.filter((r) => r[0] === y); if (x.length) out.push({ nm: EN ? a.n[1] : a.n[0], award: x.map((r) => clubN(L, r[1])).join(', ') }); }
+  return out;
+}
+const MEDAL = ['🥇', '🥈', '🥉', '4.'];
+function spGlobalHtml(k, y, full) {
+  const L = D.layers[k], g = spGlobal(k, y);
+  if (!g.length) return '';
+  return `<ul class="spglob">${g.map((o) => {
+    if (o.award) return `<li><span class="sk">${esc(o.nm)}</span><b>${esc(o.award)}</b></li>`;
+    const link = full ? ` <a href="${wdLink(o.q, WIKI)}" target="_blank" rel="noopener" class="spa">${tx('Wikipedie', 'Wikipedia')} ›</a>` : '';
+    if (o.top4 && full) return `<li><span class="sk">${esc(o.nm)} ${y}</span>${link}<ol class="sp4">${[o.w, ...o.rest].map((q, i) => `<li><span>${MEDAL[i]}</span>${esc(clubN(L, q))}</li>`).join('')}</ol></li>`;
+    return `<li><span class="sk">${esc(o.nm)}${o.top4 ? ' ' + y : ''}</span><b>${esc(clubN(L, o.w))}</b>${o.rest.length && !o.top4 ? `<span class="sr"> · ${tx('finalista', 'runner-up')} ${esc(clubN(L, o.rest[0]))}</span>` : ''}${link}</li>`;
+  }).join('')}</ul>`;
+}
+function spCtxHtml() {
+  const k = CX.sk, L = D.layers[k], c = CX.c, y = CX.y;
+  let h = `<div class="rkhead"><h2>${c ? esc(spName(L, c)) : `${esc(SPORTS[k].n)} ${esc(fmtYear(y))}`}<span>${c ? `${c[5] ? `${tx('dnes', 'now')} ${esc(clubN(L, c[2]))} · ` : ''}${tx('Mistr ligy', 'League champion')} · ${esc(EN ? L.leagues[c[0]].n[1] : L.leagues[c[0]].n[0])} ${esc(c[4])}` : tx('Mezinárodní soutěže a ocenění', 'International competitions and awards')}</span></h2><button class="rkx" data-cxclose aria-label="${tx('Zavřít', 'Close')}">×</button></div>`;
+  const tabs = [];
+  if (c) tabs.push(['t', tx('Sezóna', 'Season')], ['h', tx('Mistři ligy', 'League champions')]);
+  tabs.push(['g', `${tx('Svět', 'World')} ${y}`]);
+  h += `<div class="rktabs">${tabs.map(([id, n]) => `<button aria-selected="${CX.tab === id}" data-cxtab="${id}">${esc(n)}</button>`).join('')}</div>`;
+  if (CX.tab === 't' && c) {
+    const sc = L.scorers[c[3]];
+    if (sc) h += `<p class="cxnow">⚽︎ ${tx('Nejlepší střelec', 'Top scorer')}: <b>${sc.map((x) => esc(clubN(L, x[0]))).join(', ')}</b>${sc[0][1] ? ` (${esc(shortClub(clubN(L, sc[0][1])))})` : ''} – ${sc[0][2]} ${EN ? 'goals' : sc[0][2] >= 5 ? 'gólů' : 'góly'}</p>`.replace('⚽︎', k === 'hockey' ? '🏒' : '⚽︎');
+    if (L.tabSet.has(c[3])) {
+      const T = spTabs(k);
+      if (!T) h += `<p class="rknote">${tx('Načítám tabulku…', 'Loading the table…')}</p>`;
+      else {
+        const rows = T[c[3]] || [], foot = k === 'football';
+        const p3 = c[1] >= 1995 || (L.leagues[c[0]].c === 'eng' && c[1] >= 1982);
+        const hasD = rows.some((r) => r[4] != null);
+        h += `<table class="sptab"><thead><tr><th>#</th><th>${tx('Klub', 'Club')}</th><th title="${tx('zápasy', 'played')}">${tx('Z', 'P')}</th><th title="${tx('výhry', 'won')}">${tx('V', 'W')}</th>${hasD ? `<th title="${tx('remízy', 'drawn')}">${tx('R', 'D')}</th>` : ''}<th title="${tx('prohry', 'lost')}">${tx('P', 'L')}</th><th>${tx('Skóre', 'Goals')}</th>${foot ? `<th title="${tx('body (dopočtené)', 'points (computed)')}">${tx('B', 'Pts')}</th>` : ''}</tr></thead><tbody>${rows.map((r) => {
+          const cl = L.clubs[r[0]], pts = foot && r[3] != null && r[4] != null ? r[3] * (p3 ? 3 : 2) + r[4] : '';
+          return `<tr class="${r[0] === c[2] ? 'cur' : ''}"><td>${r[1] ?? ''}</td><td>${cl?.[2] != null ? `<button class="link" data-cxfly="${cl[2]},${cl[3]}">${esc(clubN(L, r[0]))}</button>` : esc(clubN(L, r[0]))}</td><td>${r[2] ?? ''}</td><td>${r[3] ?? ''}</td>${hasD ? `<td>${r[4] ?? ''}</td>` : ''}<td>${r[5] ?? ''}</td><td>${r[6] != null && r[7] != null ? `${r[6]}:${r[7]}` : ''}</td>${foot ? `<td><b>${pts}</b></td>` : ''}</tr>`;
+        }).join('')}</tbody></table>`;
+        if (foot) h += `<p class="rknote">${tx('Body jsou dopočtené z výher a remíz (za výhru', 'Points are computed from wins and draws (')} ${p3 ? 3 : 2}${tx(' body), případné odečty bodů nejsou zahrnuté.', ' for a win); point deductions are not included.')}</p>`;
+      }
+    } else h += `<p class="rknote">${tx('Tabulka této sezóny ve Wikidatech zatím není.', 'Wikidata has no table for this season yet.')}</p>`;
+    h += `<p class="rknote">${c[3].startsWith('wk:') ? tx('Mistr podle přehledu na české Wikipedii', 'Champion taken from the Czech Wikipedia list') : `<a href="${wdLink(c[3], WIKI)}" target="_blank" rel="noopener">${tx('Sezóna na Wikipedii', 'Season on Wikipedia')} ›</a>${EN ? '' : ` · <a href="${wdLink(c[3], 'en')}" target="_blank" rel="noopener">EN ›</a>`}`}${L.clubs[c[2]][EN ? 7 : 6] ? ` · <a href="https://${WIKI}.wikipedia.org/wiki/${encodeURIComponent(L.clubs[c[2]][EN ? 7 : 6].replace(/ /g, '_'))}" target="_blank" rel="noopener">${esc(shortClub(clubN(L, c[2])))} ›</a>` : ''}</p>`;
+  } else if (CX.tab === 'h' && c) {
+    const arr = L.byLeague[c[0]], cnt = {};
+    for (const x of arr) if (x[1] <= c[1]) cnt[x[2]] = (cnt[x[2]] || 0) + 1;
+    const most = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    h += `<p class="cxnow">${EN ? `Most titles up to ${c[4]}` : `Nejvíc titulů do sezóny ${c[4]}`}: ${most.map(([q, n]) => `<b>${esc(shortClub(clubN(L, q)))}</b> ${n}×`).join(', ')}</p>`;
+    h += `<ul class="list splist">${arr.slice().reverse().map((x) => `<li${x === c ? ' class="here"' : ''}><button data-cxsp="${x[0]}|${x[1]}"><span class="y">${esc(x[4])}</span><span class="nm">${esc(spName(L, x))}</span></button></li>`).join('')}</ul>`;
+  } else {
+    const g = spGlobalHtml(k, y, true);
+    h += g || `<p class="rknote">${EN ? `No international competition or award in our data for ${y}.` : `V roce ${y} v našich datech žádná mezinárodní soutěž ani ocenění nejsou.`}</p>`;
+    const nx = Object.values(L.cups).flatMap((cu) => cu.ed.map((e) => e[0])).concat(Object.values(L.awards).flatMap((a) => a.list.map((r) => r[0])));
+    const prev = Math.max(-Infinity, ...nx.filter((v) => v < y)), next = Math.min(Infinity, ...nx.filter((v) => v > y));
+    h += `<p class="rknote">${isFinite(prev) ? `<button class="link" data-cxgy="${prev}">‹ ${prev}</button>` : ''}${isFinite(prev) && isFinite(next) ? ' · ' : ''}${isFinite(next) ? `<button class="link" data-cxgy="${next}">${next} ›</button>` : ''}</p>`;
+  }
+  h += `<p class="rknote">${tx('Zdroj', 'Source')}: ${esc(L.source)}</p>`;
+  return h;
+}
 function globalNow() {
   const [w0, w1] = win();
   const out = D.events.filter((e) => e.glob && e.y0 <= w1 && e.y1 >= w0).map((e) => ({ name: e.name, ev: e }));
@@ -1171,6 +1271,26 @@ function drawOver(t) {
     pointLabel(ctx, x, y, r, lines, dark ? '#9fd3ff' : OLY_COL);
   }
 
+  // sport: mistr ligy jako dvoubarevný puntík v barvách klubu
+  spHits = [];
+  for (const k of SP_IDS) {
+    if (!spOn(k)) continue;
+    const L = D.layers[k];
+    for (const c of spNow(k)) {
+      const cl = L.clubs[c[2]];
+      if (cl[2] == null || !visible(cl[2], cl[3])) continue;
+      const [x, y] = proj([cl[2], cl[3]]), r = 6.5;
+      const sel = CX.open && CX.kind === 'sport' && CX.c === c;
+      ctx.beginPath(); ctx.arc(x, y, r + 2.2, 0, 2 * Math.PI); ctx.fillStyle = SPORTS[k].col; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, r, Math.PI / 2, Math.PI * 1.5); ctx.fillStyle = cl[4]; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2); ctx.fillStyle = cl[5] || cl[4]; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.lineWidth = 1.2; ctx.strokeStyle = '#fff'; ctx.stroke();
+      if (sel) { ctx.beginPath(); ctx.arc(x, y, r + 4.5, 0, 2 * Math.PI); ctx.lineWidth = 2.5; ctx.strokeStyle = dark ? '#fff' : '#111'; ctx.stroke(); }
+      spHits.push({ x, y, r: r + 3, k, c });
+    }
+  }
+  for (const h of spHits) pointLabel(ctx, h.x, h.y, h.r - 1, [[shortClub(spName(D.layers[h.k], h.c)), true]], dark ? '#bfe8c4' : shade(SPORTS[h.k].col, 0.8));
+
   // osobnosti: puntík v místě narození po dobu dospělého života, nejznámější s popiskem
   pplHits = [];
   if (pplOn()) {
@@ -1368,6 +1488,7 @@ function pick(x, y) {
   { let pb = null, pd = Infinity;
     for (const h of pplHits) { const d = Math.hypot(h.x - x, h.y - y) - h.r; if (d <= (TOUCH ? 9 : 3) && d < pd) { pd = d; pb = h; } }
     if (pb) return { kind: 'person', p: pb.p }; }
+  for (const h of spHits) if (Math.hypot(h.x - x, h.y - y) <= h.r + (TOUCH ? 8 : 0)) return { kind: 'sport', h };
   let mk = null, md = Infinity;
   for (const m of markers) { const d = Math.hypot(m.x - x, m.y - y) - m.r; if (d <= pad && d < md) { md = d; mk = m; } }
   if (mk) return { kind: 'marker', m: mk };
@@ -1410,6 +1531,7 @@ function click(x, y) {
   else if (h.kind === 'space') { S.selected = { type: 'space', site: h.site }; renderPanel(); openPanel(); dirty = true; }
   else if (h.kind === 'oly') { S.selected = { type: 'oly', cid: h.id }; renderPanel(); openPanel(); dirty = true; }
   else if (h.kind === 'person') { S.selected = { type: 'person', p: h.p }; renderPanel(); openPanel(); }
+  else if (h.kind === 'sport') openSport(h.h.k, h.h.c);
   else if (h.kind === 'rail') { S.selected = { type: 'rail', l: h.l }; renderPanel(); dirty = true; }
   else if (h.kind === 'pop') { S.selected = { type: 'pop', x: h.h.o, city: !!h.h.city }; renderPanel(); dirty = true; }
   else if (h.kind === 'polity') { S.selected = { type: 'polity', b: h.b }; renderPanel(); }
@@ -1514,6 +1636,10 @@ function themeItems(th) {
     for (const [c, seq] of Object.entries(L.countries)) for (const e of seq) if (e[2] && e[0] > MIN_Y) out.push({ y: e[0], y1: e[0], w: (PD ? pdCountry(PD.codes.indexOf(c), e[0]) : 1) * (e[1] === 'agri' ? 0.3 : 1), html: row(`data-eco="${esc(c)}|${e[0]}"`, fmtYear(e[0]), `${L.names[c][0]}: ${EN ? L.sectors[e[1]].name : L.sectors[e[1]].name.toLowerCase()}`, e[2]) });
     return out;
   }
+  if (SPORTS[th.id]) {
+    for (const [ck, cu] of Object.entries(L.cups)) for (const e of cu.ed) out.push({ y: e[0], y1: e[0], w: ck === 'wc' || ck === 'wch' || ck === 'oh' ? 3 : ck === 'euro' || ck === 'ucl' ? 2 : 1, html: row(`data-spg="${th.id}|${e[0]}"`, String(e[0]), `${EN ? cu.n[1] : cu.n[0]}: ${clubN(L, e[2])}`, '') });
+    return out;
+  }
   if (th.id === PPL) {
     for (const p of L.list) out.push({ y: p.b, y1: p.e, w: p.sl, html: pplRow(p) });
     return out;
@@ -1596,6 +1722,11 @@ function renderPanel() {
       if (world > 0) h += EN ? `<h3>Car industry in ${esc(fmtYear(S.year))}</h3><p class="lead">About <b>${esc(fmtUnits(world))}</b> motor vehicles were made worldwide.</p>`
         : `<h3>Automobilový průmysl v roce ${esc(fmtYear(S.year))}</h3><p class="lead">Na světě se vyrobilo asi <b>${esc(fmtUnits(world))}</b> motorových vozidel.</p>`;
       if (top.length) h += `<h3>${tx('Největší automobilky', 'Largest carmakers')} <button class="link rk-inline" data-rkopen="makers">${tx('celý žebříček ›', 'full ranking ›')}</button></h3><ul class="list">${top.map(({ m, v }) => `<li><button data-fly="${m.lon},${m.lat}"><span class="y">${esc(fmtUnits(v))}</span><span class="nm">${esc(m.n)}</span><span class="rg">${esc(N[m.c]?.[0] || '')}</span></button></li>`).join('')}</ul>`;
+    }
+    for (const k of SP_IDS) {
+      if (!spOn(k)) continue;
+      const g = spGlobalHtml(k, S.year, false), n = spNow(k).length;
+      if (g || n) h += `<h3>${esc(SPORTS[k].n)} ${esc(fmtYear(S.year))} <button class="link rk-inline" data-spg="${k}|${S.year}">${tx('podrobnosti ›', 'details ›')}</button></h3>${g}${n ? `<p class="desc">${EN ? `${n} league champions on the map – tap one for details.` : `Na mapě ${n} ligových mistrů – klepnutím zobrazíte podrobnosti.`}</p>` : ''}`;
     }
     if (pplOn()) {
       const top = pplNow().slice(0, 7);
@@ -1955,6 +2086,13 @@ async function panelAction(b) {
       S.selected = { type: 'item', it, L }; renderPanel(); openPanel(); flyTo(it.lon, it.lat, Math.max(S.zoom, 1.8)); dirty = true;
     }
   }
+  if (b.dataset.spg) {
+    const [k, y] = b.dataset.spg.split('|');
+    if (!S.layers.has(k)) { S.layers.add(k); S.seenLayers.add(k); renderSide(); }
+    if (+y !== S.year && S.selected?.type === 'theme') await setYear(+y);
+    openSport(k, null, 'g'); CX.y = +y; renderCtx();
+    return;
+  }
   if (b.dataset.ppl) {
     const p = D.layers[PPL]?.byQ.get(b.dataset.ppl);
     if (!p) return;
@@ -2157,6 +2295,8 @@ function renderCtx() {
       h += `<p class="rknote">${esc(vidTitle(f))}. ${tx('Volně šiřitelné video, autor a licence na', 'Freely licensed video; author and licence on')} <a href="${page}" target="_blank" rel="noopener">${tx('stránce souboru', 'the file page')}</a>.</p>`;
     }
     if (f) h += `<p class="cxfail" hidden>${tx('Záznam se tady nepodařilo přehrát (některé prohlížeče a vložené stránky přehrávání z cizích webů blokují).', 'The recording could not be played here (some browsers and embedded pages block playback from other sites).')} <a href="${page}" target="_blank" rel="noopener">${tx('Přehrát na Wikimedia Commons ›', 'Play on Wikimedia Commons ›')}</a></p>`;
+  } else if (CX.kind === 'sport') {
+    h += spCtxHtml();
   } else {
     const L = D.layers[POP];
     const o = CX.k === 'w' ? null : (CX.k === 'c' ? L.cities : L.regions).find((x) => x.n === CX.n);
@@ -2215,6 +2355,14 @@ $('#ctxw').addEventListener('click', (ev) => {
   if (b?.dataset.cxclose != null) { CX.open = false; renderCtx(); return; }
   if (b?.dataset.cxi) { CX.i = +b.dataset.cxi; renderCtx(); return; }
   if (b?.dataset.cxlog) { CX.log = b.dataset.cxlog === '1'; renderCtx(); return; }
+  if (b?.dataset.cxtab) { CX.tab = b.dataset.cxtab; if (CX.tab === 't') spTabs(CX.sk); renderCtx(); return; }
+  if (b?.dataset.cxgy) { CX.y = +b.dataset.cxgy; renderCtx(); return; }
+  if (b?.dataset.cxfly) { const [lo, la] = b.dataset.cxfly.split(',').map(Number); flyTo(lo, la, Math.max(S.zoom, 3)); return; }
+  if (b?.dataset.cxsp) {
+    const [li, y] = b.dataset.cxsp.split('|').map(Number), L = D.layers[CX.sk], c = L.byLeague[li].find((x) => x[1] === y);
+    if (c) { setYear(y).then(() => { openSport(CX.sk, c, 'h'); const cl = L.clubs[c[2]]; flyTo(cl[2], cl[3], Math.max(S.zoom, 2.5)); }); }
+    return;
+  }
   const svg = ev.target.closest('svg.cxchart');
   if (svg) {
     const rc = svg.getBoundingClientRect(), d = svg.dataset;
@@ -2318,6 +2466,8 @@ const LAYER_UI = [
   { id: 'economy', name: tx('Ekonomika (hlavní odvětví)', 'Economy (main sector)'), color: '#e07b28' },
   { id: 'olympics', name: tx('Olympijské hry', 'Olympic Games'), color: OLY_COL },
   { id: PPL, name: tx('Osobnosti', 'People'), color: PPL_COL },
+  { id: 'football', name: tx('Fotbal', 'Football'), color: SPORTS.football.col },
+  { id: 'hockey', name: tx('Hokej', 'Ice hockey'), color: SPORTS.hockey.col },
 ];
 const GROUPS = [
   { id: 'map', name: tx('Mapa', 'Map'), layers: ['borders', 'events'] },
@@ -2327,7 +2477,7 @@ const GROUPS = [
   { id: 'money', name: tx('Obchod, peníze a ekonomika', 'Trade, money and economy'), layers: ['economy', 'automotive', 'trade', 'currency'] },
   { id: 'tech', name: tx('Objevy a technika', 'Discovery and technology'), layers: ['voyages', 'railways', 'electricity', 'space'] },
   { id: 'life', name: tx('Lidé a příroda', 'People and nature'), layers: ['population', 'crops', 'epidemics'] },
-  { id: 'sport', name: 'Sport', layers: ['olympics'] },
+  { id: 'sport', name: 'Sport', layers: ['olympics', 'football', 'hockey'] },
 ];
 function layerRow(l) {
   const L = D.layers[l.id];
@@ -2369,6 +2519,9 @@ function legendItems() {
       if (!PD) h += `<span class="dlab">${tx('Načítám odhady pro státy…', 'Loading estimates for states…')}</span>`;
     } else if (ROUTES.includes(l.id)) {
       if (!routesNow().some((r) => r.L === L)) continue;
+    } else if (SPORTS[l.id]) {
+      if (!spNow(l.id).length && !spGlobal(l.id, S.year).length) continue;
+      h = `<span><i style="background:linear-gradient(90deg,#c00 50%,#fff 50%);box-shadow:0 0 0 2px ${l.color}"></i>${tx('Mistr nejvyšší ligy (v barvách klubu)', 'Top-league champion (in club colours)')}</span><span class="dlab">${tx('Klepnutím tabulka, střelec a mezinárodní soutěže.', 'Tap for the table, top scorer and international competitions.')}</span>`;
     } else if (l.id === PPL) {
       h = Object.entries(L.groups).map(([k, g]) => `<button type="button" class="lgt${PPL_OFF.has(k) ? ' off' : ''}" data-pplg="${k}" aria-pressed="${!PPL_OFF.has(k)}"><i style="background:${g.color}"></i>${esc(g.name)}</button>`).join('')
         + `<span class="dlab">${tx('Velikost puntíku = známost (v kolika jazycích má článek). Klepnutím obor skryjete.', 'Dot size = fame (number of Wikipedia languages). Tap a field to hide it.')}</span>`;
@@ -2483,6 +2636,11 @@ async function setYear(y, fromSlider) {
   if (S.selected && !['event', 'space', 'oly', 'theme', 'person'].includes(S.selected.type)) S.selected = null; // u kosmodromu se seznam misí jen aktualizuje, přehled tématu zůstává
   if (!S.selected) S.themeBack = null;
   renderSide(); renderPanel();
+  if (CX.open && CX.kind === 'sport' && D.layers[CX.sk]) {
+    if (CX.c) { const nc = spNow(CX.sk).find((x) => x[0] === CX.c[0]); if (nc && nc !== CX.c) { CX.c = nc; CX.y = nc[1]; if (D.layers[CX.sk].tabSet.has(nc[3])) spTabs(CX.sk); } }
+    else CX.y = S.year;
+    renderCtx();
+  }
   dirty = true;
   writeHash();
   finishFade();
@@ -2640,6 +2798,10 @@ async function goTo(x) {
     const c = D.layers[OLY].cities[x.g.c];
     S.selected = { type: 'oly', cid: x.g.c }; renderPanel(); openPanel();
     flyTo(c.lon, c.lat, 2.2);
+  } else if (x.kind === 'sport' || x.kind === 'spg') {
+    S.layers.add(x.k); S.seenLayers.add(x.k);
+    await setYear(x.kind === 'sport' ? x.c[1] : x.y); renderSide();
+    if (x.kind === 'sport') { const cl = D.layers[x.k].clubs[x.c[2]]; openSport(x.k, x.c); flyTo(cl[2], cl[3], 3); } else openSport(x.k, null, 'g');
   } else if (x.kind === 'person') {
     const p = x.p;
     S.layers.add(PPL); S.seenLayers.add(PPL);
@@ -2741,6 +2903,7 @@ const ABOUT_EN = `<h2>About the data</h2>
     <p><b>Events</b> come from <a href="https://www.wikidata.org">Wikidata</a> (CC0): battles, wars, treaties, revolutions, disasters, epidemics, expeditions and more. Descriptions and excerpts are from the English <a href="https://en.wikipedia.org">Wikipedia</a> (CC BY-SA 4.0). The size of a bubble reflects how many language editions of Wikipedia have an article about the event.</p>
     <p><b>Borders of empires</b> up to 1885 come from the <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> project (André Ourednik and contributors, GPL-3.0). These are approximate maps for about 40 points in time; the nearest earlier map is always shown. <b>From 1886</b> the borders of states and colonies are exact for the given date, from the <a href="https://icr.ethz.ch/data/cshapes/">CShapes 2.0</a> dataset (Schvitz, Girardin, Rüegger, Weidmann, Cederman, Gleditsch 2022, CC BY-NC-SA 4.0). Territory colours are clipped to the coastlines from <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
     <p><b>Thematic layers</b> (trade, languages, religions, currency, epidemics, railways, spaceflight) were compiled by hand from Wikipedia articles. <b>Population</b> is based on estimates by McEvedy and Jones, T. Chandler, the UN (World Population Prospects 2024) and Gapminder; population density of states is an estimate in which the populations of today's countries are divided by area over the borders of the time, and figures before 1800 are only rough. <b>Economy</b> (dominant sector) was compiled by hand from Wikipedia articles on the economy and economic history of individual countries; shares of GDP from 1960 are from the World Bank. It is carried over to historical territories according to today's countries, so it is a simplification. <b>Olympic Games</b>: host cities and medal tables of all Summer (from 1896) and Winter Games (from 1924) according to the IOC, taken from Wikipedia. <b>Car industry</b>: vehicle production by country from 1950 and by manufacturer from 2001 comes from OICA data (via Wikipedia, sales from 2018); older figures are approximate. <b>Numbers of speakers and believers</b> (rankings) are rough estimates: the share of speakers in today's countries × estimated population, current values from Ethnologue, Wikipedia and the Pew Research Center. <b>Technology and inventions</b> are hand-picked milestones (gold ring = breakthrough invention), placed where the invention was made or first demonstrated. <b>Connections</b> (similar events in other times) are found by event type in Wikidata. This is a simplification: a patch marks an area, not an exact border.</p>
+    <p><b>Football and ice hockey</b> show top-league champions from Wikidata (seasons, winners, tables and top scorers), plus the World and European Championships, Olympic tournaments, European cups and the Ballon d'Or. Table points are computed from wins and draws. Club crests are copyrighted, so clubs are shown in their colours.</p>
     <p><b>People</b> are those with an article in at least 60 Wikipedia language editions (about 6,700 people), with dates and birthplaces from Wikidata. The field is assigned in a simplified way from their description and occupation.</p>
     <p><b>Videos and the hymn</b> are freely licensed files from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, linked to events in Wikidata; the author and licence are given on each file's page. Some browsers and embedded pages block playback from other sites; a link then leads straight to Commons.</p>
     <p><b>Land map:</b> Natural Earth (public domain).</p>
@@ -2817,6 +2980,21 @@ async function init() {
   D.types = types;
   LAYER_FILES.forEach((f, i) => { D.layers[f] = ls[i]; ls[i].key = f; });
   buildSearch();
+  for (const k of SP_IDS) getJSON(`data/layers/${k}.json`).then((L) => {
+    loadSport(k, L); D.layers[k] = L;
+    const last = new Map(); for (const c of L.champs) last.set(c[2], c);
+    for (const [q, c] of last) {
+      const n = clubN(L, q), lg = L.leagues[c[0]], tit = L.champs.filter((x) => x[2] === q).length;
+      searchIndex.push({ kind: 'sport', k, c, name: n, y0: c[1], y1: c[1], color: SPORTS[k].col, sub: `${SPORTS[k].n}: ${EN ? `${tit}× champion of ${lg.n[1]}` : `${tit}× mistr – ${lg.n[0]}`}`,
+        hay: norm([n, L.clubs[q][1], lg.n[0], lg.n[1], k === 'football' ? 'fotbal football klub mistr liga' : 'hokej hockey klub mistr liga'].join(' ')), nameN: norm(n), score: 30 + Math.min(10, tit) });
+    }
+    for (const [ck, cu] of Object.entries(L.cups)) for (const e of cu.ed) {
+      const n = `${EN ? cu.n[1] : cu.n[0]} ${e[0]}`;
+      searchIndex.push({ kind: 'spg', k, y: e[0], name: n, y0: e[0], y1: e[0], color: SPORTS[k].col, sub: `${SPORTS[k].n}: ${tx('vítěz', 'winner')} ${clubN(L, e[2])}`,
+        hay: norm([n, cu.n[0], cu.n[1], clubN(L, e[2]), k === 'football' ? 'fotbal football ms me mistrovství' : 'hokej hockey ms mistrovství'].join(' ')), nameN: norm(n), score: ck === 'wc' || ck === 'wch' ? 44 : 38 });
+    }
+    renderSide(); dirty = true;
+  }).catch(() => {});
   getJSON('data/layers/people.json').then((L) => {
     loadPeople(L); D.layers[PPL] = L;
     for (const p of L.list) searchIndex.push({ kind: 'person', p, name: p.n, y0: p.b, y1: p.e, color: L.groups[p.g].color, sub: `${tx('Osobnost', 'Person')}: ${L.groups[p.g].name}`,

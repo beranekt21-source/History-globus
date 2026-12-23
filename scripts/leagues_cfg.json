@@ -1,0 +1,711 @@
+{
+ "football": {
+  "name": [
+   "Fotbal",
+   "Football"
+  ],
+  "leagues": [
+   {
+    "c": "eng",
+    "n": [
+     "Anglie",
+     "England"
+    ],
+    "chain": [
+     {
+      "id": "Q9448"
+     },
+     {
+      "id": "Q754839"
+     }
+    ]
+   },
+   {
+    "c": "sco",
+    "n": [
+     "Skotsko",
+     "Scotland"
+    ],
+    "chain": [
+     {
+      "id": "Q14377162"
+     },
+     {
+      "id": "Q187304"
+     },
+     {
+      "id": "Q2261276"
+     }
+    ]
+   },
+   {
+    "c": "ger",
+    "n": [
+     "Německo",
+     "Germany"
+    ],
+    "chain": [
+     {
+      "id": "Q82595"
+     },
+     {
+      "id": "Q15805431"
+     }
+    ]
+   },
+   {
+    "c": "gdr",
+    "n": [
+     "NDR",
+     "East Germany"
+    ],
+    "chain": [
+     {
+      "id": "Q157553"
+     }
+    ]
+   },
+   {
+    "c": "ita",
+    "n": [
+     "Itálie",
+     "Italy"
+    ],
+    "chain": [
+     {
+      "id": "Q15804"
+     }
+    ]
+   },
+   {
+    "c": "esp",
+    "n": [
+     "Španělsko",
+     "Spain"
+    ],
+    "chain": [
+     {
+      "id": "Q324867"
+     }
+    ]
+   },
+   {
+    "c": "fra",
+    "n": [
+     "Francie",
+     "France"
+    ],
+    "chain": [
+     {
+      "id": "Q13394"
+     }
+    ]
+   },
+   {
+    "c": "ned",
+    "n": [
+     "Nizozemsko",
+     "Netherlands"
+    ],
+    "chain": [
+     {
+      "id": "Q167541"
+     }
+    ]
+   },
+   {
+    "c": "por",
+    "n": [
+     "Portugalsko",
+     "Portugal"
+    ],
+    "chain": [
+     {
+      "id": "Q182994"
+     }
+    ]
+   },
+   {
+    "c": "bel",
+    "n": [
+     "Belgie",
+     "Belgium"
+    ],
+    "chain": [
+     {
+      "id": "Q216022"
+     }
+    ]
+   },
+   {
+    "c": "aut",
+    "n": [
+     "Rakousko",
+     "Austria"
+    ],
+    "chain": [
+     {
+      "id": "Q219592"
+     }
+    ]
+   },
+   {
+    "c": "sui",
+    "n": [
+     "Švýcarsko",
+     "Switzerland"
+    ],
+    "chain": [
+     {
+      "id": "Q202699"
+     }
+    ]
+   },
+   {
+    "c": "cze",
+    "n": [
+     "Česko",
+     "Czechia"
+    ],
+    "chain": [
+     {
+      "id": "Q217016"
+     },
+     {
+      "id": "Q586726"
+     }
+    ]
+   },
+   {
+    "c": "svk",
+    "n": [
+     "Slovensko",
+     "Slovakia"
+    ],
+    "chain": [
+     {
+      "id": "Q238113"
+     }
+    ]
+   },
+   {
+    "c": "pol",
+    "n": [
+     "Polsko",
+     "Poland"
+    ],
+    "chain": [
+     {
+      "id": "Q44763"
+     }
+    ]
+   },
+   {
+    "c": "hun",
+    "n": [
+     "Maďarsko",
+     "Hungary"
+    ],
+    "chain": [
+     {
+      "id": "Q276085"
+     }
+    ]
+   },
+   {
+    "c": "rou",
+    "n": [
+     "Rumunsko",
+     "Romania"
+    ],
+    "chain": [
+     {
+      "id": "Q237753"
+     }
+    ]
+   },
+   {
+    "c": "bul",
+    "n": [
+     "Bulharsko",
+     "Bulgaria"
+    ],
+    "chain": [
+     {
+      "id": "Q12837728"
+     }
+    ]
+   },
+   {
+    "c": "yug",
+    "n": [
+     "Jugoslávie / Srbsko",
+     "Yugoslavia / Serbia"
+    ],
+    "chain": [
+     {
+      "id": "Q235307"
+     },
+     {
+      "id": "Q163786"
+     }
+    ]
+   },
+   {
+    "c": "cro",
+    "n": [
+     "Chorvatsko",
+     "Croatia"
+    ],
+    "chain": [
+     {
+      "id": "Q209967"
+     }
+    ]
+   },
+   {
+    "c": "svn",
+    "n": [
+     "Slovinsko",
+     "Slovenia"
+    ],
+    "chain": [
+     {
+      "id": "Q275005"
+     }
+    ]
+   },
+   {
+    "c": "gre",
+    "n": [
+     "Řecko",
+     "Greece"
+    ],
+    "chain": [
+     {
+      "id": "Q235114"
+     }
+    ]
+   },
+   {
+    "c": "tur",
+    "n": [
+     "Turecko",
+     "Turkey"
+    ],
+    "chain": [
+     {
+      "id": "Q485568"
+     }
+    ]
+   },
+   {
+    "c": "rus",
+    "n": [
+     "Rusko / SSSR",
+     "Russia / USSR"
+    ],
+    "chain": [
+     {
+      "id": "Q182165"
+     },
+     {
+      "id": "Q490700"
+     }
+    ]
+   },
+   {
+    "c": "ukr",
+    "n": [
+     "Ukrajina",
+     "Ukraine"
+    ],
+    "chain": [
+     {
+      "id": "Q206073"
+     }
+    ]
+   },
+   {
+    "c": "blr",
+    "n": [
+     "Bělorusko",
+     "Belarus"
+    ],
+    "chain": [
+     {
+      "id": "Q244464"
+     }
+    ]
+   },
+   {
+    "c": "swe",
+    "n": [
+     "Švédsko",
+     "Sweden"
+    ],
+    "chain": [
+     {
+      "id": "Q202243"
+     }
+    ]
+   },
+   {
+    "c": "nor",
+    "n": [
+     "Norsko",
+     "Norway"
+    ],
+    "chain": [
+     {
+      "id": "Q201671"
+     }
+    ]
+   },
+   {
+    "c": "den",
+    "n": [
+     "Dánsko",
+     "Denmark"
+    ],
+    "chain": [
+     {
+      "id": "Q204752"
+     },
+     {
+      "id": "Q162031"
+     }
+    ]
+   },
+   {
+    "c": "fin",
+    "n": [
+     "Finsko",
+     "Finland"
+    ],
+    "chain": [
+     {
+      "id": "Q220875"
+     },
+     {
+      "id": "Q1608390"
+     }
+    ]
+   },
+   {
+    "c": "isl",
+    "n": [
+     "Island",
+     "Iceland"
+    ],
+    "chain": [
+     {
+      "id": "Q210836"
+     }
+    ]
+   },
+   {
+    "c": "irl",
+    "n": [
+     "Irsko",
+     "Ireland"
+    ],
+    "chain": [
+     {
+      "id": "Q831202"
+     },
+     {
+      "id": "Q312370"
+     }
+    ]
+   },
+   {
+    "c": "nir",
+    "n": [
+     "Severní Irsko",
+     "Northern Ireland"
+    ],
+    "chain": [
+     {
+      "id": "Q277945"
+     }
+    ]
+   },
+   {
+    "c": "wal",
+    "n": [
+     "Wales",
+     "Wales"
+    ],
+    "chain": [
+     {
+      "id": "Q218555"
+     }
+    ]
+   },
+   {
+    "c": "cyp",
+    "n": [
+     "Kypr",
+     "Cyprus"
+    ],
+    "chain": [
+     {
+      "id": "Q155965"
+     }
+    ]
+   }
+  ],
+  "cups": [
+   {
+    "id": "Q18756",
+    "k": "ucl",
+    "n": [
+     "Pohár mistrů / Liga mistrů",
+     "European Cup / Champions League"
+    ]
+   },
+   {
+    "id": "Q18760",
+    "k": "uel",
+    "n": [
+     "Pohár UEFA / Evropská liga",
+     "UEFA Cup / Europa League"
+    ]
+   },
+   {
+    "id": "Q19317",
+    "k": "wc",
+    "n": [
+     "Mistrovství světa",
+     "FIFA World Cup"
+    ],
+    "top4": true
+   },
+   {
+    "id": "Q260858",
+    "k": "euro",
+    "n": [
+     "Mistrovství Evropy",
+     "UEFA European Championship"
+    ],
+    "top4": true
+   }
+  ],
+  "awards": [
+   {
+    "id": "Q166177",
+    "k": "bdo",
+    "n": [
+     "Zlatý míč",
+     "Ballon d'Or"
+    ]
+   }
+  ]
+ },
+ "hockey": {
+  "name": [
+   "Hokej",
+   "Ice hockey"
+  ],
+  "leagues": [
+   {
+    "c": "nhl",
+    "n": [
+     "NHL (Severní Amerika)",
+     "NHL (North America)"
+    ],
+    "chain": [
+     {
+      "id": "Q1215892"
+     }
+    ]
+   },
+   {
+    "c": "cze",
+    "n": [
+     "Česko",
+     "Czechia"
+    ],
+    "chain": [
+     {
+      "id": "Q862240"
+     },
+     {
+      "id": "Q163093"
+     }
+    ]
+   },
+   {
+    "c": "svk",
+    "n": [
+     "Slovensko",
+     "Slovakia"
+    ],
+    "chain": [
+     {
+      "id": "Q827966"
+     }
+    ]
+   },
+   {
+    "c": "rus",
+    "n": [
+     "Rusko / SSSR",
+     "Russia / USSR"
+    ],
+    "chain": [
+     {
+      "id": "Q190001"
+     },
+     {
+      "id": "Q843898"
+     },
+     {
+      "id": "Q28950"
+     }
+    ]
+   },
+   {
+    "c": "swe",
+    "n": [
+     "Švédsko",
+     "Sweden"
+    ],
+    "chain": [
+     {
+      "id": "Q392130"
+     },
+     {
+      "id": "Q20804910"
+     }
+    ]
+   },
+   {
+    "c": "fin",
+    "n": [
+     "Finsko",
+     "Finland"
+    ],
+    "chain": [
+     {
+      "id": "Q456107"
+     }
+    ]
+   },
+   {
+    "c": "sui",
+    "n": [
+     "Švýcarsko",
+     "Switzerland"
+    ],
+    "chain": [
+     {
+      "id": "Q688866"
+     }
+    ]
+   },
+   {
+    "c": "ger",
+    "n": [
+     "Německo",
+     "Germany"
+    ],
+    "chain": [
+     {
+      "id": "Q169519"
+     }
+    ]
+   },
+   {
+    "c": "aut",
+    "n": [
+     "Rakousko",
+     "Austria"
+    ],
+    "chain": [
+     {
+      "id": "Q301660"
+     }
+    ]
+   },
+   {
+    "c": "den",
+    "n": [
+     "Dánsko",
+     "Denmark"
+    ],
+    "chain": [
+     {
+      "id": "Q294332"
+     }
+    ]
+   },
+   {
+    "c": "lat",
+    "n": [
+     "Lotyšsko",
+     "Latvia"
+    ],
+    "chain": [
+     {
+      "id": "Q1821219"
+     }
+    ]
+   },
+   {
+    "c": "blr",
+    "n": [
+     "Bělorusko",
+     "Belarus"
+    ],
+    "chain": [
+     {
+      "id": "Q1385351"
+     }
+    ]
+   },
+   {
+    "c": "ukr",
+    "n": [
+     "Ukrajina",
+     "Ukraine"
+    ],
+    "chain": [
+     {
+      "id": "Q1779706"
+     }
+    ]
+   }
+  ],
+  "cups": [
+   {
+    "id": "Q190163",
+    "k": "wch",
+    "n": [
+     "Mistrovství světa",
+     "World Championship"
+    ],
+    "top4": true
+   },
+   {
+    "id": "Q114581",
+    "k": "oh",
+    "n": [
+     "Olympijské hry",
+     "Olympic Games"
+    ],
+    "top4": true
+   },
+   {
+    "id": "Q15388803",
+    "k": "chl",
+    "n": [
+     "Liga mistrů",
+     "Champions Hockey League"
+    ]
+   }
+  ],
+  "awards": []
+ }
+}
