@@ -1438,6 +1438,7 @@ function frame(t) {
   } else if (animating && !reduced) {
     drawOver(t);
   }
+  ovWatch();
   requestAnimationFrame(frame);
 }
 
@@ -1760,11 +1761,70 @@ function themePanel(th) {
   }
   return h;
 }
+/* ---------- přehled jen pro to, co je právě vidět na mapě ---------- */
+const OV_ZOOM = 2.2; // od tohoto přiblížení se přehled sám přepne na výřez
+let ovMode = 'auto';
+const viewMode = () => ovMode === 'view' || (ovMode === 'auto' && S.zoom >= OV_ZOOM);
+let ovBox = null; // část obrazovky, kterou nezakrývají panely (na počítači)
+function ovBounds() {
+  let x0 = 0, x1 = W;
+  if (innerWidth > 860) {
+    const sd = $('#sideWrap')?.getBoundingClientRect(), pn = $('#panel')?.getBoundingClientRect();
+    if (sd && sd.width && sd.right < W / 2) x0 = sd.right;
+    if (pn && pn.width && !$('#panel').hidden && pn.left > W / 2) x1 = pn.left;
+  }
+  ovBox = [x0, x1];
+}
+function onScreen(lon, lat) {
+  if (!visible(lon, lat)) return false;
+  const [x, y] = proj([lon, lat]);
+  return x >= ovBox[0] && x <= ovBox[1] && y >= (MOB ? MOB.top : 0) && y <= H;
+}
+let ovKey = '', ovT = 0;
+function ovWatch() { // po posunu nebo přiblížení glóbu přepočítat přehled výřezu
+  if (S.selected || interacting || flight) return;
+  if (ovMode === 'world' && S.zoom < OV_ZOOM) ovMode = 'auto'; // „celý svět“ platí, dokud se glóbus zase neoddálí
+  const k = viewMode() ? `${S.rot[0].toFixed(1)},${S.rot[1].toFixed(1)},${S.zoom.toFixed(2)}` : 'world';
+  if (k === ovKey) return;
+  ovKey = k; clearTimeout(ovT); ovT = setTimeout(() => { if (!S.selected) renderPanel(); }, 250);
+}
+function viewPanel(w0, w1) {
+  ovBounds();
+  let h = `<h2>${tx('V tomto výřezu', 'In this view')}: ${esc(fmtRange(w0, w1))}</h2><p class="lead">${tx('Jen to, co je právě vidět na mapě. Posunutím nebo přiblížením glóbu se seznam změní.', 'Only what is visible on the map right now. Move or zoom the globe to change the list.')}</p>`;
+  let n = 0;
+  const ev = curEvents.filter(({ e, v }) => v === 1 && onScreen(e.lon, e.lat)).map(({ e }) => e).sort((a, b) => b.sl - a.sl).slice(0, 15).sort((a, b) => a.y0 - b.y0);
+  if (ev.length) { h += `<h3>${tx('Události', 'Events')}</h3><ul class="list">${ev.map(evRowCat).join('')}</ul>`; n++; }
+  if (pplOn()) {
+    const top = pplNow().filter((p) => onScreen(p.lon, p.lat)).slice(0, 10);
+    if (top.length) { h += `<h3>${tx('Osobnosti', 'People')}</h3><ul class="list">${top.map(pplRow).join('')}</ul>`; n++; }
+  }
+  if (wrkOn()) {
+    const top = wrkNow().filter((w) => onScreen(w.lon, w.lat)).slice(0, 10);
+    if (top.length) { h += `<h3>${tx('Stavby a díla', 'Buildings and works')}</h3><ul class="list">${top.map(wrkRow).join('')}</ul>`; n++; }
+  }
+  for (const k of SP_IDS) {
+    if (!spOn(k)) continue;
+    const L = D.layers[k], cs = spNow(k).filter((c) => { const cl = L.clubs[c[2]]; return cl[2] != null && onScreen(cl[2], cl[3]); });
+    if (cs.length) { h += `<h3>${esc(SPORTS[k].n)}: ${tx('mistři lig', 'league champions')} <button class="link rk-inline" data-spg="${k}|${S.year}">${tx('svět ›', 'world ›')}</button></h3><ul class="list">${cs.map((c) => `<li><button data-spc="${k}|${c[0]}|${c[1]}"><span class="y">${esc(c[4])}</span><span class="nm">${esc(spName(L, c))}</span><span class="rg">${esc(EN ? L.leagues[c[0]].n[1] : L.leagues[c[0]].n[0])}</span></button></li>`).join('')}</ul>`; n++; }
+  }
+  const fresh = [];
+  for (const id of DIFF) {
+    const L = D.layers[id];
+    if (!L || !S.layers.has(id)) continue;
+    for (const it of L.items) if (it.y >= w0 && it.y <= w1 && it.lon != null && onScreen(it.lon, it.lat)) fresh.push({ it, L });
+  }
+  if (fresh.length) { h += `<h3>${tx('Nové v tomto období', 'New in this period')}</h3><ul class="list">${fresh.sort((a, b) => a.it.y - b.it.y).slice(0, 10).map(({ it, L }) => row(`data-item="${esc(L.key)}|${esc(it.n)}"`, fmtYear(it.y), it.n, L.name)).join('')}</ul>`; n++; }
+  if (!n) h += `<p class="lead">${tx('V tomto výřezu a období nic nemáme. Zkuste glóbus oddálit, posunout nebo prodloužit období.', 'Nothing here for this view and period. Try zooming out, moving the globe or a longer period.')}</p>`;
+  return h;
+}
 function renderPanel() {
   const sel = S.selected;
   const [w0, w1] = win();
   let h = '';
-  if (!sel) {
+  if (!sel) h += `<div class="rktabs ovtabs"><button aria-selected="${!viewMode()}" data-ovm="world">${tx('Celý svět', 'Whole world')}</button><button aria-selected="${viewMode()}" data-ovm="view">${tx('V tomto výřezu', 'In this view')}</button></div>`;
+  if (!sel && viewMode()) {
+    h += viewPanel(w0, w1);
+  } else if (!sel) {
     // přehled: co se dělo současně v různých částech světa
     const by = {};
     for (const { e, v } of curEvents) if (v === 1) (by[e.region] ||= []).push(e);
@@ -2198,6 +2258,12 @@ async function panelAction(b) {
     const [w0, w1] = win();
     if (!wrkVis(w, w0, w1)) await setYear(w.y);
     S.selected = { type: 'work', w }; renderPanel(); openPanel(); flyTo(w.lon, w.lat, Math.max(S.zoom, 2.2)); dirty = true;
+    return;
+  }
+  if (b.dataset.ovm) { ovMode = b.dataset.ovm; ovKey = ''; renderPanel(); return; }
+  if (b.dataset.spc) {
+    const [k, li, y] = b.dataset.spc.split('|'), L = D.layers[k], c = L?.byLeague[+li].find((x) => x[1] === +y);
+    if (c) { openSport(k, c); const cl = L.clubs[c[2]]; flyTo(cl[2], cl[3], Math.max(S.zoom, 2.5)); }
     return;
   }
   if (b.dataset.spg) {

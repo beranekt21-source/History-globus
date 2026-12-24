@@ -366,3 +366,6 @@ h3 .cnt{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
 .sp4 li { display: flex; gap: 6px; padding: 1px 0; }
 .sp4 li span { width: 1.6em; text-align: center; }
 .splist { max-height: 340px; overflow: auto; }
+
+/* přehled: celý svět / v tomto výřezu */
+.ovtabs { margin: 0 0 8px; }
