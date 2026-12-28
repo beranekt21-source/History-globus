@@ -30,7 +30,7 @@ const CATS = {
   tech: { name: tx('Technika a vynálezy', 'Technology and inventions'), color: '#0e9fb3' },
 };
 const DIFF = ['languages', 'religions', 'writing', 'printing', 'currency', 'crops', 'epidemics', 'railways', 'electricity'];
-const ROUTES = ['trade', 'voyages'];
+const ROUTES = ['trade', 'voyages', 'roads'];
 const POP = 'population';
 const SPACE = 'space';
 const ECO = 'economy';
@@ -541,10 +541,12 @@ const clubN = (L, q) => { const c = L.clubs[q] || L.people?.[q]; return c ? (EN 
 /* ---------- stavby a díla ---------- */
 const WRK = 'works', WRK_COL = '#b8860b';
 const BEER = 'beer', BEER_COL = '#c98a1b', WINE = 'wine', WINE_COL = '#8e1f3f', COFFEE = 'coffee', COFFEE_COL = '#6f4e37';
-const PTL = [WRK, BEER, WINE, COFFEE]; // vrstvy bodů ve stejném formátu: stavby a díla, gastronomie
+const TOWNS = 'towns', TOWNS_COL = '#34495e', CAST = 'castles', CAST_COL = '#7b5e3b';
+const PTL = [WRK, BEER, WINE, COFFEE, TOWNS, CAST]; // vrstvy bodů ve stejném formátu: stavby a díla, gastronomie, sídla
+const PT_LAZY = new Set([TOWNS, CAST]); // velké soubory: načíst až po zapnutí vrstvy
 const PT_OFF = Object.fromEntries(PTL.map((k) => [k, new Set()]));
-const PT_NAMES = { [WRK]: ['Stavby a díla', 'Buildings and works'], [BEER]: ['Pivo', 'Beer'], [WINE]: ['Víno', 'Wine'], [COFFEE]: ['Káva', 'Coffee'] };
-const PT_NOW = { [WRK]: ['Stavby a díla doby', 'Buildings and works of the time'], [BEER]: ['Pivo v této době', 'Beer at this time'], [WINE]: ['Víno v této době', 'Wine at this time'], [COFFEE]: ['Káva v této době', 'Coffee at this time'] };
+const PT_NAMES = { [WRK]: ['Stavby a díla', 'Buildings and works'], [BEER]: ['Pivo', 'Beer'], [WINE]: ['Víno', 'Wine'], [COFFEE]: ['Káva', 'Coffee'], [TOWNS]: ['Obce a města', 'Towns and villages'], [CAST]: ['Hrady a zámky', 'Castles and châteaux'] };
+const PT_NOW = { [WRK]: ['Stavby a díla doby', 'Buildings and works of the time'], [BEER]: ['Pivo v této době', 'Beer at this time'], [WINE]: ['Víno v této době', 'Wine at this time'], [COFFEE]: ['Káva v této době', 'Coffee at this time'], [TOWNS]: ['Obce a města: první zmínka v tomto období', 'Towns first recorded in this period'], [CAST]: ['Hrady a zámky: nově v tomto období', 'Castles new in this period'] };
 const wrkOn = (k = WRK) => S.layers.has(k) && !!D.layers[k];
 const ptName = (k) => tx(...PT_NAMES[k]);
 const ptByQ = (q) => { for (const k of PTL) { const w = D.layers[k]?.byQ.get(q); if (w) return w; } return null; };
@@ -555,16 +557,16 @@ function loadWorks(L, key = WRK) {
     const v = (k) => r[ix[k]];
     const g = v('g'), y = v('y');
     // před začátkem časové osy (3000 př. n. l.) se ukazuje v prvním období, s pravým rokem v popisku
-    return { k: key, q: v('q'), n: EN ? v('n_en') : v('n'), y, vy: Math.max(y, MIN_Y), e: v('e'), lon: v('lon'), lat: v('lat'), sl: v('sl'), g, b: !!L.groups[g].build, rg: !!L.groups[g].range,
+    return { k: key, q: v('q'), n: (EN && v('n_en')) || v('n'), y, vy: Math.max(y, MIN_Y), e: v('e'), lon: v('lon'), lat: v('lat'), sl: v('sl'), g, b: !!L.groups[g].build, rg: !!L.groups[g].range,
       wq: ix.wq != null ? v('wq') : v('q'), c: !!(ix.c != null && v('c')), par: (ix.par != null && v('par')) || '',
-      desc: (EN ? v('desc_en') : v('desc')) || '', wiki: EN ? v('en') : v('cs'), wikiEn: v('en'), img: v('img'), imgh: v('imgh'),
+      desc: (EN ? v('desc_en') : v('desc')) || '', wiki: EN ? v('en') : v('cs'), wikiEn: v('en'), wikiCs: v('cs'), img: v('img'), imgh: v('imgh'),
       au: v('au').map((a) => ({ q: a[0], n: EN ? a[2] : a[1] })), kind: EN ? v('kind_en') : v('kind'), pl: EN ? v('pl_en') : v('pl'), at: v('at'), bpl: v('bpl') };
   });
   L.byQ = new Map(L.list.map((w) => [w.q, w]));
   L.byAu = new Map();
   for (const w of L.list) for (const a of w.au) { if (!a.q) continue; if (!L.byAu.has(a.q)) L.byAu.set(a.q, []); L.byAu.get(a.q).push(w); }
   for (const g of Object.values(L.groups)) if (EN) g.name = g.name_en;
-  if (EN) { L.desc = L.desc_en; L.source = L.source_en; }
+  if (EN) { L.desc = L.desc_en; L.source = L.source_en; L.legend = L.legend_en; }
   delete L.works;
 }
 // stavba stojí od vzniku do zániku; dílo se ukazuje v období, kdy vzniklo
@@ -1183,6 +1185,14 @@ function drawOver(t) {
       const wdt = 1.2 + (r.vol / maxVol) * 4.5;
       const sel = S.selected?.type === 'route' && S.selected.r === r;
       ctx.beginPath(); pathO(line);
+      if (r.L.id === 'roads') { // silnice: jen klidná čára se světlým lemem, bez šipek a pohybu
+        const rw = 1 + r.vol * 0.8;
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = dark ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.75)'; ctx.lineWidth = rw + (sel ? 4 : 2.2); ctx.stroke();
+        ctx.strokeStyle = hexA(r.c, sel ? 1 : 0.85); ctx.lineWidth = rw + (sel ? 1 : 0); ctx.stroke();
+        for (let i = 0; i < r.path.length - 1; i++) { const ip = geoInterpolate(r.path[i], r.path[i + 1]); for (let s2 = 0; s2 <= 8; s2++) { const p = ip(s2 / 8); if (visible(p[0], p[1])) routeHits.push({ p: proj(p), r }); } }
+        continue;
+      }
       ctx.strokeStyle = hexA(r.c, sel ? 0.6 : 0.32); ctx.lineWidth = wdt + (sel ? 3 : 2); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
       ctx.setLineDash([2, 14]);
       ctx.lineDashOffset = reduced ? 0 : -(t / 40) % 16;
@@ -1341,11 +1351,12 @@ function drawOver(t) {
   wrkHits = [];
   for (const lk of PTL) {
     if (!wrkOn(lk)) continue;
-    const G = D.layers[lk].groups, N = Math.round(Math.min(140, 20 + 12 * S.zoom)), [ww0] = win(), mine = [];
+    const PL = D.layers[lk], G = PL.groups, N = Math.round(Math.min(PL.cap || 140, 20 + 12 * S.zoom * (PL.dense ? S.zoom / 2 : 1))), [ww0] = win(), mine = [];
     for (const w of wrkNow(lk)) {
       if (mine.length >= N) break;
       if (!visible(w.lon, w.lat)) continue;
       const [x, y] = proj([w.lon, w.lat]);
+      if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue; // mimo obrazovku se do limitu nepočítá
       const sel = S.selected?.type === 'work' && S.selected.w === w, fresh = !w.b || w.vy >= ww0;
       const r = (fresh ? 3.2 : 2.4) + Math.min(3.5, Math.max(0, (w.sl - 30) / 45));
       const shape = G[w.g].shape || (w.b ? 'sq' : 'dia');
@@ -1435,7 +1446,7 @@ function arrow(ctx, a, b, s) {
 /* ---------- hlavní smyčka ---------- */
 const PERF = /[?&]perf/.test(location.search) ? (window.__perf = []) : null;
 function frame(t) {
-  const animating = ROUTES.some((id) => S.layers.has(id)) || globalNow().length || flight;
+  const animating = ROUTES.some((id) => id !== 'roads' && S.layers.has(id)) || globalNow().length || flight;
   if (flight) stepFlight(t);
   if (dirty) {
     const p0 = performance.now();
@@ -2028,8 +2039,8 @@ function renderPanel() {
     else if (!w.b && w.at === 2) h += `<p class="desc">${tx('Puntík je v místě, kde je dílo dnes.', 'The dot marks where the work is today.')}</p>`;
     const [ww0, ww1] = win();
     if (!wrkVis(w, ww0, ww1)) h += `<p><button class="link" data-pplyr="${w.vy}">${EN ? `Go to ${esc(fmtYear(w.vy))} ›` : `Přejít do roku ${esc(fmtYear(w.vy))} ›`}</button></p>`;
-    const wl = w.wiki || w.wikiEn, wlang = w.wiki ? WIKI : 'en';
-    h += `<p class="relfoot">${wl ? `<a href="https://${wlang}.wikipedia.org/wiki/${encodeURIComponent(wl.replace(/ /g, '_'))}" target="_blank" rel="noopener">${tx('Wikipedie', 'Wikipedia')}${wlang !== WIKI ? ' (EN)' : ''}</a> · ` : ''}${w.wq ? `<a href="https://www.wikidata.org/wiki/${w.wq}" target="_blank" rel="noopener">Wikidata</a> · ` : ''}<a href="https://commons.wikimedia.org/wiki/Special:Search?search=${encodeURIComponent(w.n)}" target="_blank" rel="noopener">${tx('Obrázky na Commons', 'Images on Commons')}</a></p>`;
+    const wl = w.wiki || w.wikiEn || w.wikiCs, wlang = w.wiki ? WIKI : w.wikiEn ? 'en' : 'cs';
+    h += `<p class="relfoot">${wl ? `<a href="https://${wlang}.wikipedia.org/wiki/${encodeURIComponent(wl.replace(/ /g, '_'))}" target="_blank" rel="noopener">${tx('Wikipedie', 'Wikipedia')}${wlang !== WIKI ? ` (${wlang.toUpperCase()})` : ''}</a> · ` : ''}${w.wq ? `<a href="https://www.wikidata.org/wiki/${w.wq}" target="_blank" rel="noopener">Wikidata</a> · ` : ''}<a href="https://commons.wikimedia.org/wiki/Special:Search?search=${encodeURIComponent(w.n)}" target="_blank" rel="noopener">${tx('Obrázky na Commons', 'Images on Commons')}</a></p>`;
     const byAu = w.au.flatMap((a) => (L.byAu.get(a.q) || []).filter((o) => o !== w));
     if (byAu.length) h += relBlock(tx('Další díla autora', 'More by the same author'), [...new Set(byAu)].sort((a, b) => a.y - b.y).slice(0, 8).map(wrkRow));
     const same = L.list.filter((o) => o !== w && Math.abs(o.y - w.y) <= (isW ? 12 : 30) && !byAu.includes(o)).slice(0, 8).sort((a, b) => a.y - b.y);
@@ -2650,6 +2661,7 @@ const LAYER_UI = [
   { id: 'events', name: tx('Události (bubliny)', 'Events (bubbles)'), color: '#ff5a3c', from: MIN_Y },
   { id: 'trade', name: tx('Obchod', 'Trade'), color: '#d4442a' },
   { id: 'voyages', name: tx('Objevitelské plavby', 'Voyages of discovery'), color: '#1f6fb2' },
+  { id: 'roads', name: tx('Hlavní cesty', 'Main roads'), color: '#b03a2e' },
   { id: 'languages', name: tx('Jazyky', 'Languages'), color: '#16a085' },
   { id: 'automotive', name: tx('Automobilový průmysl', 'Car industry'), color: '#2f6aa3' },
   { id: 'religions', name: tx('Náboženství', 'Religions'), color: '#8e44ad' },
@@ -2669,6 +2681,8 @@ const LAYER_UI = [
   { id: BEER, name: tx('Pivo', 'Beer'), color: BEER_COL },
   { id: WINE, name: tx('Víno', 'Wine'), color: WINE_COL },
   { id: COFFEE, name: tx('Káva', 'Coffee'), color: COFFEE_COL },
+  { id: TOWNS, name: tx('Obce a města', 'Towns and villages'), color: TOWNS_COL },
+  { id: CAST, name: tx('Hrady a zámky', 'Castles and châteaux'), color: CAST_COL },
   { id: 'football', name: tx('Fotbal', 'Football'), color: SPORTS.football.col },
   { id: 'hockey', name: tx('Hokej', 'Ice hockey'), color: SPORTS.hockey.col },
 ];
@@ -2676,6 +2690,7 @@ const GROUPS = [
   { id: 'map', name: tx('Mapa', 'Map'), layers: ['borders', 'events'] },
   { id: 'cats', name: tx('Události', 'Events'), cats: true },
   { id: 'ppl', name: tx('Osobnosti, stavby a díla', 'People, buildings and works'), layers: [PPL, WRK] },
+  { id: 'places', name: tx('Města, hrady a cesty', 'Towns, castles and roads'), layers: [TOWNS, CAST, 'roads'] },
   { id: 'culture', name: tx('Jazyky, víra, písmo a vzdělanost', 'Languages, faith, writing and learning'), layers: ['languages', 'religions', 'writing', 'printing'] },
   { id: 'money', name: tx('Obchod, peníze a ekonomika', 'Trade, money and economy'), layers: ['economy', 'automotive', 'trade', 'currency'] },
   { id: 'tech', name: tx('Objevy a technika', 'Discovery and technology'), layers: ['voyages', 'railways', 'electricity', 'space'] },
@@ -2726,7 +2741,7 @@ function legendItems() {
     } else if (PTL.includes(l.id)) {
       const O = PT_OFF[l.id], shp = (g) => { const s = g.shape || (g.build ? 'sq' : 'dia'); return s === 'dot' ? '50%' : s === 'sq' ? '1px' : '1px;transform:rotate(45deg) scale(.85)'; };
       h = Object.entries(L.groups).map(([k, g]) => `<button type="button" class="lgt${O.has(k) ? ' off' : ''}" data-wrkg="${l.id}|${k}" aria-pressed="${!O.has(k)}"><i style="background:${g.color};border-radius:${shp(g)}"></i>${esc(g.name)}</button>`).join('')
-        + `<span class="dlab">${l.id !== WRK ? (EN ? `Circle = milestone (at the time it happened), diamond = ${L.groups.sty.name.toLowerCase()}, square = ${L.groups.brw.name.toLowerCase()} (both from when they began). Tap a type to hide it.` : `Kroužek = milník (v době, kdy se stal), kosočtverec = ${L.groups.sty.name.toLowerCase()}, čtvereček = ${L.groups.brw.name.toLowerCase()} (oba od vzniku). Klepnutím druh skryjete.`) : tx('Čtvereček = stavba (stojí od vzniku), kosočtverec = dílo (v době vzniku). Klepnutím druh skryjete.', 'Square = building (stands from when it was built), diamond = work (at the time it was made). Tap a type to hide it.')}</span>`;
+        + `<span class="dlab">${L.legend ? esc(L.legend) : l.id !== WRK ? (EN ? `Circle = milestone (at the time it happened), diamond = ${L.groups.sty.name.toLowerCase()}, square = ${L.groups.brw.name.toLowerCase()} (both from when they began). Tap a type to hide it.` : `Kroužek = milník (v době, kdy se stal), kosočtverec = ${L.groups.sty.name.toLowerCase()}, čtvereček = ${L.groups.brw.name.toLowerCase()} (oba od vzniku). Klepnutím druh skryjete.`) : tx('Čtvereček = stavba (stojí od vzniku), kosočtverec = dílo (v době vzniku). Klepnutím druh skryjete.', 'Square = building (stands from when it was built), diamond = work (at the time it was made). Tap a type to hide it.')}</span>`;
     } else if (SPORTS[l.id]) {
       if (!spNow(l.id).length && !spGlobal(l.id, S.year).length) continue;
       h = `<span><i style="background:linear-gradient(90deg,#c00 50%,#fff 50%);box-shadow:0 0 0 2px ${l.color}"></i>${tx('Mistr nejvyšší ligy (v barvách klubu)', 'Top-league champion (in club colours)')}</span><span class="dlab">${tx('Klepnutím tabulka, střelec a mezinárodní soutěže.', 'Tap for the table, top scorer and international competitions.')}</span>`;
@@ -2797,6 +2812,7 @@ $('#side').addEventListener('change', (ev) => {
   const t = ev.target;
   if (t.dataset.layer) {
     t.checked ? S.layers.add(t.dataset.layer) : S.layers.delete(t.dataset.layer);
+    if (t.checked && PT_LAZY.has(t.dataset.layer)) ptLoad(t.dataset.layer);
     // ekonomika a hustota zalidnění barví státy – zapnutá může být jen jedna
     if (t.checked && COLOR_LAYERS.includes(t.dataset.layer)) for (const o of COLOR_LAYERS) if (o !== t.dataset.layer) S.layers.delete(o);
     // žebříček se na počítači otevře sám při zapnutí vrstvy, která má pořadí
@@ -3122,6 +3138,7 @@ const ABOUT_EN = `<h2>About the data</h2>
     <p><b>Thematic layers</b> (trade, languages, religions, currency, epidemics, railways, spaceflight) were compiled by hand from Wikipedia articles. <b>Population</b> is based on estimates by McEvedy and Jones, T. Chandler, the UN (World Population Prospects 2024) and Gapminder; population density of states is an estimate in which the populations of today's countries are divided by area over the borders of the time, and figures before 1800 are only rough. <b>Economy</b> (dominant sector) was compiled by hand from Wikipedia articles on the economy and economic history of individual countries; shares of GDP from 1960 are from the World Bank. It is carried over to historical territories according to today's countries, so it is a simplification. <b>Olympic Games</b>: host cities and medal tables of all Summer (from 1896) and Winter Games (from 1924) according to the IOC, taken from Wikipedia. <b>Car industry</b>: vehicle production by country from 1950 and by manufacturer from 2001 comes from OICA data (via Wikipedia, sales from 2018); older figures are approximate. <b>Numbers of speakers and believers</b> (rankings) are rough estimates: the share of speakers in today's countries × estimated population, current values from Ethnologue, Wikipedia and the Pew Research Center. <b>Technology and inventions</b> are hand-picked milestones (gold ring = breakthrough invention), placed where the invention was made or first demonstrated. <b>Connections</b> (similar events in other times) are found by event type in Wikidata. This is a simplification: a patch marks an area, not an exact border.</p>
     <p><b>Beer</b> (Food and drink group) combines hand-compiled milestones of beer history and beer styles where and when they originated (based on Wikipedia) with about 180 of the oldest and best-known breweries from Wikidata. The earliest milestones (before 3000 BC) appear in the first period of the timeline.</p>
     <p><b>Wine</b> and <b>Coffee</b> are built the same way: milestones, wine styles and regions or coffee drinks where and when they originated, and famous wineries, coffee houses and coffee companies from Wikidata.</p>
+    <p><b>Towns and villages</b> shows the towns and villages of Czechia and Slovakia from their first written record, and major European cities from their earliest recorded date. <b>Castles and châteaux</b> appear from their founding or first record: all dated ones in Czechia, the better-known ones elsewhere in Europe. A place may be older than its first record. <b>Main roads</b> sketch Roman roads, pilgrimage routes and trade paths as a line between their main stops.</p>
     <p><b>Buildings and works</b> are about 2,300 of the best-known buildings, paintings, sculptures, books, music and films from Wikidata (by the number of Wikipedia language editions). A building stays on the map from when it was built; a work appears at the time it was made – where it was made, for books and music usually at the author's birthplace.</p>
     <p><b>Football and ice hockey</b> show top-league champions from Wikidata (seasons, winners, tables and top scorers), plus the World and European Championships, Olympic tournaments, European cups and the Ballon d'Or. Table points are computed from wins and draws. Club crests are copyrighted, so clubs are shown in their colours.</p>
     <p><b>People</b> are those with an article in at least 60 Wikipedia language editions (about 6,700 people), with dates and birthplaces from Wikidata. The field is assigned in a simplified way from their description and occupation.</p>
@@ -3200,12 +3217,7 @@ async function init() {
   D.types = types;
   LAYER_FILES.forEach((f, i) => { D.layers[f] = ls[i]; ls[i].key = f; });
   buildSearch();
-  for (const lk of PTL) getJSON(`data/layers/${lk}.json`).then((L) => {
-    loadWorks(L, lk); D.layers[lk] = L;
-    for (const w of L.list) searchIndex.push({ kind: 'work', w, name: w.n, y0: w.y, y1: w.rg && w.e != null ? w.e : w.y, color: L.groups[w.g].color, sub: `${lk !== WRK ? ptName(lk) + ' · ' : ''}${L.groups[w.g].name}${w.au[0] ? ': ' + w.au[0].n : ''}`,
-      hay: norm([w.n, w.desc, w.kind, L.groups[w.g].name, ...w.au.map((a) => a.n), w.pl, lk !== WRK ? ptName(lk) : ''].join(' ')), nameN: norm(w.n), score: 34 + Math.min(12, w.sl / 20) });
-    renderSide(); if (!S.selected) renderPanel(); dirty = true;
-  }).catch(() => {});
+  for (const lk of PTL) if (!PT_LAZY.has(lk) || S.layers.has(lk)) ptLoad(lk);
   for (const k of SP_IDS) getJSON(`data/layers/${k}.json`).then((L) => {
     loadSport(k, L); D.layers[k] = L;
     const last = new Map(); for (const c of L.champs) last.set(c[2], c);
@@ -3235,3 +3247,14 @@ async function init() {
   getJSON(EN ? 'data/en/extracts.json' : 'data/extracts.json').then((x) => { D.extracts = x; if (S.selected?.type === 'event') renderPanel(); }).catch(() => {});
 }
 init().catch((err) => { $('#loading').firstElementChild.textContent = tx('Nepodařilo se načíst data: ', 'Could not load the data: ') + err.message; });
+// vrstva bodů (stavby, gastronomie, sídla): načtení dat a zařazení do hledání
+function ptLoad(lk) {
+  if (D.layers[lk] || ptLoad[lk]) return;
+  ptLoad[lk] = true;
+  getJSON(`data/layers/${lk}.json`).then((L) => {
+    loadWorks(L, lk); D.layers[lk] = L;
+    for (const w of L.list) searchIndex.push({ kind: 'work', w, name: w.n, y0: w.y, y1: w.rg && w.e != null ? w.e : w.y, color: L.groups[w.g].color, sub: `${lk !== WRK ? ptName(lk) + ' · ' : ''}${L.groups[w.g].name}${w.au[0] ? ': ' + w.au[0].n : ''}`,
+      hay: norm([w.n, w.desc, w.kind, L.groups[w.g].name, ...w.au.map((a) => a.n), w.pl, lk !== WRK ? ptName(lk) : ''].join(' ')), nameN: norm(w.n), score: 34 + Math.min(12, w.sl / 20) });
+    renderSide(); if (!S.selected) renderPanel(); dirty = true;
+  }).catch(() => {});
+}
