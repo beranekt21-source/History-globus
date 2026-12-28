@@ -1,14 +1,17 @@
-"""Vrstva Pivo: ručně sestavené milníky a styly (beer_curated.py) + pivovary z Wikidat → data/layers/beer.json.
+"""Vrstvy gastronomie (pivo, víno, káva): ručně sestavené milníky a druhy (<vrstva>_curated.py)
++ podniky z Wikidat → data/layers/<vrstva>.json.
 
-Stažená data se ukládají do scripts/cache/beer_raw.json; --refresh je stáhne znovu.
+Použití: python3 scripts/build_drink.py beer|wine|coffee [--refresh]
+Stažená data se ukládají do scripts/cache/<vrstva>_raw.json; --refresh je stáhne znovu.
 """
-import hashlib, json, os, re, sys, time, urllib.parse, urllib.request
+import hashlib, importlib, json, os, re, sys, time, urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, '..', 'data')
 sys.path.insert(0, HERE)
-from beer_curated import MILESTONES, STYLES, EXTRA_BREWERIES, BAD_BREWERIES
-RAW = os.path.join(HERE, 'cache', 'beer_raw.json')
-MIN_SL = 6
-REAL_END = {'Q2252562', 'Q9180133'}
+LAYER = next(a for a in sys.argv[1:] if not a.startswith('-'))
+C = importlib.import_module(LAYER + '_curated')
+MILESTONES, STYLES, EXTRA, BAD = C.MILESTONES, C.STYLES, dict(C.EXTRA), C.BAD
+RAW = os.path.join(HERE, 'cache', LAYER + '_raw.json')
+MIN_SL, REAL_END, NOIMG = C.MIN_SL, C.REAL_END, C.NOIMG
 
 def sp(q):
     for i in range(6):
@@ -35,9 +38,24 @@ if 'arts' not in raw:
             raw['arts'][V(r, 't')] = {'q': Q(V(r, 'x')), 'sl': int(V(r, 'sl')), 'cs': V(r, 'css'), 'img': V(r, 'im')}
     print('arts', len(raw['arts']), 'of', len(titles), 'missing:', [t for t in titles if t not in raw['arts']])
     json.dump(raw, open(RAW, 'w'), ensure_ascii=False)
+# podniky zadané názvem článku na anglické Wikipedii → Q
+ET = getattr(C, 'EXTRA_TITLES', {})
+if ET and raw.get('et') != sorted(ET):
+    raw['etq'] = {}
+    tl = sorted(ET)
+    for i in range(0, len(tl), 40):
+        vals = ' '.join('"%s"@en' % t.replace('"', '\\"') for t in tl[i:i + 40])
+        for r in sp('SELECT ?t ?x WHERE { VALUES ?t { %s } ?a schema:about ?x; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?t }' % vals):
+            raw['etq'][V(r, 't')] = Q(V(r, 'x'))
+    print('titles missing:', [t for t in tl if t not in raw['etq']])
+    raw['et'] = tl; raw.pop('brw', None)
+for t, v in ET.items():
+    if t in raw.get('etq', {}): EXTRA.setdefault(raw['etq'][t], v)
 if 'brw' not in raw:
-    qs = {Q(V(r, 'x')) for r in sp('SELECT DISTINCT ?x WHERE { ?x wdt:P31/wdt:P279* wd:Q131734 ; wikibase:sitelinks ?sl . FILTER(?sl >= %d) }' % MIN_SL)}
-    qs |= set(EXTRA_BREWERIES)
+    qs = set()
+    for cls in C.CLASSES:
+        qs |= {Q(V(r, 'x')) for r in sp('SELECT DISTINCT ?x WHERE { ?x wdt:P31/wdt:P279* wd:%s ; wikibase:sitelinks ?sl . FILTER(?sl >= %d) }' % (cls, MIN_SL))}
+    qs |= set(EXTRA)
     raw['brw'] = {}
     ql = sorted(qs)
     for i in range(0, len(ql), 60):
@@ -78,7 +96,7 @@ items = []
 for (i, y, e, lat, lon, nc, ne, dc, de, art, circa) in MILESTONES:
     a = raw['arts'].get(art, {'cs': art[3:]} if art.startswith('cs:') else {})
     if art.startswith('cs:'): art = ''
-    im, ih = img(a.get('img')) if art not in ('History of beer', 'Uruk', 'Beer in the United States', 'Beer in the Czech Republic', 'Plzeň', 'Hanseatic League', 'Lager') else ('', '')
+    im, ih = img(a.get('img')) if art not in NOIMG else ('', '')
     items.append([i, nc, ne, y, e, lon, lat, 40 + min(60, a.get('sl', 20)), 'mil', dc, de, a.get('cs') or '', art, im, ih, [], '', '', '', '', 0, '', a.get('q', ''), 1 if circa else 0, ''])
 for (i, y, lat, lon, nc, ne, dc, de, art, circa, par, au) in STYLES:
     a = raw['arts'].get(art, {})
@@ -86,14 +104,14 @@ for (i, y, lat, lon, nc, ne, dc, de, art, circa, par, au) in STYLES:
     items.append([i, nc, ne, y, None, lon, lat, 30 + min(50, a.get('sl', 15)), 'sty', dc, de, a.get('cs') or '', art, im, ih, [['', au, au]] if au else [], '', '', '', '', 0, '', a.get('q', ''), 1 if circa else 0, par or ''])
 skip = []
 for q, o in raw['brw'].items():
-    if q in BAD_BREWERIES: continue
-    ex = EXTRA_BREWERIES.get(q, (None, None, None))
+    if q in BAD: continue
+    ex = EXTRA.get(q, (None, None, None))
     y = ex[0] or year(o['dd'])
     c = (ex[1], ex[2]) if ex[1] is not None else coord(o['cc']) or coord(o['hh']) or coord(o['pp'])
     n_cs, n_en = o['lcs'] or o['les'], o['les'] or o['lcs']
     if not (y and c and n_cs) or y > 2026: skip.append(n_en or q); continue
     sl = int(o['sl'])
-    if q not in EXTRA_BREWERIES and sl < MIN_SL: continue
+    if q not in EXTRA and sl < MIN_SL: continue
     im, ih = img(o['im'])
     fs = [f.split('|') for f in (o['fs'] or '').split('##') if f]
     au = [[Q(f[0]), f[1] or f[2], f[2] or f[1]] for f in fs if f[1] or f[2]][:2]
@@ -103,20 +121,7 @@ for q, o in raw['brw'].items():
     items.append([q, n_cs, n_en, y, end, c[0], c[1], sl, 'brw', o['dcs'] or '', o['des'] or '', o['css'] or '', o['ens'] or '', im, ih, au, '', '', ow[0] or ow[1], ow[1] or ow[0], 0, '', q, 0, ''])
 print('skip', len(skip), skip[:40])
 items.sort(key=lambda x: -x[7])
-L = {'id': 'beer', 'from': min(x[3] for x in items), 'cols': COLS, 'works': items,
-     'groups': {
-         'mil': {'name': 'Milníky dějin piva', 'name_en': 'Milestones of beer history', 'color': '#7b3f00', 'shape': 'dot', 'range': True,
-                 'verb': ['', ''], 'aul': ['', '']},
-         'sty': {'name': 'Pivní styly', 'name_en': 'Beer styles', 'color': '#e0a526', 'shape': 'dia', 'build': True,
-                 'verb': ['vznik', 'originated'], 'aul': ['Poprvé uvařil', 'First brewed by']},
-         'brw': {'name': 'Pivovary', 'name_en': 'Breweries', 'color': '#a0522d', 'shape': 'sq', 'build': True,
-                 'verb': ['založen', 'founded'], 'aul': ['Zakladatel', 'Founder'], 'pll': ['Dnes patří', 'Now owned by'], 'end': ['zanikl', 'closed']},
-     },
-     'name': 'Pivo', 'name_en': 'Beer',
-     'desc': 'Dějiny piva: milníky od pravěku po dnešek, pivní styly v místě a době vzniku a nejstarší a nejznámější pivovary světa.',
-     'desc_en': 'The history of beer: milestones from prehistory to today, beer styles where and when they originated, and the oldest and best-known breweries of the world.',
-     'source': 'Milníky a styly sestaveny podle Wikipedie, pivovary z Wikidat (CC0).',
-     'source_en': 'Milestones and styles compiled from Wikipedia, breweries from Wikidata (CC0).'}
-json.dump(L, open(os.path.join(DATA, 'layers', 'beer.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+L = {'id': LAYER, 'from': min(x[3] for x in items), 'cols': COLS, 'works': items, 'groups': C.GROUPS, **C.META}
+json.dump(L, open(os.path.join(DATA, 'layers', LAYER + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
-print('beer', len(items), Counter(x[8] for x in items))
+print(LAYER, len(items), Counter(x[8] for x in items))

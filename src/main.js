@@ -540,11 +540,13 @@ function loadSport(k, L) {
 const clubN = (L, q) => { const c = L.clubs[q] || L.people?.[q]; return c ? (EN ? c[1] : c[0]) : ''; };
 /* ---------- stavby a díla ---------- */
 const WRK = 'works', WRK_COL = '#b8860b';
-const BEER = 'beer', BEER_COL = '#c98a1b';
-const PTL = [WRK, BEER]; // vrstvy bodů ve stejném formátu: stavby a díla, pivo
-const PT_OFF = { [WRK]: new Set(), [BEER]: new Set() };
+const BEER = 'beer', BEER_COL = '#c98a1b', WINE = 'wine', WINE_COL = '#8e1f3f', COFFEE = 'coffee', COFFEE_COL = '#6f4e37';
+const PTL = [WRK, BEER, WINE, COFFEE]; // vrstvy bodů ve stejném formátu: stavby a díla, gastronomie
+const PT_OFF = Object.fromEntries(PTL.map((k) => [k, new Set()]));
+const PT_NAMES = { [WRK]: ['Stavby a díla', 'Buildings and works'], [BEER]: ['Pivo', 'Beer'], [WINE]: ['Víno', 'Wine'], [COFFEE]: ['Káva', 'Coffee'] };
+const PT_NOW = { [WRK]: ['Stavby a díla doby', 'Buildings and works of the time'], [BEER]: ['Pivo v této době', 'Beer at this time'], [WINE]: ['Víno v této době', 'Wine at this time'], [COFFEE]: ['Káva v této době', 'Coffee at this time'] };
 const wrkOn = (k = WRK) => S.layers.has(k) && !!D.layers[k];
-const ptName = (k) => (k === BEER ? tx('Pivo', 'Beer') : tx('Stavby a díla', 'Buildings and works'));
+const ptName = (k) => tx(...PT_NAMES[k]);
 const ptByQ = (q) => { for (const k of PTL) { const w = D.layers[k]?.byQ.get(q); if (w) return w; } return null; };
 function loadWorks(L, key = WRK) {
   const ix = Object.fromEntries(L.cols.map((c, i) => [c, i]));
@@ -1865,7 +1867,7 @@ function renderPanel() {
     for (const lk of PTL) {
       if (!wrkOn(lk)) continue;
       const [ow0] = win(), top = wrkNow(lk).filter((w) => !w.b || w.vy >= ow0).slice(0, 7);
-      if (top.length) h += `<h3>${lk === BEER ? tx('Pivo v této době', 'Beer at this time') : tx('Stavby a díla doby', 'Buildings and works of the time')} <button class="link rk-inline" data-theme="layer|${lk}">${tx('napříč dějinami ›', 'through history ›')}</button></h3><ul class="list">${top.map(wrkRow).join('')}</ul>`;
+      if (top.length) h += `<h3>${tx(...PT_NOW[lk])} <button class="link rk-inline" data-theme="layer|${lk}">${tx('napříč dějinami ›', 'through history ›')}</button></h3><ul class="list">${top.map(wrkRow).join('')}</ul>`;
     }
     for (const k of SP_IDS) {
       if (!spOn(k)) continue;
@@ -2665,6 +2667,8 @@ const LAYER_UI = [
   { id: PPL, name: tx('Osobnosti', 'People'), color: PPL_COL },
   { id: WRK, name: tx('Stavby a díla', 'Buildings and works'), color: WRK_COL },
   { id: BEER, name: tx('Pivo', 'Beer'), color: BEER_COL },
+  { id: WINE, name: tx('Víno', 'Wine'), color: WINE_COL },
+  { id: COFFEE, name: tx('Káva', 'Coffee'), color: COFFEE_COL },
   { id: 'football', name: tx('Fotbal', 'Football'), color: SPORTS.football.col },
   { id: 'hockey', name: tx('Hokej', 'Ice hockey'), color: SPORTS.hockey.col },
 ];
@@ -2677,7 +2681,7 @@ const GROUPS = [
   { id: 'tech', name: tx('Objevy a technika', 'Discovery and technology'), layers: ['voyages', 'railways', 'electricity', 'space'] },
   { id: 'life', name: tx('Lidé a příroda', 'People and nature'), layers: ['population', 'crops', 'epidemics'] },
   { id: 'sport', name: 'Sport', layers: ['olympics', 'football', 'hockey'] },
-  { id: 'gastro', name: tx('Gastronomie', 'Food and drink'), layers: [BEER] },
+  { id: 'gastro', name: tx('Gastronomie', 'Food and drink'), layers: [BEER, WINE, COFFEE] },
 ];
 function layerRow(l) {
   const L = D.layers[l.id];
@@ -2722,7 +2726,7 @@ function legendItems() {
     } else if (PTL.includes(l.id)) {
       const O = PT_OFF[l.id], shp = (g) => { const s = g.shape || (g.build ? 'sq' : 'dia'); return s === 'dot' ? '50%' : s === 'sq' ? '1px' : '1px;transform:rotate(45deg) scale(.85)'; };
       h = Object.entries(L.groups).map(([k, g]) => `<button type="button" class="lgt${O.has(k) ? ' off' : ''}" data-wrkg="${l.id}|${k}" aria-pressed="${!O.has(k)}"><i style="background:${g.color};border-radius:${shp(g)}"></i>${esc(g.name)}</button>`).join('')
-        + `<span class="dlab">${l.id === BEER ? tx('Kroužek = milník (v době, kdy se stal), kosočtverec = pivní styl, čtvereček = pivovar (oba od vzniku). Klepnutím druh skryjete.', 'Circle = milestone (at the time it happened), diamond = beer style, square = brewery (both from when they began). Tap a type to hide it.') : tx('Čtvereček = stavba (stojí od vzniku), kosočtverec = dílo (v době vzniku). Klepnutím druh skryjete.', 'Square = building (stands from when it was built), diamond = work (at the time it was made). Tap a type to hide it.')}</span>`;
+        + `<span class="dlab">${l.id !== WRK ? (EN ? `Circle = milestone (at the time it happened), diamond = ${L.groups.sty.name.toLowerCase()}, square = ${L.groups.brw.name.toLowerCase()} (both from when they began). Tap a type to hide it.` : `Kroužek = milník (v době, kdy se stal), kosočtverec = ${L.groups.sty.name.toLowerCase()}, čtvereček = ${L.groups.brw.name.toLowerCase()} (oba od vzniku). Klepnutím druh skryjete.`) : tx('Čtvereček = stavba (stojí od vzniku), kosočtverec = dílo (v době vzniku). Klepnutím druh skryjete.', 'Square = building (stands from when it was built), diamond = work (at the time it was made). Tap a type to hide it.')}</span>`;
     } else if (SPORTS[l.id]) {
       if (!spNow(l.id).length && !spGlobal(l.id, S.year).length) continue;
       h = `<span><i style="background:linear-gradient(90deg,#c00 50%,#fff 50%);box-shadow:0 0 0 2px ${l.color}"></i>${tx('Mistr nejvyšší ligy (v barvách klubu)', 'Top-league champion (in club colours)')}</span><span class="dlab">${tx('Klepnutím tabulka, střelec a mezinárodní soutěže.', 'Tap for the table, top scorer and international competitions.')}</span>`;
@@ -3117,6 +3121,7 @@ const ABOUT_EN = `<h2>About the data</h2>
     <p><b>Borders of empires</b> up to 1885 come from the <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> project (André Ourednik and contributors, GPL-3.0). These are approximate maps for about 40 points in time; the nearest earlier map is always shown. <b>From 1886</b> the borders of states and colonies are exact for the given date, from the <a href="https://icr.ethz.ch/data/cshapes/">CShapes 2.0</a> dataset (Schvitz, Girardin, Rüegger, Weidmann, Cederman, Gleditsch 2022, CC BY-NC-SA 4.0). Territory colours are clipped to the coastlines from <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
     <p><b>Thematic layers</b> (trade, languages, religions, currency, epidemics, railways, spaceflight) were compiled by hand from Wikipedia articles. <b>Population</b> is based on estimates by McEvedy and Jones, T. Chandler, the UN (World Population Prospects 2024) and Gapminder; population density of states is an estimate in which the populations of today's countries are divided by area over the borders of the time, and figures before 1800 are only rough. <b>Economy</b> (dominant sector) was compiled by hand from Wikipedia articles on the economy and economic history of individual countries; shares of GDP from 1960 are from the World Bank. It is carried over to historical territories according to today's countries, so it is a simplification. <b>Olympic Games</b>: host cities and medal tables of all Summer (from 1896) and Winter Games (from 1924) according to the IOC, taken from Wikipedia. <b>Car industry</b>: vehicle production by country from 1950 and by manufacturer from 2001 comes from OICA data (via Wikipedia, sales from 2018); older figures are approximate. <b>Numbers of speakers and believers</b> (rankings) are rough estimates: the share of speakers in today's countries × estimated population, current values from Ethnologue, Wikipedia and the Pew Research Center. <b>Technology and inventions</b> are hand-picked milestones (gold ring = breakthrough invention), placed where the invention was made or first demonstrated. <b>Connections</b> (similar events in other times) are found by event type in Wikidata. This is a simplification: a patch marks an area, not an exact border.</p>
     <p><b>Beer</b> (Food and drink group) combines hand-compiled milestones of beer history and beer styles where and when they originated (based on Wikipedia) with about 180 of the oldest and best-known breweries from Wikidata. The earliest milestones (before 3000 BC) appear in the first period of the timeline.</p>
+    <p><b>Wine</b> and <b>Coffee</b> are built the same way: milestones, wine styles and regions or coffee drinks where and when they originated, and famous wineries, coffee houses and coffee companies from Wikidata.</p>
     <p><b>Buildings and works</b> are about 2,300 of the best-known buildings, paintings, sculptures, books, music and films from Wikidata (by the number of Wikipedia language editions). A building stays on the map from when it was built; a work appears at the time it was made – where it was made, for books and music usually at the author's birthplace.</p>
     <p><b>Football and ice hockey</b> show top-league champions from Wikidata (seasons, winners, tables and top scorers), plus the World and European Championships, Olympic tournaments, European cups and the Ballon d'Or. Table points are computed from wins and draws. Club crests are copyrighted, so clubs are shown in their colours.</p>
     <p><b>People</b> are those with an article in at least 60 Wikipedia language editions (about 6,700 people), with dates and birthplaces from Wikidata. The field is assigned in a simplified way from their description and occupation.</p>
@@ -3197,8 +3202,8 @@ async function init() {
   buildSearch();
   for (const lk of PTL) getJSON(`data/layers/${lk}.json`).then((L) => {
     loadWorks(L, lk); D.layers[lk] = L;
-    for (const w of L.list) searchIndex.push({ kind: 'work', w, name: w.n, y0: w.y, y1: w.rg && w.e != null ? w.e : w.y, color: L.groups[w.g].color, sub: `${lk === BEER ? tx('Pivo', 'Beer') + ' · ' : ''}${L.groups[w.g].name}${w.au[0] ? ': ' + w.au[0].n : ''}`,
-      hay: norm([w.n, w.desc, w.kind, L.groups[w.g].name, ...w.au.map((a) => a.n), w.pl, lk === BEER ? 'pivo beer' : ''].join(' ')), nameN: norm(w.n), score: 34 + Math.min(12, w.sl / 20) });
+    for (const w of L.list) searchIndex.push({ kind: 'work', w, name: w.n, y0: w.y, y1: w.rg && w.e != null ? w.e : w.y, color: L.groups[w.g].color, sub: `${lk !== WRK ? ptName(lk) + ' · ' : ''}${L.groups[w.g].name}${w.au[0] ? ': ' + w.au[0].n : ''}`,
+      hay: norm([w.n, w.desc, w.kind, L.groups[w.g].name, ...w.au.map((a) => a.n), w.pl, lk !== WRK ? ptName(lk) : ''].join(' ')), nameN: norm(w.n), score: 34 + Math.min(12, w.sl / 20) });
     renderSide(); if (!S.selected) renderPanel(); dirty = true;
   }).catch(() => {});
   for (const k of SP_IDS) getJSON(`data/layers/${k}.json`).then((L) => {

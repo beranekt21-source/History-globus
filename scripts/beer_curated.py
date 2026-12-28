@@ -214,7 +214,7 @@ STYLES = [
 ]
 
 # pivovary navíc k těm, které Wikidata vedou jako pivovar (Q: (rok, lon, lat) – None = z Wikidat)
-EXTRA_BREWERIES = {
+EXTRA = {
     'Q812294': (1040, None, None), 'Q697534': (1589, 11.5799, 48.1376), 'Q12045442': (1874, None, None), 'Q1796123': (1581, None, None),
     'Q1056430': (1890, None, None), 'Q127305': (1634, None, None), 'Q12045427': (1970, None, None), 'Q12045455': (None, None, None),
     'Q12045395': (None, None, None), 'Q720479': (1889, 135.50, 34.69), 'Q313542': (1903, None, None), 'Q113215': (1847, 12.535, 55.666),
@@ -225,5 +225,23 @@ EXTRA_BREWERIES = {
     'Q3931690': (None, None, None), 'Q2448461': (1825, None, None), 'Q1764694': (1988, None, None), 'Q1776382': (1455, None, None), 'Q601859': (1848, None, None), 'Q7102771': (1957, 127.98, 26.59), 'Q1581385': (1499, None, None), 'Q12045395': (1597, None, None), 'Q12045455': (1801, None, None),
 }
 # vyřadit (kavárny, holdingy, zdvojení)
-BAD_BREWERIES = {'Q1313123', 'Q15304359', 'Q128738', 'Q1143305', 'Q1333395', 'Q1856260', 'Q2125485', 'Q334066', 'Q3088553', 'Q644625', 'Q455794',
+BAD = {'Q1313123', 'Q15304359', 'Q128738', 'Q1143305', 'Q1333395', 'Q1856260', 'Q2125485', 'Q334066', 'Q3088553', 'Q644625', 'Q455794',
                  'Q650340', 'Q4567149', 'Q4997484', 'Q6272191', 'Q896042', 'Q787066', 'Q762922', 'Q862750', 'Q900289', 'Q1435628'}
+
+CLASSES = ['Q131734']  # pivovar
+MIN_SL = 6
+REAL_END = {'Q2252562', 'Q9180133'}  # P576 u pivovarů většinou znamená fúzi firmy, ne konec vaření
+NOIMG = {'History of beer', 'Uruk', 'Beer in the United States', 'Beer in the Czech Republic', 'Plzeň', 'Hanseatic League', 'Lager'}
+GROUPS = {
+    'mil': {'name': 'Milníky dějin piva', 'name_en': 'Milestones of beer history', 'color': '#7b3f00', 'shape': 'dot', 'range': True,
+            'verb': ['', ''], 'aul': ['', '']},
+    'sty': {'name': 'Pivní styly', 'name_en': 'Beer styles', 'color': '#e0a526', 'shape': 'dia', 'build': True,
+            'verb': ['vznik', 'originated'], 'aul': ['Poprvé uvařil', 'First brewed by']},
+    'brw': {'name': 'Pivovary', 'name_en': 'Breweries', 'color': '#a0522d', 'shape': 'sq', 'build': True,
+            'verb': ['založen', 'founded'], 'aul': ['Zakladatel', 'Founder'], 'pll': ['Dnes patří', 'Now owned by'], 'end': ['zanikl', 'closed']},
+}
+META = {'name': 'Pivo', 'name_en': 'Beer',
+        'desc': 'Dějiny piva: milníky od pravěku po dnešek, pivní styly v místě a době vzniku a nejstarší a nejznámější pivovary světa.',
+        'desc_en': 'The history of beer: milestones from prehistory to today, beer styles where and when they originated, and the oldest and best-known breweries of the world.',
+        'source': 'Milníky a styly sestaveny podle Wikipedie, pivovary z Wikidat (CC0).',
+        'source_en': 'Milestones and styles compiled from Wikipedia, breweries from Wikidata (CC0).'}
