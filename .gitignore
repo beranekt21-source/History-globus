@@ -1,1 +1,4 @@
 node_modules/
+scripts/__pycache__/
+# surový text článků Wikipedie (znovu stáhne scripts/fetch_castles_cswiki.py [towns])
+scripts/cache/*_cswiki.json

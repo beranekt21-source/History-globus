@@ -541,12 +541,12 @@ const clubN = (L, q) => { const c = L.clubs[q] || L.people?.[q]; return c ? (EN 
 /* ---------- stavby a díla ---------- */
 const WRK = 'works', WRK_COL = '#b8860b';
 const BEER = 'beer', BEER_COL = '#c98a1b', WINE = 'wine', WINE_COL = '#8e1f3f', COFFEE = 'coffee', COFFEE_COL = '#6f4e37';
-const TOWNS = 'towns', TOWNS_COL = '#34495e', CAST = 'castles', CAST_COL = '#7b5e3b';
-const PTL = [WRK, BEER, WINE, COFFEE, TOWNS, CAST]; // vrstvy bodů ve stejném formátu: stavby a díla, gastronomie, sídla
-const PT_LAZY = new Set([TOWNS, CAST]); // velké soubory: načíst až po zapnutí vrstvy
+const TOWNS = 'towns', TOWNS_COL = '#34495e', CAST = 'castles', CAST_COL = '#7b5e3b', HOUSES = 'houses', HOUSES_COL = '#8e44ad', NOBLES = 'nobles', NOBLES_COL = '#a93226';
+const PTL = [WRK, BEER, WINE, COFFEE, TOWNS, CAST, HOUSES, NOBLES]; // vrstvy bodů ve stejném formátu: stavby a díla, gastronomie, sídla
+const PT_LAZY = new Set([TOWNS, CAST, NOBLES]); // velké soubory: načíst až po zapnutí vrstvy
 const PT_OFF = Object.fromEntries(PTL.map((k) => [k, new Set()]));
-const PT_NAMES = { [WRK]: ['Stavby a díla', 'Buildings and works'], [BEER]: ['Pivo', 'Beer'], [WINE]: ['Víno', 'Wine'], [COFFEE]: ['Káva', 'Coffee'], [TOWNS]: ['Obce a města', 'Towns and villages'], [CAST]: ['Hrady a zámky', 'Castles and châteaux'] };
-const PT_NOW = { [WRK]: ['Stavby a díla doby', 'Buildings and works of the time'], [BEER]: ['Pivo v této době', 'Beer at this time'], [WINE]: ['Víno v této době', 'Wine at this time'], [COFFEE]: ['Káva v této době', 'Coffee at this time'], [TOWNS]: ['Obce a města: první zmínka v tomto období', 'Towns first recorded in this period'], [CAST]: ['Hrady a zámky: nově v tomto období', 'Castles new in this period'] };
+const PT_NAMES = { [WRK]: ['Stavby a díla', 'Buildings and works'], [BEER]: ['Pivo', 'Beer'], [WINE]: ['Víno', 'Wine'], [COFFEE]: ['Káva', 'Coffee'], [TOWNS]: ['Obce a města', 'Towns and villages'], [CAST]: ['Hrady a zámky', 'Castles and châteaux'], [HOUSES]: ['Vládnoucí rody', 'Ruling houses'], [NOBLES]: ['Šlechtické rody', 'Noble families'] };
+const PT_NOW = { [WRK]: ['Stavby a díla doby', 'Buildings and works of the time'], [BEER]: ['Pivo v této době', 'Beer at this time'], [WINE]: ['Víno v této době', 'Wine at this time'], [COFFEE]: ['Káva v této době', 'Coffee at this time'], [TOWNS]: ['Obce a města: první zmínka v tomto období', 'Towns first recorded in this period'], [CAST]: ['Hrady a zámky: nově v tomto období', 'Castles new in this period'], [HOUSES]: ['Vládnoucí rody v této době', 'Ruling houses at this time'], [NOBLES]: ['Šlechtické rody: sídla nově získaná v tomto období', 'Noble families: seats acquired in this period'] };
 const wrkOn = (k = WRK) => S.layers.has(k) && !!D.layers[k];
 const ptName = (k) => tx(...PT_NAMES[k]);
 const ptByQ = (q) => { for (const k of PTL) { const w = D.layers[k]?.byQ.get(q); if (w) return w; } return null; };
@@ -1358,7 +1358,7 @@ function drawOver(t) {
       const [x, y] = proj([w.lon, w.lat]);
       if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue; // mimo obrazovku se do limitu nepočítá
       const sel = S.selected?.type === 'work' && S.selected.w === w, fresh = !w.b || w.vy >= ww0;
-      const r = (fresh ? 3.2 : 2.4) + Math.min(3.5, Math.max(0, (w.sl - 30) / 45));
+      const r = ((fresh ? 3.2 : 2.4) + Math.min(3.5, Math.max(0, (w.sl - 30) / 45))) * (PL.rs || 1);
       const shape = G[w.g].shape || (w.b ? 'sq' : 'dia');
       ctx.save(); ctx.translate(x, y); if (shape === 'dia') ctx.rotate(Math.PI / 4);
       ctx.globalAlpha = fresh ? 1 : 0.7;
@@ -1371,7 +1371,7 @@ function drawOver(t) {
     }
     const sw = S.selected?.type === 'work' ? mine.find((h) => h.w === S.selected.w) : null;
     const lab = mine.filter((h) => h.fresh).slice(0, MOB ? 5 : 12); if (sw && !lab.includes(sw)) lab.unshift(sw);
-    for (const h of lab) pointLabel(ctx, h.x, h.y, h.r, [[h.w.n, true]], dark ? shade(G[h.w.g].color, 1.5) : shade(G[h.w.g].color, 0.85));
+    for (const h of lab) pointLabel(ctx, h.x, h.y, h.r, [[PL.labG ? G[h.w.g].name : h.w.n, true]], dark ? shade(G[h.w.g].color, 1.5) : shade(G[h.w.g].color, 0.85));
   }
 
   // osobnosti: puntík v místě narození po dobu dospělého života, nejznámější s popiskem
@@ -2043,7 +2043,24 @@ function renderPanel() {
     h += `<p class="relfoot">${wl ? `<a href="https://${wlang}.wikipedia.org/wiki/${encodeURIComponent(wl.replace(/ /g, '_'))}" target="_blank" rel="noopener">${tx('Wikipedie', 'Wikipedia')}${wlang !== WIKI ? ` (${wlang.toUpperCase()})` : ''}</a> · ` : ''}${w.wq ? `<a href="https://www.wikidata.org/wiki/${w.wq}" target="_blank" rel="noopener">Wikidata</a> · ` : ''}<a href="https://commons.wikimedia.org/wiki/Special:Search?search=${encodeURIComponent(w.n)}" target="_blank" rel="noopener">${tx('Obrázky na Commons', 'Images on Commons')}</a></p>`;
     const byAu = w.au.flatMap((a) => (L.byAu.get(a.q) || []).filter((o) => o !== w));
     if (byAu.length) h += relBlock(tx('Další díla autora', 'More by the same author'), [...new Set(byAu)].sort((a, b) => a.y - b.y).slice(0, 8).map(wrkRow));
-    const same = L.list.filter((o) => o !== w && Math.abs(o.y - w.y) <= (isW ? 12 : 30) && !byAu.includes(o)).slice(0, 8).sort((a, b) => a.y - b.y);
+    if (L.hs) { // vládnoucí rod: kde všude rod zároveň vládl, kdo byl v zemi před ním a po něm
+      const also = L.list.filter((o) => o.g === w.g && o.kind !== w.kind && o.y <= w.e && o.e >= w.y).sort((a, b) => a.y - b.y);
+      h += relBlock(`${g.name}: ${tx('zároveň vládli i v', 'also ruled at the same time in')}`, also.map((o) => row(`data-wrk="${o.q}"`, fmtRange(o.y, o.e), o.kind, '')));
+      const realm = L.list.filter((o) => o.kind === w.kind).sort((a, b) => a.y - b.y), i = realm.indexOf(w);
+      h += relBlock(`${w.kind}: ${tx('rody před a po', 'houses before and after')}`, realm.slice(Math.max(0, i - 3), i + 4).map((o) => (o === w ? row(`data-wrk="${o.q}"`, fmtRange(o.y, o.e), `▸ ${L.groups[o.g].name}`, '') : row(`data-wrk="${o.q}"`, fmtRange(o.y, o.e), L.groups[o.g].name, ''))));
+    }
+    if ((w.k === CAST || w.k === TOWNS) && D.layers[NOBLES]) { // u hradu či města: kterým rodům patřilo (když je načtená vrstva šlechtických rodů)
+      const NL = D.layers[NOBLES], own = NL.list.filter((o) => o.wq === w.q).sort((a, b) => a.y - b.y);
+      h += relBlock(tx('Majitelé v čase', 'Owners over time'), own.map((o) => row(`data-wrk="${o.q}"`, `${o.c ? tx('kol. ', 'c. ') : ''}${fmtRange(o.y, o.e)}`, NL.groups[o.g].name, '')));
+    }
+    if (L.nb) { // šlechtický rod: majitelé sídla v čase a co dalšího rodu tehdy patřilo
+      const own = L.list.filter((o) => o.wq === w.wq).sort((a, b) => a.y - b.y);
+      h += relBlock(`${w.n}: ${tx('majitelé v čase', 'owners over time')}`, own.map((o) => row(`data-wrk="${o.q}"`, `${o.c ? tx('kol. ', 'c. ') : ''}${fmtRange(o.y, o.e)}`, `${o === w ? '▸ ' : ''}${L.groups[o.g].name}`, '')));
+      const also = L.list.filter((o) => o.g === w.g && o.wq !== w.wq && o.y <= w.e && o.e >= w.y).sort((a, b) => b.sl - a.sl).slice(0, 12).sort((a, b) => a.y - b.y);
+      h += relBlock(`${g.name}: ${tx('v téže době drželi i', 'at the same time also held')}`, also.map((o) => row(`data-wrk="${o.q}"`, fmtRange(o.y, o.e), o.n, o.kind)));
+      if (g.art) h += `<p class="relfoot">${tx('O rodu', 'About the family')}: <a href="https://cs.wikipedia.org/wiki/${encodeURIComponent(g.art.replace(/ /g, '_'))}" target="_blank" rel="noopener">${esc(g.art)} (Wikipedie${EN ? ', CS' : ''})</a></p>`;
+    }
+    const same = L.hs || L.nb ? [] : L.list.filter((o) => o !== w && Math.abs(o.y - w.y) <= (isW ? 12 : 30) && !byAu.includes(o)).slice(0, 8).sort((a, b) => a.y - b.y);
     h += relBlock(isW ? tx('Vzniklo ve stejné době', 'Made around the same time') : tx('Ve stejné době', 'At the same time'), same.map(wrkRow));
     const near = D.events.filter((e) => Math.abs(e.y0 - w.y) <= 25 && geoDistance([e.lon, e.lat], [w.lon, w.lat]) < 0.2).sort((a, b) => b.sl - a.sl).slice(0, 5).sort((a, b) => a.y0 - b.y0);
     h += relBlock(tx('Co se dělo v okolí', 'What happened nearby'), near.map((e) => evRow(e)));
@@ -2683,6 +2700,8 @@ const LAYER_UI = [
   { id: COFFEE, name: tx('Káva', 'Coffee'), color: COFFEE_COL },
   { id: TOWNS, name: tx('Obce a města', 'Towns and villages'), color: TOWNS_COL },
   { id: CAST, name: tx('Hrady a zámky', 'Castles and châteaux'), color: CAST_COL },
+  { id: HOUSES, name: tx('Vládnoucí rody', 'Ruling houses'), color: HOUSES_COL },
+  { id: NOBLES, name: tx('Šlechtické rody', 'Noble families'), color: NOBLES_COL },
   { id: 'football', name: tx('Fotbal', 'Football'), color: SPORTS.football.col },
   { id: 'hockey', name: tx('Hokej', 'Ice hockey'), color: SPORTS.hockey.col },
 ];
@@ -2690,7 +2709,7 @@ const GROUPS = [
   { id: 'map', name: tx('Mapa', 'Map'), layers: ['borders', 'events'] },
   { id: 'cats', name: tx('Události', 'Events'), cats: true },
   { id: 'ppl', name: tx('Osobnosti, stavby a díla', 'People, buildings and works'), layers: [PPL, WRK] },
-  { id: 'places', name: tx('Města, hrady a cesty', 'Towns, castles and roads'), layers: [TOWNS, CAST, 'roads'] },
+  { id: 'places', name: tx('Města, hrady, rody a cesty', 'Towns, castles, houses and roads'), layers: [TOWNS, CAST, HOUSES, NOBLES, 'roads'] },
   { id: 'culture', name: tx('Jazyky, víra, písmo a vzdělanost', 'Languages, faith, writing and learning'), layers: ['languages', 'religions', 'writing', 'printing'] },
   { id: 'money', name: tx('Obchod, peníze a ekonomika', 'Trade, money and economy'), layers: ['economy', 'automotive', 'trade', 'currency'] },
   { id: 'tech', name: tx('Objevy a technika', 'Discovery and technology'), layers: ['voyages', 'railways', 'electricity', 'space'] },
@@ -2740,8 +2759,11 @@ function legendItems() {
       if (!routesNow().some((r) => r.L === L)) continue;
     } else if (PTL.includes(l.id)) {
       const O = PT_OFF[l.id], shp = (g) => { const s = g.shape || (g.build ? 'sq' : 'dia'); return s === 'dot' ? '50%' : s === 'sq' ? '1px' : '1px;transform:rotate(45deg) scale(.85)'; };
-      h = Object.entries(L.groups).map(([k, g]) => `<button type="button" class="lgt${O.has(k) ? ' off' : ''}" data-wrkg="${l.id}|${k}" aria-pressed="${!O.has(k)}"><i style="background:${g.color};border-radius:${shp(g)}"></i>${esc(g.name)}</button>`).join('')
-        + `<span class="dlab">${L.legend ? esc(L.legend) : l.id !== WRK ? (EN ? `Circle = milestone (at the time it happened), diamond = ${L.groups.sty.name.toLowerCase()}, square = ${L.groups.brw.name.toLowerCase()} (both from when they began). Tap a type to hide it.` : `Kroužek = milník (v době, kdy se stal), kosočtverec = ${L.groups.sty.name.toLowerCase()}, čtvereček = ${L.groups.brw.name.toLowerCase()} (oba od vzniku). Klepnutím druh skryjete.`) : tx('Čtvereček = stavba (stojí od vzniku), kosočtverec = dílo (v době vzniku). Klepnutím druh skryjete.', 'Square = building (stands from when it was built), diamond = work (at the time it was made). Tap a type to hide it.')}</span>`;
+      const here = L.legendNow ? new Map() : null; // jen skupiny, které jsou teď na mapě
+      if (here) for (const w of wrkNow(l.id)) here.set(w.g, (here.get(w.g) || 0) + 1);
+      const gl = Object.entries(L.groups).filter(([k]) => !here || here.has(k) || O.has(k)).sort((a, b) => (here ? (here.get(b[0]) || 0) - (here.get(a[0]) || 0) : 0)), more = here ? Math.max(0, gl.length - 16) : 0;
+      h = gl.slice(0, here ? 16 : undefined).map(([k, g]) => `<button type="button" class="lgt${O.has(k) ? ' off' : ''}" data-wrkg="${l.id}|${k}" aria-pressed="${!O.has(k)}"><i style="background:${g.color};border-radius:${shp(g)}"></i>${esc(g.name)}</button>`).join('')
+        + (more ? `<span class="dlab">${EN ? `+ ${more} more` : `+ dalších ${more}`}</span>` : '') + `<span class="dlab">${L.legend ? esc(L.legend) : l.id !== WRK ? (EN ? `Circle = milestone (at the time it happened), diamond = ${L.groups.sty.name.toLowerCase()}, square = ${L.groups.brw.name.toLowerCase()} (both from when they began). Tap a type to hide it.` : `Kroužek = milník (v době, kdy se stal), kosočtverec = ${L.groups.sty.name.toLowerCase()}, čtvereček = ${L.groups.brw.name.toLowerCase()} (oba od vzniku). Klepnutím druh skryjete.`) : tx('Čtvereček = stavba (stojí od vzniku), kosočtverec = dílo (v době vzniku). Klepnutím druh skryjete.', 'Square = building (stands from when it was built), diamond = work (at the time it was made). Tap a type to hide it.')}</span>`;
     } else if (SPORTS[l.id]) {
       if (!spNow(l.id).length && !spGlobal(l.id, S.year).length) continue;
       h = `<span><i style="background:linear-gradient(90deg,#c00 50%,#fff 50%);box-shadow:0 0 0 2px ${l.color}"></i>${tx('Mistr nejvyšší ligy (v barvách klubu)', 'Top-league champion (in club colours)')}</span><span class="dlab">${tx('Klepnutím tabulka, střelec a mezinárodní soutěže.', 'Tap for the table, top scorer and international competitions.')}</span>`;
@@ -3139,6 +3161,7 @@ const ABOUT_EN = `<h2>About the data</h2>
     <p><b>Beer</b> (Food and drink group) combines hand-compiled milestones of beer history and beer styles where and when they originated (based on Wikipedia) with about 180 of the oldest and best-known breweries from Wikidata. The earliest milestones (before 3000 BC) appear in the first period of the timeline.</p>
     <p><b>Wine</b> and <b>Coffee</b> are built the same way: milestones, wine styles and regions or coffee drinks where and when they originated, and famous wineries, coffee houses and coffee companies from Wikidata.</p>
     <p><b>Towns and villages</b> shows the towns and villages of Czechia and Slovakia from their first written record, and major European cities from their earliest recorded date. <b>Castles and châteaux</b> appear from their founding or first record: all dated ones in Czechia, the better-known ones elsewhere in Europe. A place may be older than its first record. <b>Main roads</b> sketch Roman roads, pilgrimage routes and trade paths as a line between their main stops.</p>
+    <p><b>Ruling houses</b> shows, at the ruler's seat, the house ruling each country at the time; the same colour reveals everywhere a house ruled at once (compiled from Wikipedia's lists of monarchs). <b>Noble families</b> shows which family held the castles, châteaux and towns of Bohemia and Moravia: the data is machine-extracted from Czech Wikipedia articles, so treat it as approximate. The dates of Czech castles are checked and completed against the Czech Wikipedia.</p>
     <p><b>Buildings and works</b> are about 2,300 of the best-known buildings, paintings, sculptures, books, music and films from Wikidata (by the number of Wikipedia language editions). A building stays on the map from when it was built; a work appears at the time it was made – where it was made, for books and music usually at the author's birthplace.</p>
     <p><b>Football and ice hockey</b> show top-league champions from Wikidata (seasons, winners, tables and top scorers), plus the World and European Championships, Olympic tournaments, European cups and the Ballon d'Or. Table points are computed from wins and draws. Club crests are copyrighted, so clubs are shown in their colours.</p>
     <p><b>People</b> are those with an article in at least 60 Wikipedia language editions (about 6,700 people), with dates and birthplaces from Wikidata. The field is assigned in a simplified way from their description and occupation.</p>

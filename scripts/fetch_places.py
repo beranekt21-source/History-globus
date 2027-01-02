@@ -71,6 +71,10 @@ if 'cas' not in raw:
             s[Q(V(r, 'x'))] = c
         print('cas', c, len(s), flush=True)
     raw['cas'] = s; save()
+if 'cas_cw' not in raw:  # české hrady a zámky bez data ve Wikidatech, které mají článek na cs Wikipedii (rok doplní build_places.py z článku)
+    K = ' '.join('wd:' + k for k in CAS_CLS)
+    raw['cas_cw'] = sorted({Q(V(r, 'x')) for r in sp('SELECT DISTINCT ?x WHERE { VALUES ?k { %s } ?x wdt:P31 ?k ; wdt:P17 wd:Q213 . ?a schema:about ?x ; schema:isPartOf <https://cs.wikipedia.org/> . }' % K)} - set(raw['cas']))
+    save()
 details('dt', raw['cz'] + raw['sk'] + raw['eut'])
-details('dc', list(raw['cas']))
+details('dc', list(raw['cas']) + raw['cas_cw'])
 print('done')
